@@ -5734,6 +5734,9 @@ class="fas fa-scroll"></i> Ley</span>
 data-csp-click="ClubesManager.scrollToSection('seccion-uniforme-guias')"><i
 class="fas fa-tshirt"></i> Uniformes</span>
 <span class="club-hero-chip"
+data-csp-click="ClubesManager.scrollToSection('clubesCaminoCristo')"><i
+class="fas fa-book-open"></i> El Camino a Cristo</span>
+<span class="club-hero-chip"
 data-csp-click="ClubesManager.scrollToSection('seccion-calendario-guias')"><i
 class="fas fa-calendar-alt"></i> Calendario</span>
 </div>
@@ -5934,6 +5937,193 @@ style="display: inline-flex; align-items: center; gap: 0.7rem; background: var(-
 </a>
 </div>
 </div>
+
+<!-- Libro de Estudio de Guías Mayores: El Camino a Cristo (Libro Virtual + Audiolibro 13 Capítulos) -->
+<section id="clubesCaminoCristo" class="club-subcard-section cc-section" aria-label="Libro de estudio El Camino a Cristo">
+<div class="cc-banner">
+<img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1795660960804-5fadc9a9.jpg"
+alt="Amanecer sobre montañas y río - El Camino a Cristo" class="cc-banner-bg" loading="lazy" />
+<div class="cc-banner-scrim"></div>
+<div class="cc-banner-content">
+<div class="cc-cover-frame">
+<img src="https://media4.egwwritings.org/covers/1749_r.jpg"
+alt="Portada oficial del libro El Camino a Cristo de Elena G. de White" class="cc-cover-img" loading="lazy" />
+</div>
+<div class="cc-banner-text">
+<span class="cc-badge"><i class="fas fa-book-bible"></i> Libro de Estudio · Guías Mayores</span>
+<h3 class="cc-title">El Camino a Cristo</h3>
+<p class="cc-author">Elena G. de White · 13 Capítulos</p>
+<p class="cc-subtitle">Un recorrido profundo hacia una relación viva y transformadora con Jesús. Estudia el libro oficial que estamos leyendo en Guías Mayores: léelo en formato virtual o escucha cada capítulo en audio sin salir de la página.</p>
+</div>
+</div>
+</div>
+
+<div class="cc-grid">
+<!-- Tarjeta 1: Libro Virtual Oficial -->
+<div class="cc-card cc-book-card">
+<div class="cc-card-media">
+<img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1795381495586-b85efe85.jpg"
+alt="Estudio bíblico y lectura espiritual" loading="lazy" />
+<div class="cc-card-media-scrim"></div>
+<span class="cc-media-pill"><i class="fas fa-book-open"></i> Libro Virtual · PDF Oficial</span>
+</div>
+<div class="cc-card-body">
+<div class="cc-card-head">
+<div class="cc-icon-box cc-icon-book"><i class="fas fa-book-open"></i></div>
+<div>
+<span class="cc-pill">Edición Completa · Español</span>
+<h4>Leer El Camino a Cristo</h4>
+</div>
+</div>
+<p class="cc-desc">Edición digital oficial en español publicada gratuitamente por el Patrimonio de los Escritos de Elena G. de White. Léelo aquí mismo en pantalla o descárgalo a tu celular o computador.</p>
+<ul class="cc-highlights">
+<li><i class="fas fa-check-circle"></i> Los 13 capítulos completos en español</li>
+<li><i class="fas fa-check-circle"></i> Visor integrado para computador y celular</li>
+<li><i class="fas fa-check-circle"></i> Archivo ligero (461 KB) desde fuente oficial</li>
+</ul>
+<div class="cc-actions">
+<button type="button" id="btnAbrirLibroCC" class="cc-btn cc-btn-primary">
+<i class="fas fa-eye"></i> Leer Libro Virtual Aquí
+</button>
+<a href="https://media4.egwwritings.org/pdf/es_CC(SC).pdf" target="_blank" rel="noopener noreferrer" class="cc-btn cc-btn-outline">
+<i class="fas fa-download"></i> Descargar PDF
+</a>
+</div>
+<div class="cc-credit">
+<span><i class="fas fa-shield-alt"></i> Fuente oficial: <a href="https://m.egwwritings.org/es/book/1749/toc" target="_blank" rel="noopener noreferrer">EGW Writings (Patrimonio White)</a></span>
+</div>
+</div>
+</div>
+
+<!-- Tarjeta 2: Audiolibro 13 Capítulos -->
+<div class="cc-card cc-audio-card">
+<div class="cc-card-media">
+<img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1795373887517-e668e964.jpg"
+alt="Biblia abierta y estudio devocional en audio" loading="lazy" />
+<div class="cc-card-media-scrim"></div>
+<span class="cc-media-pill cc-media-pill-gold"><i class="fas fa-headphones-alt"></i> Audiolibro · 13 Capítulos</span>
+</div>
+<div class="cc-card-body">
+<div class="cc-card-head">
+<div class="cc-icon-box cc-icon-audio"><i class="fas fa-headphones-alt"></i></div>
+<div>
+<span class="cc-pill cc-pill-gold">Escucha Capítulo por Capítulo</span>
+<h4 id="ccAudioCurrentTitle">Capítulo 1 · El amor supremo</h4>
+</div>
+</div>
+
+<div class="cc-player-box">
+<audio id="ccAudioPlayer" controls preload="none" style="width:100%;">
+<source src="https://ellenwhiteaudio.org/audio/sp/sc/CC-01%20-%20El%20amor%20supremo.mp3" type="audio/mpeg" />
+Tu navegador no soporta audio HTML5.
+</audio>
+<div class="cc-player-controls">
+<div class="cc-nav-btns">
+<button type="button" id="ccPrevBtn" class="cc-mini-btn" title="Capítulo anterior"><i class="fas fa-step-backward"></i> Anterior</button>
+<button type="button" id="ccNextBtn" class="cc-mini-btn" title="Capítulo siguiente">Siguiente <i class="fas fa-step-forward"></i></button>
+</div>
+<div class="cc-speed-group" role="group" aria-label="Velocidad de reproducción">
+<button type="button" class="cc-speed-btn active" data-cc-speed="1">1x</button>
+<button type="button" class="cc-speed-btn" data-cc-speed="1.25">1.25x</button>
+<button type="button" class="cc-speed-btn" data-cc-speed="1.5">1.5x</button>
+</div>
+</div>
+</div>
+
+<div id="ccChaptersList" class="cc-chapters-list" role="list" aria-label="Lista de capítulos en audio"></div>
+
+<div class="cc-credit">
+<span><i class="fas fa-microphone"></i> Audio en streaming vía <a href="https://ellenwhiteaudio.org/sp/camino-a-cristo-nueva-narracion/" target="_blank" rel="noopener noreferrer">Ellen White Audio</a></span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tarjeta Compacta Lanzadora: Serie de 13 Videos Tipo YouTube -->
+<div class="cc-yt-launcher-wrap">
+<div class="cc-yt-launcher">
+<button type="button" id="btnThumbVideosCC" class="cc-yt-thumb-btn" aria-label="Abrir reproductor de videos de El Camino a Cristo">
+<img src="https://i.ytimg.com/vi/QMHos1G6pl0/hqdefault.jpg" alt="Serie en video de El Camino a Cristo en YouTube" loading="lazy" />
+<span class="cc-yt-thumb-scrim"></span>
+<span class="cc-yt-play-circle"><i class="fas fa-play"></i></span>
+<span class="cc-yt-thumb-count"><i class="fab fa-youtube"></i> 13 capítulos</span>
+</button>
+<div class="cc-yt-launcher-info">
+<span class="cc-pill cc-pill-red"><i class="fab fa-youtube"></i> Serie en Video · 13 Capítulos</span>
+<h4>Ver El Camino a Cristo en Video (Reproductor Tipo YouTube)</h4>
+<p>Abre el reproductor interactivo con los 13 capítulos completos: navega con <strong>Anterior / Siguiente</strong>, elige cualquier capítulo desde la lista lateral y míralo en pantalla grande sin recargar la página.</p>
+<div class="cc-yt-launcher-actions">
+<button type="button" id="btnAbrirVideosCC" class="cc-btn cc-btn-yt">
+<i class="fab fa-youtube"></i> Abrir Reproductor de Videos
+</button>
+<a href="https://www.youtube.com/playlist?list=PLrr_XJlhUGIR4XOx15Prxn9E4G1EQPcan" target="_blank" rel="noopener noreferrer" class="cc-btn cc-btn-outline">
+<i class="fas fa-external-link-alt"></i> Ver lista en YouTube
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Visor PDF Integrado para El Camino a Cristo -->
+<div id="modalLibroCC" class="cc-pdf-modal" aria-hidden="true" role="dialog" aria-label="Visor de El Camino a Cristo">
+<div class="cc-pdf-dialog">
+<div class="cc-pdf-header">
+<div class="cc-pdf-title"><i class="fas fa-book-open"></i> <span>El Camino a Cristo · Elena G. de White</span></div>
+<div class="cc-pdf-tools">
+<button type="button" id="ccPdfFullscreenBtn" class="cc-pdf-btn" title="Ver en pantalla completa"><i class="fas fa-expand"></i> Pantalla grande</button>
+<button type="button" id="ccPdfToggleViewer" class="cc-pdf-btn" title="Alternar visor si no carga en tu celular"><i class="fas fa-sync-alt"></i> Visor alternativo</button>
+<a href="https://media4.egwwritings.org/pdf/es_CC(SC).pdf" target="_blank" rel="noopener noreferrer" class="cc-pdf-btn cc-pdf-btn-gold"><i class="fas fa-download"></i> Descargar</a>
+<button type="button" id="ccPdfCloseBtn" class="cc-pdf-btn cc-pdf-btn-close" aria-label="Cerrar visor"><i class="fas fa-times"></i> Cerrar</button>
+</div>
+</div>
+<div class="cc-pdf-frame-wrap">
+<iframe id="ccPdfIframe" title="Libro virtual El Camino a Cristo"></iframe>
+</div>
+</div>
+</div>
+
+<!-- Modal Reproductor Tipo YouTube (13 Capítulos de El Camino a Cristo) -->
+<div id="modalVideosCC" class="cc-yt-modal" aria-hidden="true" role="dialog" aria-label="Reproductor de videos El Camino a Cristo">
+<div class="cc-yt-dialog">
+<div class="cc-yt-header">
+<div class="cc-yt-brand">
+<i class="fab fa-youtube"></i>
+<span>El Camino a Cristo · Serie en Video</span>
+</div>
+<div class="cc-yt-header-tools">
+<button type="button" id="ccYtFullscreenBtn" class="cc-pdf-btn" title="Ver en pantalla completa"><i class="fas fa-expand"></i> Pantalla grande</button>
+<a id="ccYtExternalLink" href="https://www.youtube.com/watch?v=QMHos1G6pl0&list=PLrr_XJlhUGIR4XOx15Prxn9E4G1EQPcan" target="_blank" rel="noopener noreferrer" class="cc-pdf-btn cc-pdf-btn-gold"><i class="fas fa-external-link-alt"></i> YouTube</a>
+<button type="button" id="ccYtCloseBtn" class="cc-pdf-btn cc-pdf-btn-close" aria-label="Cerrar reproductor"><i class="fas fa-times"></i> Cerrar</button>
+</div>
+</div>
+<div class="cc-yt-body">
+<div class="cc-yt-main">
+<div class="cc-yt-stage">
+<iframe id="ccYtIframe" title="Video El Camino a Cristo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<div class="cc-yt-nowplaying">
+<div class="cc-yt-np-meta">
+<span id="ccYtChapterBadge" class="cc-yt-np-badge">Capítulo 1 de 13</span>
+<h4 id="ccYtCurrentTitle">Capítulo 1 · El amor supremo</h4>
+<p class="cc-yt-np-channel"><i class="fab fa-youtube"></i> EllenWhiteAudio - Español · Audiolibro en Video</p>
+</div>
+<div class="cc-yt-np-nav">
+<button type="button" id="ccYtPrevBtn" class="cc-yt-nav-btn"><i class="fas fa-step-backward"></i> Anterior</button>
+<button type="button" id="ccYtNextBtn" class="cc-yt-nav-btn cc-yt-nav-primary">Siguiente <i class="fas fa-step-forward"></i></button>
+</div>
+</div>
+</div>
+<aside class="cc-yt-sidebar" aria-label="Lista de capítulos en video">
+<div class="cc-yt-sidebar-head">
+<span><i class="fas fa-list-ul"></i> Capítulos del Libro</span>
+<span id="ccYtCounter" class="cc-yt-counter">1 / 13</span>
+</div>
+<div id="ccYtPlaylist" class="cc-yt-playlist" role="list"></div>
+</aside>
+</div>
+</div>
+</div>
+</section>
 <div class="calendario-club" id="seccion-calendario-guias">
 <div class="calendario-header">
 <h2 id="tituloMesGuias"></h2>
