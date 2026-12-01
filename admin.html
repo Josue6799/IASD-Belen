@@ -792,6 +792,11 @@
     <script>
         const ADMIN_CREDENTIALS = {
             email: 'josuemcas24@gmail.com',
+            emails: [
+                'josuemcas24@gmail.com',
+                'saraestheralvarez383@gmail.com',
+                'jacabar.07@gmail.com'
+            ],
             password: 'admin2026'
         };
 
@@ -839,7 +844,11 @@
                 return;
             }
 
-            if (email === ADMIN_CREDENTIALS.email.toLowerCase() && password === ADMIN_CREDENTIALS.password) {
+            const isAuthorizedEmail = ADMIN_CREDENTIALS.emails
+                .map(e => e.toLowerCase())
+                .includes(email);
+
+            if (isAuthorizedEmail && password === ADMIN_CREDENTIALS.password) {
                 sessionStorage.setItem('iasd_admin_authenticated', 'true');
                 const rememberChk = document.getElementById('login-remember');
                 if (rememberChk && rememberChk.checked) {

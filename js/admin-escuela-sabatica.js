@@ -192,18 +192,18 @@
                         <div class="es-adm-grid-2">
                             <div class="es-adm-field">
                                 <label>Número de Lección</label>
-                                <input id="esAdmNumLeccion" class="es-adm-input" type="number" min="1" max="14" value="9" />
+                                <input id="esAdmNumLeccion" class="es-adm-input" type="number" min="1" max="14" value="10" />
                             </div>
                             <div class="es-adm-field">
                                 <label>Título de la Lección</label>
-                                <input id="esAdmTituloLeccion" class="es-adm-input" type="text" placeholder="Poniendo a prueba a los profetas" />
+                                <input id="esAdmTituloLeccion" class="es-adm-input" type="text" placeholder="Autoridad y relevancia proféticas" />
                             </div>
                         </div>
 
                         <div class="es-adm-grid-2">
                             <div class="es-adm-field">
                                 <label>Cita del Versículo de Memoria</label>
-                                <input id="esAdmVerseCita" class="es-adm-input" type="text" placeholder="1 Juan 4:1" />
+                                <input id="esAdmVerseCita" class="es-adm-input" type="text" placeholder="Hebreos 4:12" />
                             </div>
                             <div class="es-adm-field">
                                 <label>Enlace de Audio Semanal (MP3 / Podcast / Opcional)</label>
@@ -397,7 +397,7 @@
         list.querySelectorAll('[data-adm-reply]').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const parentId = parseInt(btn.getAttribute('data-adm-reply'), 10);
-                const lec = parseInt(btn.getAttribute('data-adm-lec'), 10) || 9;
+                const lec = parseInt(btn.getAttribute('data-adm-lec'), 10) || 10;
                 const respuesta = prompt('Escribe tu respuesta oficial como Administrador / Escuela Sabática:');
                 if (!respuesta || !respuesta.trim()) return;
                 const sb = getSb();
@@ -460,7 +460,7 @@
 
             document.getElementById('esAdmTrimestre').value = s.trimestre || '';
             document.getElementById('esAdmTema').value = s.tema_trimestre || '';
-            document.getElementById('esAdmNumLeccion').value = s.numero_leccion || 9;
+            document.getElementById('esAdmNumLeccion').value = s.numero_leccion || 10;
             document.getElementById('esAdmTituloLeccion').value = s.titulo_leccion || '';
             document.getElementById('esAdmVerseCita').value = s.versiculo_cita || '';
             document.getElementById('esAdmVerseTexto').value = s.versiculo_texto || '';
@@ -499,14 +499,14 @@
             return;
         }
 
-        const num = parseInt(document.getElementById('esAdmNumLeccion').value, 10) || 9;
+        const num = parseInt(document.getElementById('esAdmNumLeccion').value, 10) || 10;
         const payload = {
             trimestre: document.getElementById('esAdmTrimestre').value.trim() || '4° Trimestre 2026',
             tema_trimestre: document.getElementById('esAdmTema').value.trim() || 'El Don de Profecía',
             numero_leccion: num,
             titulo_leccion: document.getElementById('esAdmTituloLeccion').value.trim() || 'Lección de la Semana',
             fecha_semana: `${document.getElementById('esAdmTrimestre').value.trim() || '4° Trimestre 2026'} · Lección ${num}`,
-            versiculo_cita: document.getElementById('esAdmVerseCita').value.trim() || '1 Juan 4:1',
+            versiculo_cita: document.getElementById('esAdmVerseCita').value.trim() || 'Hebreos 4:12',
             versiculo_texto: document.getElementById('esAdmVerseTexto').value.trim(),
             resumen_estudiante: document.getElementById('esAdmResumenEst').value.trim(),
             resumen_maestro: document.getElementById('esAdmResumenMae').value.trim(),

@@ -8,62 +8,62 @@
 (function () {
     'use strict';
 
-    const FALLBACK_PREGUNTAS_L9 = [
+    const FALLBACK_PREGUNTAS_L10 = [
         {
             dia: 'Sábado / Introducción',
             categoria: 'Rompehielos',
-            pregunta: 'Así como un joyero examina un diamante auténtico frente a una imitación, ¿por qué hoy es más urgente que nunca obedecer 1 Juan 4:1?',
-            versiculo: '1 Juan 4:1',
-            pista: 'Invite a la clase a compartir un ejemplo cotidiano de cómo verificamos si algo valioso o una noticia es realmente confiable.'
+            pregunta: 'En una época donde tantas voces compiten por dirigir nuestras decisiones, ¿qué hace que la Palabra de Dios sea verdaderamente viva, eficaz y digna de autoridad absoluta (Hebreos 4:12)?',
+            versiculo: 'Hebreos 4:12',
+            pista: 'Invite a la clase a compartir un momento en el que un pasaje bíblico les habló directamente al corazón y cambió una decisión importante.'
         },
         {
             dia: 'Domingo',
-            categoria: 'El papel de lo sobrenatural',
-            pregunta: 'Según Deuteronomio 13:1-5 y Mateo 24:24, ¿por qué los milagros o experiencias sobrenaturales por sí solos NO bastan para validar a un profeta?',
-            versiculo: 'Deuteronomio 13:1-5; Mateo 24:24',
-            pista: 'En el tiempo del fin habrá señales engañosas; lo sobrenatural siempre debe someterse a la verdad revelada en la Palabra de Dios.'
+            categoria: 'Representantes de la autoridad divina',
+            pregunta: 'Moisés se sentía incapaz de hablar, pero Dios le prometió: "Yo seré en tu boca" (Éxodo 4:10-16). ¿Qué nos enseña esto sobre el verdadero origen de la autoridad de un profeta?',
+            versiculo: 'Éxodo 4:10-16',
+            pista: 'Destaque que la autoridad profética no depende de la elocuencia ni del estatus humano del mensajero, sino del Dios que lo llama y lo respalda.'
         },
         {
             dia: 'Lunes',
-            categoria: 'En armonía con la Biblia',
-            pregunta: '¿Por qué la armonía total con la Biblia (Isaías 8:20) es la regla de oro para evaluar cualquier mensaje profético?',
-            versiculo: 'Isaías 8:20',
-            pista: 'Un verdadero profeta nunca contradice la revelación previa de Dios; siempre exalta y dirige hacia las Escrituras.'
+            categoria: 'La autoridad de Jesús',
+            pregunta: 'Al calmar la tempestad en Lucas 8:22-25 y enseñar con poder soberano, ¿por qué Jesucristo es la fuente y el centro de toda autoridad profética?',
+            versiculo: 'Lucas 8:22-25; Mateo 21:23-27',
+            pista: 'Cristo es la Palabra encarnada con dominio sobre la naturaleza y la verdad; todo mensaje profético genuino siempre exalta Su señorío.'
         },
         {
             dia: 'Martes',
-            categoria: 'La encarnación de Cristo',
-            pregunta: 'En 1 Juan 4:2-3, ¿qué significa realmente confesar que Jesucristo ha venido en carne y cómo impacta nuestra fe diaria?',
-            versiculo: '1 Juan 4:2-3',
-            pista: 'Todo verdadero mensaje profético exalta la encarnación, el sacrificio y el señorío de Cristo, nunca al mensajero humano.'
+            categoria: 'La autoridad bíblica',
+            pregunta: 'Al estudiar Juan 3:1-10 y Hechos 16:25-34 (y el contraste entre Josías y Joacim), ¿qué transforma realmente a una persona cuando se somete a la autoridad de las Escrituras?',
+            versiculo: 'Juan 3:1-10; Hechos 16:25-34; 2 Reyes 22',
+            pista: 'La Biblia no es solo información intelectual: es la regla suprema de fe que produce nuevo nacimiento, arrepentimiento y obediencia gozosa.'
         },
         {
             dia: 'Miércoles',
-            categoria: 'Frutos positivos',
-            pregunta: 'Jesús dijo: "Por sus frutos los conoceréis" (Mateo 7:15-20). ¿Qué frutos concretos deberíamos observar en la vida y el ministerio de un mensajero de Dios?',
-            versiculo: 'Mateo 7:15-20; Gálatas 5:22-23',
-            pista: 'Humildad, integridad, amor por la iglesia, obediencia a la Palabra y transformación genuina en quienes reciben el mensaje.'
+            categoria: 'Autoridad organizativa',
+            pregunta: 'En una cultura tan individualista, ¿cómo utiliza Dios el orden comunitario y el consejo profético en la iglesia para proteger la unidad y cumplir la misión (1 Corintios 5:1-5; Oseas 12:13)?',
+            versiculo: '1 Corintios 5:1-5; Oseas 12:13',
+            pista: 'Enfatice que la vida cristiana no es un camino aislado: Dios guía a Su pueblo de manera ordenada, redentora y centrada en la fidelidad bíblica.'
         },
         {
             dia: 'Jueves',
-            categoria: 'Profecías cumplidas',
-            pregunta: '¿Cómo se equilibra la prueba del cumplimiento profético (Deuteronomio 18:21-22) con las profecías condicionales como la de Jonás en Nínive?',
-            versiculo: 'Deuteronomio 18:21-22; Jeremías 18:7-10',
-            pista: 'Las profecías de juicio o bendición pueden ser condicionales al arrepentimiento del pueblo, revelando la misericordia de Dios.'
+            categoria: 'Profetas canónicos y no canónicos',
+            pregunta: 'Profetas como Natán o Juan el Bautista no escribieron libros del canon bíblico, pero hablaron con autoridad de Dios (Lucas 7:28). ¿Cómo nos ayuda esto a comprender la relevancia del don profético en el tiempo del fin sin reemplazar jamás a la Biblia?',
+            versiculo: 'Lucas 7:28; 1 Crónicas 29:29; 2 Crónicas 9:29',
+            pista: 'Aclare que los mensajes no canónicos no añaden libros al canon ni sustituyen las Escrituras: su función es edificar a la iglesia y señalar siempre hacia la Biblia.'
         },
         {
             dia: 'Viernes',
-            categoria: 'Gusten y vean',
-            pregunta: 'Según 1 Tesalonicenses 5:19-21, ¿qué dos extremos peligrosos debemos evitar frente al don de profecía en la iglesia?',
-            versiculo: '1 Tesalonicenses 5:19-21; 2 Crónicas 20:20',
-            pista: 'Evitar tanto el cinismo que menosprecia la profecía como la credulidad que acepta todo sin examinarlo con la Biblia.'
+            categoria: 'Hablando con autoridad',
+            pregunta: 'Si el valor y la vigencia de un mensaje profético radican en su fidelidad a Dios, ¿cómo podemos compartir hoy el mensaje bíblico con humildad, amor y firmeza?',
+            versiculo: 'Hebreos 4:12; 2 Timoteo 3:16-17',
+            pista: 'Resalte que la verdadera autoridad espiritual nunca es arrogancia: nace de vivir en armonía diaria con la Palabra de Dios.'
         },
         {
             dia: 'Cierre y Decisión',
             categoria: 'Compromiso',
-            pregunta: '¿Qué hábito concreto de estudio bíblico puede fortalecer esta semana tu discernimiento espiritual frente a los engaños del tiempo del fin?',
-            versiculo: 'Hechos 17:11',
-            pista: 'Cierre invitando a la clase a orar por el espíritu de los creyentes de Berea: escudriñar cada día las Escrituras.'
+            pregunta: '¿En qué área concreta de tu vida o familia necesitas permitir esta semana que la Palabra viva y eficaz de Dios tenga la última palabra?',
+            versiculo: 'Hebreos 4:12',
+            pista: 'Cierre con una oración invitando a la clase a renovar su confianza en Cristo, en la autoridad suprema de la Biblia y en la dirección de Dios para Su iglesia.'
         }
     ];
 
@@ -71,7 +71,7 @@
     const NOTES_KEY = 'iasd_belen_es_apuntes_2026';
 
     const MSTATE = {
-        preguntas: FALLBACK_PREGUNTAS_L9.slice(),
+        preguntas: FALLBACK_PREGUNTAS_L10.slice(),
         qIndex: 0,
         showHint: false,
         prayers: [],
@@ -119,7 +119,7 @@
             <!-- 0. Resumen Pedagógico Dirigido al Maestro (con imágenes) -->
             <section class="es-section" id="resumenMaestro">
                 <div class="es-section-head">
-                    <span id="esResumenMaeKicker" class="es-kicker">Guía Rápida del Maestro · Lección 9</span>
+                    <span id="esResumenMaeKicker" class="es-kicker">Guía Rápida del Maestro · Lección 10</span>
                     <h2 class="es-section-title">Resumen Pedagógico para Dirigir la Clase</h2>
                     <p class="es-section-sub">Panorama visual diseñado exclusivamente para maestros: qué enfatizar, qué aclarar y cómo cerrar con un llamado práctico.</p>
                 </div>
@@ -127,9 +127,9 @@
                 <div class="es-maestro-brief-showcase">
                     <div class="es-maestro-brief-body">
                         <span class="es-maestro-brief-pill"><i class="fas fa-chalkboard-teacher"></i> Enfoque del Maestro</span>
-                        <h3 id="esResumenMaeTitulo">Cómo enseñar "Poniendo a prueba a los profetas"</h3>
+                        <h3 id="esResumenMaeTitulo">Cómo enseñar "Autoridad y relevancia proféticas"</h3>
                         <p id="esResumenMaeTexto" class="es-maestro-brief-text">
-                            Objetivo de la clase: Guiar a los estudiantes a comprender que poner a prueba el don profético no es falta de fe, sino obediencia bíblica (1 Tes. 5:19-21).
+                            Objetivo de la clase: Guiar a los estudiantes a comprender que la autoridad profética no proviene del prestigio humano, sino de Dios mismo, tiene su centro en Jesucristo y encuentra en la Biblia su norma suprema (Hebreos 4:12).
                         </p>
                     </div>
                     <div class="es-maestro-brief-photo">
@@ -141,19 +141,19 @@
                 <div class="es-brief-grid">
                     <div class="es-brief-card">
                         <h4><i class="fas fa-bullseye" style="color:var(--gold);"></i> Objetivo Central</h4>
-                        <p>Que la clase entienda que examinar todo con la Biblia protege la fe y honra al Espíritu Santo (1 Tes. 5:19-21).</p>
+                        <p>Mostrar que la autoridad profética proviene de Dios (Éxodo 4:10-16) y busca transformar vidas con Su Palabra.</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-bible" style="color:var(--blue-accent);"></i> Énfasis Teológico</h4>
-                        <p>Mantener a Cristo y las Escrituras como norma suprema; el don profético siempre señala hacia la Biblia.</p>
+                        <p>Mantener a Jesucristo y a la Biblia como autoridad suprema; la Escritura es viva, eficaz y norma de fe (Heb. 4:12).</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-exclamation-circle" style="color:#d97706;"></i> Punto a Aclarar</h4>
-                        <p>Explicar con sencillez las profecías condicionales (Jonás en Nínive / Jer. 18:7-10) frente a Deut. 18:22.</p>
+                        <p>Diferenciar profetas canónicos y no canónicos (Lucas 7:28): los posbíblicos no reemplazan la Biblia, sino que apuntan a ella.</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-praying-hands" style="color:#16a34a;"></i> Llamado Final</h4>
-                        <p>Desafiar a cada estudiante a adoptar el hábito de Berea (Hechos 17:11): abrir la Biblia cada mañana.</p>
+                        <p>Invitar a cada alumno a someter sus decisiones semanales a la autoridad viva de Cristo y Su Palabra.</p>
                     </div>
                 </div>
             </section>
@@ -167,20 +167,28 @@
                 </div>
 
                 <div class="es-maestro-res-grid">
-                    <a id="esLinkFolletoMaestro" href="https://s3.us-east-2.wasabisys.com/files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/Comentarios%20del%20Maestro%209.pdf" class="es-mres-card es-mres-featured">
-                        <div class="es-mres-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                        <span class="es-mres-pill">Edición Maestros · Lección 9</span>
-                        <h3>Folleto de Escuela Sabática para Maestros</h3>
-                        <p>Incluye comentarios didácticos, bosquejos de clase, ilustraciones y notas extra para el sábado.</p>
-                        <span class="es-mres-cta">Leer PDF de Maestros aquí <i class="fas fa-book-open"></i></span>
+                    <a id="esLinkFolletoPorDias" href="https://sabbath-school-pdf.adventech.io/pdf/es/2026-04/a3d61ba8d91afce5f8de84fd15238f2a9ebe177b345fc46e75afbf2015a27e7b/a3d61ba8d91afce5f8de84fd15238f2a9ebe177b345fc46e75afbf2015a27e7b.pdf" class="es-mres-card es-mres-featured">
+                        <div class="es-mres-icon"><i class="fas fa-book-open"></i></div>
+                        <span id="esDiasPdfPill" class="es-mres-pill">Estudio Diario · Lección 10</span>
+                        <h3>Folleto de la Lección por Días (Sábado a Viernes)</h3>
+                        <p>Texto oficial completo día por día de la Lección 10 (Sábado 28 nov a Viernes 4 dic) listo para repasar y enseñar.</p>
+                        <span class="es-mres-cta">Leer Lección 10 por Días <i class="fas fa-book-open"></i></span>
                     </a>
 
-                    <a id="esLinkNotasEgw" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/9%20Lecci%C3%B3n%209_%20Poniendo%20a%20prueba%20a%20los%20profetas%20.pdf" class="es-mres-card">
+                    <a id="esLinkFolletoMaestro" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/Comentarios%20del%20Maestro%2010.pdf" class="es-mres-card">
+                        <div class="es-mres-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <span id="esMaePdfPill" class="es-mres-pill">Guía Didáctica · Lección 10</span>
+                        <h3>Comentarios del Maestro</h3>
+                        <p>Parte I: Panorama General, Parte II: Comentario profundo y Parte III: Aplicación a la vida para dirigir la clase del sábado.</p>
+                        <span class="es-mres-cta">Leer Comentarios (Lección 10) <i class="fas fa-book-open"></i></span>
+                    </a>
+
+                    <a id="esLinkNotasEgw" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/10%20Lecci%C3%B3n%2010_%20Autoridad%20y%20relevancia%20prof%C3%A9ticas%20.pdf" class="es-mres-card">
                         <div class="es-mres-icon"><i class="fas fa-feather-alt"></i></div>
-                        <span class="es-mres-pill">Espíritu de Profecía · Lección 9</span>
+                        <span id="esEgwPdfPill" class="es-mres-pill">Espíritu de Profecía · Lección 10</span>
                         <h3>Notas de Elena G. de White</h3>
-                        <p>Citas inspiradas día por día seleccionadas específicamente para acompañar la lección de esta semana.</p>
-                        <span class="es-mres-cta">Leer PDF de Notas aquí <i class="fas fa-book-open"></i></span>
+                        <p>Citas inspiradas día por día seleccionadas específicamente para la Lección 10 (Autoridad y relevancia proféticas).</p>
+                        <span class="es-mres-cta">Leer PDF de Notas (Lección 10) <i class="fas fa-book-open"></i></span>
                     </a>
 
                     <div class="es-mres-card es-mres-live">
@@ -198,7 +206,7 @@
             <!-- 2. Banco Interactivo de Preguntas de la Lección (#2) -->
             <section class="es-section" id="bancoPreguntasMaestro">
                 <div class="es-section-head">
-                    <span id="esQBankKicker" class="es-kicker">Dinámica Participativa · Lección 9</span>
+                    <span id="esQBankKicker" class="es-kicker">Dinámica Participativa · Lección 10</span>
                     <h2 class="es-section-title">Banco de Preguntas para Dirigir la Clase</h2>
                     <p class="es-section-sub">Preguntas diseñadas para despertar el diálogo bíblico en jóvenes y adultos. Usa el botón para pasar a la siguiente.</p>
                 </div>
@@ -215,7 +223,7 @@
                     <div id="esQText" class="es-q-question"></div>
 
                     <div class="es-q-meta-row">
-                        <span id="esQVerse" class="es-q-verse"><i class="fas fa-bible"></i> 1 Juan 4:1</span>
+                        <span id="esQVerse" class="es-q-verse"><i class="fas fa-bible"></i> Hebreos 4:12</span>
                         <button type="button" id="esBtnToggleHint" class="es-q-hint-toggle">
                             <i class="far fa-lightbulb"></i> Ver pista pedagógica
                         </button>
@@ -278,7 +286,7 @@
             <div class="es-fs-topbar">
                 <div class="es-fs-brand">
                     <i class="fas fa-chalkboard-teacher" style="color:var(--gold-light);"></i>
-                    <span id="esFsLessonTitle">Modo Dar Clase · Lección 9</span>
+                    <span id="esFsLessonTitle">Modo Dar Clase · Lección 10</span>
                 </div>
                 <div class="es-fs-tools">
                     <button type="button" id="esFsFontDown" class="es-fs-tool-btn" title="Reducir letra">A-</button>
@@ -295,7 +303,7 @@
             <div class="es-fs-body">
                 <div class="es-fs-main-col">
                     <div class="es-fs-card es-fs-verse-banner">
-                        <span class="es-fs-label"><i class="fas fa-bible"></i> Versículo de Memoria · <strong id="esFsVerseCita">1 Juan 4:1</strong></span>
+                        <span class="es-fs-label"><i class="fas fa-bible"></i> Versículo de Memoria · <strong id="esFsVerseCita">Hebreos 4:12</strong></span>
                         <p id="esFsVerseText" class="es-fs-verse-text"></p>
                     </div>
 
@@ -344,7 +352,7 @@
     }
 
     function renderCurrentQuestion() {
-        const list = MSTATE.preguntas.length > 0 ? MSTATE.preguntas : FALLBACK_PREGUNTAS_L9;
+        const list = MSTATE.preguntas.length > 0 ? MSTATE.preguntas : FALLBACK_PREGUNTAS_L10;
         if (MSTATE.qIndex < 0) MSTATE.qIndex = list.length - 1;
         if (MSTATE.qIndex >= list.length) MSTATE.qIndex = 0;
 
@@ -469,8 +477,8 @@
         const timerEl = document.getElementById('esFsTimerDisplay');
         const mainTimer = document.getElementById('esTimerDisplay');
 
-        if (titleEl) titleEl.textContent = `Lección ${s.numero_leccion || 9}: ${s.titulo_leccion || 'Poniendo a prueba a los profetas'}`;
-        if (citaEl) citaEl.textContent = s.versiculo_cita || '1 Juan 4:1';
+        if (titleEl) titleEl.textContent = `Lección ${s.numero_leccion || 10}: ${s.titulo_leccion || 'Autoridad y relevancia proféticas'}`;
+        if (citaEl) citaEl.textContent = s.versiculo_cita || 'Hebreos 4:12';
         if (verseEl) verseEl.textContent = `“${s.versiculo_texto || ''}”`;
         if (timerEl && mainTimer) timerEl.textContent = mainTimer.textContent;
         if (notesEl) {
@@ -504,8 +512,12 @@
 
     function syncSemanaToMaestro(semana) {
         if (!semana) return;
+        const lec = semana.numero_leccion || 10;
         const linkMae = document.getElementById('esLinkFolletoMaestro');
         const linkEgw = document.getElementById('esLinkNotasEgw');
+        const diasPill = document.getElementById('esDiasPdfPill');
+        const maePill = document.getElementById('esMaePdfPill');
+        const egwPill = document.getElementById('esEgwPdfPill');
         const qKicker = document.getElementById('esQBankKicker');
         const maeKicker = document.getElementById('esResumenMaeKicker');
         const maeTitulo = document.getElementById('esResumenMaeTitulo');
@@ -513,16 +525,19 @@
 
         if (linkMae && semana.pdf_maestros_url) linkMae.href = semana.pdf_maestros_url;
         if (linkEgw && semana.notas_egw_url) linkEgw.href = semana.notas_egw_url;
-        if (qKicker) qKicker.textContent = `Dinámica Participativa · Lección ${semana.numero_leccion || 9}`;
-        if (maeKicker) maeKicker.textContent = `Guía Rápida del Maestro · Lección ${semana.numero_leccion || 9}`;
+        if (diasPill) diasPill.textContent = `Estudio Diario · Lección ${lec}`;
+        if (maePill) maePill.textContent = `Guía Didáctica · Lección ${lec}`;
+        if (egwPill) egwPill.textContent = `Espíritu de Profecía · Lección ${lec}`;
+        if (qKicker) qKicker.textContent = `Dinámica Participativa · Lección ${lec}`;
+        if (maeKicker) maeKicker.textContent = `Guía Rápida del Maestro · Lección ${lec}`;
         if (maeTitulo && semana.titulo_leccion) maeTitulo.textContent = `Cómo enseñar "${semana.titulo_leccion}"`;
         if (maeTexto && semana.resumen_maestro) maeTexto.textContent = semana.resumen_maestro;
 
         if (Array.isArray(semana.preguntas_maestro) && semana.preguntas_maestro.length > 0) {
-            const isOldDefaultL9 = semana.numero_leccion === 9
-                && semana.preguntas_maestro[1]
-                && String(semana.preguntas_maestro[1].categoria || '') === 'Discernimiento';
-            MSTATE.preguntas = isOldDefaultL9 ? FALLBACK_PREGUNTAS_L9.slice() : semana.preguntas_maestro;
+            MSTATE.preguntas = semana.preguntas_maestro.slice();
+            MSTATE.qIndex = 0;
+        } else {
+            MSTATE.preguntas = FALLBACK_PREGUNTAS_L10.slice();
             MSTATE.qIndex = 0;
         }
         renderCurrentQuestion();
@@ -536,14 +551,25 @@
         const btnHint = document.getElementById('esBtnToggleHint');
         const btnOpenFs = document.getElementById('esBtnOpenDarClase');
         const heroFsBtn = document.getElementById('esHeroBtnDarClase');
+        const linkDias = document.getElementById('esLinkFolletoPorDias');
         const linkMae = document.getElementById('esLinkFolletoMaestro');
         const linkEgw = document.getElementById('esLinkNotasEgw');
 
+        if (linkDias) {
+            linkDias.addEventListener('click', (e) => {
+                if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
+                    e.preventDefault();
+                    const lec = getSemana().numero_leccion || 10;
+                    window.ESCUELA_SABATICA.openPdf(linkDias.href, `Folleto de la Lección por Días · Lección ${lec}`);
+                }
+            });
+        }
         if (linkMae) {
             linkMae.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    window.ESCUELA_SABATICA.openPdf(linkMae.href, 'Comentarios del Maestro · Lección 9');
+                    const lec = getSemana().numero_leccion || 10;
+                    window.ESCUELA_SABATICA.openPdf(linkMae.href, `Comentarios del Maestro · Lección ${lec}`);
                 }
             });
         }
@@ -551,7 +577,8 @@
             linkEgw.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    window.ESCUELA_SABATICA.openPdf(linkEgw.href, 'Notas de Elena G. de White · Lección 9');
+                    const lec = getSemana().numero_leccion || 10;
+                    window.ESCUELA_SABATICA.openPdf(linkEgw.href, `Notas de Elena G. de White · Lección ${lec}`);
                 }
             });
         }

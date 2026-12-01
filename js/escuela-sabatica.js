@@ -12,29 +12,35 @@
     const FALLBACK_SEMANA = {
         trimestre: '4° Trimestre 2026',
         tema_trimestre: 'El Don de Profecía',
-        numero_leccion: 9,
-        titulo_leccion: 'Poniendo a prueba a los profetas',
-        fecha_semana: '4° Trimestre 2026 · Lección 9',
-        versiculo_cita: '1 Juan 4:1',
-        versiculo_texto: 'Amados, no creáis a todo espíritu, sino probad los espíritus si son de Dios; porque muchos falsos profetas han salido por el mundo.',
+        numero_leccion: 10,
+        titulo_leccion: 'Autoridad y relevancia proféticas',
+        fecha_semana: '4° Trimestre 2026 · Lección 10',
+        versiculo_cita: 'Hebreos 4:12',
+        versiculo_texto: 'Porque la palabra de Dios es viva y eficaz, y más penetrante que toda espada de dos filos: y que alcanza hasta partir el alma, y aun el espíritu, y las coyunturas y tuétanos, y discierne los pensamientos y las intenciones del corazón.',
         pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/LeccionAdultos4to2026.pdf',
-        pdf_maestros_url: 'https://s3.us-east-2.wasabisys.com/files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/Comentarios%20del%20Maestro%209.pdf',
-        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/9%20Lecci%C3%B3n%209_%20Poniendo%20a%20prueba%20a%20los%20profetas%20.pdf',
+        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/Comentarios%20del%20Maestro%2010.pdf',
+        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/10%20Lecci%C3%B3n%2010_%20Autoridad%20y%20relevancia%20prof%C3%A9ticas%20.pdf',
         audio_url: '',
-        resumen_estudiante: 'En un mundo lleno de voces y mensajes espirituales, Dios no nos deja sin brújula. En esta lección descubrimos que el apóstol Juan nos llama a no creer a todo espíritu, sino a examinar todo a la luz de la Palabra de Dios (1 Juan 4:1). La Biblia presenta cuatro pruebas claras para reconocer a un verdadero mensajero de Dios: (1) Armonía total con la Ley y las Escrituras (Isaías 8:20), (2) Cumplimiento fiel de sus profecías (Deuteronomio 18:21-22), (3) Exaltación genuina de Jesucristo como Señor encarnado (1 Juan 4:2-3), y (4) Frutos espirituales visibles en su vida y ministerio (Mateo 7:15-20). Cuando aplicamos estas pruebas con oración, nuestro discernimiento se fortalece y nuestra fe permanece firme en Cristo.',
-        resumen_maestro: 'Objetivo de la clase: Guiar a los estudiantes a comprender que poner a prueba el don profético no es falta de fe, sino obediencia bíblica (1 Tes. 5:19-21). Enfoque pedagógico: Evite el debate estéril sobre falsos profetas modernos y centre la clase en las 4 pruebas bíblicas positivas que protegen a la iglesia. Punto clave a aclarar: Explique con claridad cómo funcionan las profecías condicionales (Jeremías 18:7-10; Jonás en Nínive) frente a Deuteronomio 18:22. Cierre y llamado: Presente el don de profecía como la "luz menor" que siempre conduce a la "luz mayor" (la Biblia) y desafíe a cada miembro a estudiar las Escrituras cada día como los creyentes de Berea (Hechos 17:11).',
+        resumen_estudiante: '¿De dónde nace la autoridad de un profeta? En esta lección descubrimos que ningún mensajero de Dios habla por iniciativa propia, sino como representante enviado y respaldado por el Señor (Éxodo 4:10-16). Toda autoridad espiritual tiene su centro en Jesucristo, la Palabra encarnada (Lucas 8:22-25), y encuentra su regla suprema de fe y práctica en las Sagradas Escrituras, cuya Palabra es viva, eficaz y capaz de transformar el corazón (Hebreos 4:12). También exploramos cómo Dios guía el orden de Su iglesia y cómo tanto los profetas canónicos como los no canónicos (incluyendo el don profético en el tiempo del fin) cumplen una misión vigente: fortalecer al pueblo de Dios y señalar siempre hacia la Biblia.',
+        resumen_maestro: 'Objetivo de la clase: Guiar a los estudiantes a comprender que la autoridad profética no proviene del prestigio humano, sino de Dios mismo, tiene su centro en Jesucristo y encuentra en la Biblia su norma suprema (Hebreos 4:12). Enfoque pedagógico: Conecte el recorrido semanal —Moisés como portavoz de Dios (Éxodo 4), el señorío de Cristo (Lucas 8), la autoridad bíblica y el orden de la iglesia— en un diálogo práctico y edificante. Punto clave a aclarar: Explique con sencillez la diferencia entre profetas canónicos y no canónicos (Natán, Juan el Bautista y el don profético en el tiempo del fin): los escritos no canónicos nunca añaden ni reemplazan al canon bíblico, sino que confirman su autoridad y señalan siempre hacia las Escrituras. Cierre y llamado: Invite a la clase a permitir que la Palabra viva y eficaz de Dios gobierne sus decisiones personales y fortalezca la unidad de la iglesia.',
         videos: [
             {
-                id: 'p1qEgixAQjs',
-                titulo: '9. Poniendo a prueba a los profetas — El Don de Profecía',
+                id: '_eH3R5xIuwk',
+                titulo: '10. Autoridad y relevancia proféticas — El Don de Profecía',
                 canal: 'Escuela Sabática SUMtv',
-                descripcion: 'Repaso completo y profundo de la Lección 9 sobre las pruebas bíblicas para discernir el verdadero don profético.'
+                descripcion: 'Repaso completo y profundo de la Lección 10 sobre la autoridad divina de los profetas, Cristo y las Sagradas Escrituras.'
             },
             {
-                id: 'ivDsyF21_r8',
-                titulo: 'Repaso Complementario — Lección 9',
-                canal: 'Escuela Sabática',
-                descripcion: 'Comentarios adicionales, contexto bíblico y aplicación práctica para el estudio personal y la clase del sábado.'
+                id: 'XpQfLq12pFA',
+                titulo: 'Lección 10: Autoridad y relevancia proféticas',
+                canal: 'Alejandro Bullón',
+                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón sobre el mensaje central y la relevancia actual de la Lección 10.'
+            },
+            {
+                id: 'sZ_4AnAwCfg',
+                titulo: 'Lección 10: Representantes de la autoridad divina',
+                canal: 'Pastor Joel Flores',
+                descripcion: 'Estudio expositivo de la Lección 10 analizando el llamado profético y cómo Dios habla con autoridad a Su iglesia hoy.'
             }
         ],
         preguntas_maestro: []
@@ -177,10 +183,14 @@
             heroSub.innerHTML = `Tu centro de estudio semanal de <strong>IASD Belén</strong>: folleto oficial en PDF, práctica del versículo, audio, videos de repaso y herramientas para toda la familia.`;
         }
         if (heroPdf && s.pdf_adultos_url) {
-            heroPdf.href = s.pdf_adultos_url;
+            const basePdf = String(s.pdf_adultos_url).split('#')[0];
+            const pageAttr = heroPdf.getAttribute('data-pdf-page');
+            heroPdf.href = pageAttr ? `${basePdf}#page=${pageAttr}` : basePdf;
         }
         if (famAdultosPdf && s.pdf_adultos_url) {
-            famAdultosPdf.href = s.pdf_adultos_url;
+            const basePdf = String(s.pdf_adultos_url).split('#')[0];
+            const pageAttr = famAdultosPdf.getAttribute('data-pdf-page');
+            famAdultosPdf.href = pageAttr ? `${basePdf}#page=${pageAttr}` : basePdf;
         }
         if (videosKicker) {
             videosKicker.textContent = `Repaso en Video · Lección ${s.numero_leccion}`;
@@ -320,14 +330,14 @@
     // =========================================================================
     // 4. AUDIO REAL DE LA LECCIÓN (7 DÍAS MP3 + AUDIO SEMANAL PERSONALIZADO)
     // =========================================================================
-    const AUDIO_DIAS_L9 = [
-        { label: 'Lección 9 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-SABADO.mp3' },
-        { label: 'Lección 9 · Domingo (El papel de lo sobrenatural)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-DOMINGO.mp3' },
-        { label: 'Lección 9 · Lunes (En armonía con la Biblia)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-LUNES.mp3' },
-        { label: 'Lección 9 · Martes (La encarnación de Cristo)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-MARTES.mp3' },
-        { label: 'Lección 9 · Miércoles (Frutos positivos)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-MIERCOLES.mp3' },
-        { label: 'Lección 9 · Jueves (Profecías cumplidas)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-JUEVES.mp3' },
-        { label: 'Lección 9 · Viernes (Para estudiar y meditar)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-9-VIERNES.mp3' }
+    const AUDIO_DIAS_L10 = [
+        { label: 'Lección 10 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-SABADO.mp3' },
+        { label: 'Lección 10 · Domingo (Representantes de la autoridad divina)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-DOMINGO.mp3' },
+        { label: 'Lección 10 · Lunes (La autoridad de Jesús)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-LUNES.mp3' },
+        { label: 'Lección 10 · Martes (La autoridad bíblica)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-MARTES.mp3' },
+        { label: 'Lección 10 · Miércoles (Autoridad organizativa)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-MIERCOLES.mp3' },
+        { label: 'Lección 10 · Jueves (Profetas canónicos y no canónicos)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-JUEVES.mp3' },
+        { label: 'Lección 10 · Viernes (Hablando con autoridad)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-VIERNES.mp3' }
     ];
 
     function initAudioDaysPlayer() {
@@ -339,7 +349,7 @@
         bar.querySelectorAll('[data-audio-day]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = parseInt(btn.getAttribute('data-audio-day'), 10) || 0;
-                const item = AUDIO_DIAS_L9[idx];
+                const item = AUDIO_DIAS_L10[idx];
                 if (!item) return;
                 bar.querySelectorAll('[data-audio-day]').forEach(b => b.classList.toggle('active', b === btn));
                 if (titleEl) titleEl.textContent = item.label;
@@ -626,19 +636,32 @@
         if (!modal || !iframe) return;
 
         let currentUrl = '';
-        let useGoogleViewer = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        let currentPage = '';
+        let usePdfJsViewer = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
 
         function loadFrame() {
             if (!currentUrl) return;
-            iframe.src = useGoogleViewer
-                ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(currentUrl)}`
-                : `${currentUrl}#toolbar=1&navpanes=0`;
+            const cleanUrl = currentUrl.split('#')[0];
+            const pageFragment = currentPage ? `page=${encodeURIComponent(currentPage)}` : '';
+            if (usePdfJsViewer) {
+                iframe.src = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(cleanUrl)}${pageFragment ? '#' + pageFragment : ''}`;
+            } else {
+                const hash = pageFragment ? `#${pageFragment}&toolbar=1&navpanes=0` : '#toolbar=1&navpanes=0';
+                iframe.src = `${cleanUrl}${hash}`;
+            }
         }
 
-        function openPdf(url, title) {
-            currentUrl = url;
+        function openPdf(url, title, page) {
+            const parts = String(url || '').split('#');
+            currentUrl = parts[0];
+            let resolvedPage = page ? String(page).trim() : '';
+            if (!resolvedPage && parts[1]) {
+                const m = parts[1].match(/page=(\d+)/i);
+                if (m) resolvedPage = m[1];
+            }
+            currentPage = resolvedPage;
             if (titleEl) titleEl.textContent = title || 'Folleto de Escuela Sabática';
-            if (dlBtn) dlBtn.href = url;
+            if (dlBtn) dlBtn.href = currentPage ? `${currentUrl}#page=${currentPage}` : currentUrl;
             loadFrame();
             modal.classList.add('open');
             modal.setAttribute('aria-hidden', 'false');
@@ -657,13 +680,14 @@
                 e.preventDefault();
                 const url = link.getAttribute('href');
                 const title = link.getAttribute('data-pdf-title') || link.textContent.trim();
-                if (url) openPdf(url, title);
+                const page = link.getAttribute('data-pdf-page') || '';
+                if (url) openPdf(url, title, page);
             });
         });
 
         if (altBtn) {
             altBtn.addEventListener('click', () => {
-                useGoogleViewer = !useGoogleViewer;
+                usePdfJsViewer = !usePdfJsViewer;
                 loadFrame();
             });
         }

@@ -11,7 +11,7 @@
     const FSTATE = {
         items: [],
         filtro: 'todos',
-        leccion: 9,
+        leccion: 10,
         replyingTo: null,
         channel: null,
         cargando: false
@@ -76,7 +76,7 @@
                         alt="Comunidad de estudio bíblico IASD Belén" />
                     <div class="es-foro-banner-scrim"></div>
                     <div class="es-foro-banner-inner">
-                        <span class="es-foro-live-pill"><span class="es-live-dot"></span> Conectado en vivo · Lección <span id="esForoLeccionNum">9</span></span>
+                        <span class="es-foro-live-pill"><span class="es-live-dot"></span> Conectado en vivo · Lección <span id="esForoLeccionNum">10</span></span>
                         <h3>“Hierro con hierro se aguza; así el hombre aguza el rostro de su amigo.”</h3>
                         <p>Cada pregunta que envíes avisa automáticamente al equipo de Escuela Sabática para que reciba respuesta.</p>
                     </div>
