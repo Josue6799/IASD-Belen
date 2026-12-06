@@ -29,8 +29,45 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         const prevBtn = document.getElementById('ccPrevBtn');
         const nextBtn = document.getElementById('ccNextBtn');
         const speedBtns = document.querySelectorAll('[data-cc-speed]');
+        const playPauseBtn = document.getElementById('ccPlayPauseBtn');
+        const seekBar = document.getElementById('ccSeekBar');
+        const timeCurrentEl = document.getElementById('ccTimeCurrent');
+        const timeDurationEl = document.getElementById('ccTimeDuration');
+        const rewindBtn = document.getElementById('ccRewindBtn');
+        const forwardBtn = document.getElementById('ccForwardBtn');
 
         let currentIndex = 0;
+        let isSeeking = false;
+
+        function formatTime(secs) {
+            if (!isFinite(secs) || secs < 0) return '0:00';
+            const total = Math.floor(secs);
+            const mins = Math.floor(total / 60);
+            const rem = total % 60;
+            return `${mins}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function updatePlayButtonUI() {
+            if (!playPauseBtn || !player) return;
+            const icon = playPauseBtn.querySelector('i');
+            if (icon) {
+                icon.className = player.paused ? 'fas fa-play' : 'fas fa-pause';
+            }
+            playPauseBtn.classList.toggle('is-playing', !player.paused);
+        }
+
+        function updateSeekUI() {
+            if (!player || !seekBar) return;
+            const dur = isFinite(player.duration) && player.duration > 0 ? player.duration : 0;
+            const cur = isFinite(player.currentTime) ? player.currentTime : 0;
+            const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+            if (!isSeeking) {
+                seekBar.value = pct.toFixed(2);
+            }
+            seekBar.style.setProperty('--cc-progress', `${pct.toFixed(2)}%`);
+            if (timeCurrentEl) timeCurrentEl.textContent = formatTime(cur);
+            if (timeDurationEl) timeDurationEl.textContent = formatTime(dur);
+        }
 
         function renderList() {
             if (!listEl) return;
@@ -64,6 +101,8 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
                 player.playbackRate = rate;
                 if (autoplay) player.play().catch(() => {});
             }
+            updateSeekUI();
+            updatePlayButtonUI();
             renderList();
         }
 
@@ -82,12 +121,63 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         }
 
         if (player) {
+            player.addEventListener('play', updatePlayButtonUI);
+            player.addEventListener('pause', updatePlayButtonUI);
+            player.addEventListener('loadedmetadata', updateSeekUI);
+            player.addEventListener('durationchange', updateSeekUI);
+            player.addEventListener('timeupdate', updateSeekUI);
             player.addEventListener('ended', () => {
+                updatePlayButtonUI();
                 if (currentIndex + 1 < CC_CHAPTERS.length) {
                     selectChapter(currentIndex + 1, true);
                 }
             });
         }
+
+        if (playPauseBtn && player) {
+            playPauseBtn.addEventListener('click', () => {
+                if (player.paused) {
+                    player.play().catch(() => {});
+                } else {
+                    player.pause();
+                }
+            });
+        }
+
+        if (seekBar && player) {
+            const applySeek = () => {
+                const dur = isFinite(player.duration) && player.duration > 0 ? player.duration : 0;
+                const pct = parseFloat(seekBar.value) || 0;
+                seekBar.style.setProperty('--cc-progress', `${pct}%`);
+                if (dur > 0) {
+                    const targetTime = (pct / 100) * dur;
+                    if (timeCurrentEl) timeCurrentEl.textContent = formatTime(targetTime);
+                    player.currentTime = targetTime;
+                }
+            };
+            seekBar.addEventListener('pointerdown', () => { isSeeking = true; });
+            seekBar.addEventListener('pointerup', () => { isSeeking = false; applySeek(); });
+            seekBar.addEventListener('input', applySeek);
+            seekBar.addEventListener('change', () => { isSeeking = false; applySeek(); });
+        }
+
+        if (rewindBtn && player) {
+            rewindBtn.addEventListener('click', () => {
+                player.currentTime = Math.max(0, (player.currentTime || 0) - 15);
+                updateSeekUI();
+            });
+        }
+
+        if (forwardBtn && player) {
+            forwardBtn.addEventListener('click', () => {
+                const dur = isFinite(player.duration) && player.duration > 0 ? player.duration : (player.currentTime || 0) + 15;
+                player.currentTime = Math.min(dur, (player.currentTime || 0) + 15);
+                updateSeekUI();
+            });
+        }
+
+        updatePlayButtonUI();
+        updateSeekUI();
 
         speedBtns.forEach(btn => {
             btn.addEventListener('click', () => {

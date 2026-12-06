@@ -12,35 +12,29 @@
     const FALLBACK_SEMANA = {
         trimestre: '4° Trimestre 2026',
         tema_trimestre: 'El Don de Profecía',
-        numero_leccion: 10,
-        titulo_leccion: 'Autoridad y relevancia proféticas',
-        fecha_semana: '4° Trimestre 2026 · Lección 10',
-        versiculo_cita: 'Hebreos 4:12',
-        versiculo_texto: 'Porque la palabra de Dios es viva y eficaz, y más penetrante que toda espada de dos filos: y que alcanza hasta partir el alma, y aun el espíritu, y las coyunturas y tuétanos, y discierne los pensamientos y las intenciones del corazón.',
+        numero_leccion: 11,
+        titulo_leccion: 'Manifestación profética en momentos cruciales',
+        fecha_semana: '4° Trimestre 2026 · Lección 11',
+        versiculo_cita: 'Amós 3:7',
+        versiculo_texto: 'Nada hace Dios, el Señor, sin revelar su secreto a sus siervos los profetas.',
         pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/LeccionAdultos4to2026.pdf',
-        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/Comentarios%20del%20Maestro%2010.pdf',
-        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/10%20Lecci%C3%B3n%2010_%20Autoridad%20y%20relevancia%20prof%C3%A9ticas%20.pdf',
+        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/11-comentarios-del-maestro_es.pdf',
+        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/11%20Lecci%C3%B3n%2011_%20Manifestaci%C3%B3n%20prof%C3%A9tica%20en%20momentos.pdf',
         audio_url: '',
-        resumen_estudiante: '¿De dónde nace la autoridad de un profeta? En esta lección descubrimos que ningún mensajero de Dios habla por iniciativa propia, sino como representante enviado y respaldado por el Señor (Éxodo 4:10-16). Toda autoridad espiritual tiene su centro en Jesucristo, la Palabra encarnada (Lucas 8:22-25), y encuentra su regla suprema de fe y práctica en las Sagradas Escrituras, cuya Palabra es viva, eficaz y capaz de transformar el corazón (Hebreos 4:12). También exploramos cómo Dios guía el orden de Su iglesia y cómo tanto los profetas canónicos como los no canónicos (incluyendo el don profético en el tiempo del fin) cumplen una misión vigente: fortalecer al pueblo de Dios y señalar siempre hacia la Biblia.',
-        resumen_maestro: 'Objetivo de la clase: Guiar a los estudiantes a comprender que la autoridad profética no proviene del prestigio humano, sino de Dios mismo, tiene su centro en Jesucristo y encuentra en la Biblia su norma suprema (Hebreos 4:12). Enfoque pedagógico: Conecte el recorrido semanal —Moisés como portavoz de Dios (Éxodo 4), el señorío de Cristo (Lucas 8), la autoridad bíblica y el orden de la iglesia— en un diálogo práctico y edificante. Punto clave a aclarar: Explique con sencillez la diferencia entre profetas canónicos y no canónicos (Natán, Juan el Bautista y el don profético en el tiempo del fin): los escritos no canónicos nunca añaden ni reemplazan al canon bíblico, sino que confirman su autoridad y señalan siempre hacia las Escrituras. Cierre y llamado: Invite a la clase a permitir que la Palabra viva y eficaz de Dios gobierne sus decisiones personales y fortalezca la unidad de la iglesia.',
+        resumen_estudiante: 'A lo largo de toda la historia bíblica, Dios nunca ha dejado a Su pueblo sin dirección en los momentos más decisivos (Amós 3:7). Antes del diluvio envió a Noé como pregonero de justicia; en tiempos de opresión levantó a Débora; en medio de la apostasía llamó al arrepentimiento mediante Elías; durante el exilio envió esperanza y restauración; y en la isla de Patmos dio a Juan el Apocalipsis para sostener a la iglesia en el tiempo de espera. Así también, en el tiempo del fin, el Señor sigue guiando a Su pueblo mediante Su Palabra y la voz profética.',
+        resumen_maestro: 'Objetivo de la clase: Guiar a los estudiantes a ver el patrón amoroso de Dios a lo largo de la historia (Amós 3:7): en cada momento crucial, el Señor levanta voces proféticas para advertir del peligro, llamar al arrepentimiento y ofrecer salvación. Enfoque pedagógico: Recorra con la clase la línea histórica de la semana —Noé antes del diluvio (2 Ped. 2:5), Débora en los días de los jueces (Juec. 4), Elías en el Carmelo (1 Rey. 18), los profetas en el exilio (Isa. 59; Neh. 9:30) y Juan en Patmos (Apoc. 1:1-3)— mostrando que detrás de cada advertencia profética late la gracia redentora de Cristo. Punto clave a aclarar: Explique cómo el surgimiento del ministerio profético en 1844 continúa el mismo patrón bíblico de Dios al consolar, organizar y guiar a Su pueblo en el tiempo del fin, siempre en total subordinación a la Biblia. Cierre y llamado: Invite a la clase a escuchar con humildad la voz de Dios hoy y a prepararse con esperanza para el pronto regreso de Jesús.',
         videos: [
             {
-                id: '_eH3R5xIuwk',
-                titulo: '10. Autoridad y relevancia proféticas — El Don de Profecía',
+                id: '5yP4iEUBAyI',
+                titulo: '11. Manifestación profética en momentos cruciales — El Don de Profecía',
                 canal: 'Escuela Sabática SUMtv',
-                descripcion: 'Repaso completo y profundo de la Lección 10 sobre la autoridad divina de los profetas, Cristo y las Sagradas Escrituras.'
+                descripcion: 'Repaso completo de la Lección 11 sobre cómo Dios levanta voces proféticas en los momentos decisivos de la historia.'
             },
             {
-                id: 'XpQfLq12pFA',
-                titulo: 'Lección 10: Autoridad y relevancia proféticas',
+                id: 'Nt5jfWcvrtc',
+                titulo: 'Lección 11 — Autoridad y Relevancia Proféticas',
                 canal: 'Alejandro Bullón',
-                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón sobre el mensaje central y la relevancia actual de la Lección 10.'
-            },
-            {
-                id: 'sZ_4AnAwCfg',
-                titulo: 'Lección 10: Representantes de la autoridad divina',
-                canal: 'Pastor Joel Flores',
-                descripcion: 'Estudio expositivo de la Lección 10 analizando el llamado profético y cómo Dios habla con autoridad a Su iglesia hoy.'
+                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón para el estudio de esta semana en la Escuela Sabática.'
             }
         ],
         preguntas_maestro: []
@@ -230,7 +224,10 @@
                 .limit(1);
 
             if (!error && Array.isArray(data) && data.length > 0) {
-                STATE.semana = Object.assign({}, FALLBACK_SEMANA, data[0]);
+                const remoteNum = Number(data[0].numero_leccion) || 0;
+                if (remoteNum >= FALLBACK_SEMANA.numero_leccion) {
+                    STATE.semana = Object.assign({}, FALLBACK_SEMANA, data[0]);
+                }
             }
         } catch (e) {
             console.warn('[Escuela Sabática] Usando datos de respaldo:', e);
@@ -330,14 +327,14 @@
     // =========================================================================
     // 4. AUDIO REAL DE LA LECCIÓN (7 DÍAS MP3 + AUDIO SEMANAL PERSONALIZADO)
     // =========================================================================
-    const AUDIO_DIAS_L10 = [
-        { label: 'Lección 10 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-SABADO.mp3' },
-        { label: 'Lección 10 · Domingo (Representantes de la autoridad divina)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-DOMINGO.mp3' },
-        { label: 'Lección 10 · Lunes (La autoridad de Jesús)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-LUNES.mp3' },
-        { label: 'Lección 10 · Martes (La autoridad bíblica)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-MARTES.mp3' },
-        { label: 'Lección 10 · Miércoles (Autoridad organizativa)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-MIERCOLES.mp3' },
-        { label: 'Lección 10 · Jueves (Profetas canónicos y no canónicos)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-JUEVES.mp3' },
-        { label: 'Lección 10 · Viernes (Hablando con autoridad)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-10-VIERNES.mp3' }
+    const AUDIO_DIAS_L11 = [
+        { label: 'Lección 11 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-SABADO.mp3' },
+        { label: 'Lección 11 · Domingo (Advertencia de desastre)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-DOMINGO.mp3' },
+        { label: 'Lección 11 · Lunes (Una madre en Israel)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-LUNES.mp3' },
+        { label: 'Lección 11 · Martes (Un llamado al arrepentimiento)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-MARTES.mp3' },
+        { label: 'Lección 11 · Miércoles (Esperanza en el exilio)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-MIERCOLES.mp3' },
+        { label: 'Lección 11 · Jueves (Un profeta para el tiempo de espera)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-JUEVES.mp3' },
+        { label: 'Lección 11 · Viernes (La voz profética)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-VIERNES.mp3' }
     ];
 
     function initAudioDaysPlayer() {
@@ -349,7 +346,7 @@
         bar.querySelectorAll('[data-audio-day]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = parseInt(btn.getAttribute('data-audio-day'), 10) || 0;
-                const item = AUDIO_DIAS_L10[idx];
+                const item = AUDIO_DIAS_L11[idx];
                 if (!item) return;
                 bar.querySelectorAll('[data-audio-day]').forEach(b => b.classList.toggle('active', b === btn));
                 if (titleEl) titleEl.textContent = item.label;
