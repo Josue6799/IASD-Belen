@@ -768,151 +768,280 @@
 
     <!-- Control de Autenticación y Navegación Exclusiva de Admin -->
     <script>
-        const ADMIN_CREDENTIALS = {
-            email: 'josuemcas24@gmail.com',
-            emails: [
-                'josuemcas24@gmail.com',
-                'saraestheralvarez383@gmail.com',
-                'jacabar.07@gmail.com'
-            ],
-            password: 'admin2026'
-        };
+        (function () {
+            const _AUTH_SALT = 'IASD_BELEN_AUTH_V2::2026::7f9a3c1e8b4d2a6f';
+            const _AUTH_ROUNDS = 1000;
+            const _AUTHORIZED_HASHES = Object.freeze([
+                '47d5f54570af75c7a93b485470cd3f5d63ae0be641dbb8854e3c2b9c84c5c490',
+                '684428591fb1e587267f8eed6d25357d96b90561165e4ea37c46730e3bf9c434',
+                'f4197e370040538e5359bd1f6b6e8a4051bd55154bb9c4a1886b67f380ebf37a'
+            ]);
 
-        function checkAdminAuth() {
-            const isAuth = sessionStorage.getItem('iasd_admin_authenticated') === 'true';
-            const loginOverlay = document.getElementById('login-admin-overlay');
-            const panel = document.getElementById('panelAdminGeneral');
+            let _failedAttempts = 0;
+            let _lockUntil = 0;
+            let _validatingLogin = false;
 
-            if (isAuth) {
-                if (loginOverlay) loginOverlay.style.setProperty('display', 'none', 'important');
-                if (panel) {
-                    panel.style.setProperty('display', 'flex', 'important');
-                    document.body.style.overflow = 'hidden';
+            function _sha256Fallback(ascii) {
+                const utf8 = unescape(encodeURIComponent(ascii));
+                function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+                const maxWord = Math.pow(2, 32);
+                const words = [];
+                const bitLen = utf8.length * 8;
+                const hash = [];
+                const k = [];
+                let p = 0;
+                const comp = {};
+                for (let c = 2; p < 64; c++) {
+                    if (!comp[c]) {
+                        for (let i = 0; i < 313; i += c) comp[i] = c;
+                        hash[p] = (Math.pow(c, 0.5) * maxWord) | 0;
+                        k[p++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+                    }
                 }
-                const mainContent = document.getElementById('adminMainContent');
-                if (mainContent) mainContent.scrollTop = 0;
-                if (typeof renderizarTarjetasAdmin === 'function') {
-                    renderizarTarjetasAdmin();
+                let msg = utf8 + '\x80';
+                while ((msg.length % 64) - 56) msg += '\x00';
+                for (let i = 0; i < msg.length; i++) {
+                    words[i >> 2] |= msg.charCodeAt(i) << (((3 - i) % 4) * 8);
                 }
-            } else {
-                if (panel) panel.style.setProperty('display', 'none', 'important');
-                if (loginOverlay) loginOverlay.style.setProperty('display', 'flex', 'important');
-                const emailInput = document.getElementById('login-email');
-                if (emailInput) setTimeout(() => emailInput.focus(), 250);
+                words[words.length] = (bitLen / maxWord) | 0;
+                words[words.length] = bitLen;
+                for (let j = 0; j < words.length;) {
+                    const w = words.slice(j, (j += 16));
+                    const old = hash.slice(0);
+                    for (let i = 0; i < 64; i++) {
+                        const w15 = w[i - 15], w2 = w[i - 2];
+                        const a = hash[0], e = hash[4];
+                        const t1 = hash[7]
+                            + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+                            + ((e & hash[5]) ^ (~e & hash[6]))
+                            + k[i]
+                            + (w[i] = (i < 16) ? w[i] : (
+                                w[i - 16]
+                                + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                                + w[i - 7]
+                                + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+                            ) | 0);
+                        const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+                            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                        hash.unshift((t1 + t2) | 0);
+                        hash[4] = (hash[4] + t1) | 0;
+                        hash.pop();
+                    }
+                    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+                }
+                let out = '';
+                for (let i = 0; i < 8; i++) {
+                    for (let j = 3; j + 1; j--) {
+                        const b = (hash[i] >> (j * 8)) & 255;
+                        out += (b < 16 ? '0' : '') + b.toString(16);
+                    }
+                }
+                return out;
             }
-        }
 
-        function validarLoginAdmin() {
-            const inputEmail = document.getElementById('login-email');
-            const inputPassword = document.getElementById('login-password');
-            const errorDiv = document.getElementById('login-error');
-            const card = document.querySelector('.login-card');
-
-            const email = (inputEmail ? inputEmail.value : '').trim().toLowerCase();
-            const password = (inputPassword ? inputPassword.value : '').trim();
-
-            if (!email || !password) {
-                if (errorDiv) {
-                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Por favor completa todos los campos.';
-                    errorDiv.style.display = 'flex';
+            async function _deriveCredentialHash(email, password) {
+                let current = _AUTH_SALT + ':' + email + ':' + password;
+                if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+                    const enc = new TextEncoder();
+                    for (let i = 0; i < _AUTH_ROUNDS; i++) {
+                        const buf = await window.crypto.subtle.digest('SHA-256', enc.encode(current));
+                        const arr = new Uint8Array(buf);
+                        let hex = '';
+                        for (let j = 0; j < arr.length; j++) {
+                            hex += arr[j].toString(16).padStart(2, '0');
+                        }
+                        current = hex;
+                    }
+                    return current;
                 }
-                if (!email && inputEmail) inputEmail.focus();
-                else if (inputPassword) inputPassword.focus();
-                return;
+                for (let i = 0; i < _AUTH_ROUNDS; i++) {
+                    current = _sha256Fallback(current);
+                }
+                return current;
             }
 
-            const isAuthorizedEmail = ADMIN_CREDENTIALS.emails
-                .map(e => e.toLowerCase())
-                .includes(email);
+            function _timingSafeEqual(a, b) {
+                if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+                let diff = 0;
+                for (let i = 0; i < a.length; i++) {
+                    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+                }
+                return diff === 0;
+            }
 
-            if (isAuthorizedEmail && password === ADMIN_CREDENTIALS.password) {
-                sessionStorage.setItem('iasd_admin_authenticated', 'true');
+            function checkAdminAuth() {
+                const isAuth = sessionStorage.getItem('iasd_admin_authenticated') === 'true'
+                    || localStorage.getItem('iasd_admin_authenticated') === 'true';
                 const loginOverlay = document.getElementById('login-admin-overlay');
-                if (loginOverlay) loginOverlay.style.setProperty('display', 'none', 'important');
                 const panel = document.getElementById('panelAdminGeneral');
-                if (panel) {
-                    panel.style.setProperty('display', 'flex', 'important');
-                    document.body.style.overflow = 'hidden';
-                }
-                const mainContent = document.getElementById('adminMainContent');
-                if (mainContent) mainContent.scrollTop = 0;
-                if (typeof renderizarTarjetasAdmin === 'function') {
-                    renderizarTarjetasAdmin();
-                }
-                if (inputPassword) inputPassword.value = '';
-                if (errorDiv) errorDiv.style.display = 'none';
-            } else {
-                if (errorDiv) {
-                    errorDiv.innerHTML = '<i class="fas fa-times-circle"></i> Credenciales incorrectas. Verifica tu correo y contraseña.';
-                    errorDiv.style.display = 'flex';
-                }
-                if (inputPassword) {
-                    inputPassword.value = '';
-                    inputPassword.focus();
-                }
-                if (card) {
-                    card.style.animation = 'none';
-                    card.offsetHeight;
-                    card.style.animation = 'shakeError 0.4s ease';
+
+                if (isAuth) {
+                    if (loginOverlay) loginOverlay.style.setProperty('display', 'none', 'important');
+                    if (panel) {
+                        panel.style.setProperty('display', 'flex', 'important');
+                        document.body.style.overflow = 'hidden';
+                    }
+                    const mainContent = document.getElementById('adminMainContent');
+                    if (mainContent) mainContent.scrollTop = 0;
+                    if (typeof renderizarTarjetasAdmin === 'function') {
+                        renderizarTarjetasAdmin();
+                    }
+                } else {
+                    if (panel) panel.style.setProperty('display', 'none', 'important');
+                    if (loginOverlay) loginOverlay.style.setProperty('display', 'flex', 'important');
+                    const emailInput = document.getElementById('login-email');
+                    if (emailInput) setTimeout(() => emailInput.focus(), 250);
                 }
             }
-        }
 
-        function toggleLoginPasswordVisibility() {
-            const passwordInput = document.getElementById('login-password');
-            const icon = document.getElementById('iconToggleLoginPassword');
-            if (!passwordInput) return;
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                if (icon) {
-                    icon.classList.remove('fa-eye');
-                    icon.classList.add('fa-eye-slash');
+            async function validarLoginAdmin() {
+                if (_validatingLogin) return;
+
+                const inputEmail = document.getElementById('login-email');
+                const inputPassword = document.getElementById('login-password');
+                const errorDiv = document.getElementById('login-error');
+                const card = document.querySelector('.login-card');
+                const btnSubmit = document.getElementById('btnSubmitLoginAdmin');
+
+                const now = Date.now();
+                if (_lockUntil > now) {
+                    const seg = Math.ceil((_lockUntil - now) / 1000);
+                    if (errorDiv) {
+                        errorDiv.innerHTML = `<i class="fas fa-shield-alt"></i> Demasiados intentos fallidos. Espera ${seg}s e inténtalo de nuevo.`;
+                        errorDiv.style.display = 'flex';
+                    }
+                    return;
                 }
-            } else {
-                passwordInput.type = 'password';
-                if (icon) {
-                    icon.classList.remove('fa-eye-slash');
-                    icon.classList.add('fa-eye');
+
+                const email = (inputEmail ? inputEmail.value : '').trim().toLowerCase();
+                const password = (inputPassword ? inputPassword.value : '').trim();
+
+                if (!email || !password) {
+                    if (errorDiv) {
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Por favor completa todos los campos.';
+                        errorDiv.style.display = 'flex';
+                    }
+                    if (!email && inputEmail) inputEmail.focus();
+                    else if (inputPassword) inputPassword.focus();
+                    return;
+                }
+
+                _validatingLogin = true;
+                if (btnSubmit) btnSubmit.disabled = true;
+
+                try {
+                    const candidateHash = await _deriveCredentialHash(email, password);
+                    let isAuthorized = false;
+                    for (let i = 0; i < _AUTHORIZED_HASHES.length; i++) {
+                        if (_timingSafeEqual(candidateHash, _AUTHORIZED_HASHES[i])) {
+                            isAuthorized = true;
+                        }
+                    }
+
+                    if (isAuthorized) {
+                        _failedAttempts = 0;
+                        _lockUntil = 0;
+                        sessionStorage.setItem('iasd_admin_authenticated', 'true');
+                        const loginOverlay = document.getElementById('login-admin-overlay');
+                        if (loginOverlay) loginOverlay.style.setProperty('display', 'none', 'important');
+                        const panel = document.getElementById('panelAdminGeneral');
+                        if (panel) {
+                            panel.style.setProperty('display', 'flex', 'important');
+                            document.body.style.overflow = 'hidden';
+                        }
+                        const mainContent = document.getElementById('adminMainContent');
+                        if (mainContent) mainContent.scrollTop = 0;
+                        if (typeof renderizarTarjetasAdmin === 'function') {
+                            renderizarTarjetasAdmin();
+                        }
+                        if (inputPassword) inputPassword.value = '';
+                        if (errorDiv) errorDiv.style.display = 'none';
+                    } else {
+                        _failedAttempts++;
+                        if (_failedAttempts >= 5) {
+                            _lockUntil = Date.now() + 30000;
+                            _failedAttempts = 0;
+                        }
+                        if (errorDiv) {
+                            errorDiv.innerHTML = _lockUntil > Date.now()
+                                ? '<i class="fas fa-shield-alt"></i> Demasiados intentos fallidos. Acceso bloqueado temporalmente por 30 segundos.'
+                                : '<i class="fas fa-times-circle"></i> Credenciales incorrectas. Verifica tu correo y contraseña.';
+                            errorDiv.style.display = 'flex';
+                        }
+                        if (inputPassword) {
+                            inputPassword.value = '';
+                            inputPassword.focus();
+                        }
+                        if (card) {
+                            card.style.animation = 'none';
+                            card.offsetHeight;
+                            card.style.animation = 'shakeError 0.4s ease';
+                        }
+                    }
+                } finally {
+                    _validatingLogin = false;
+                    if (btnSubmit) btnSubmit.disabled = false;
                 }
             }
-        }
 
-        function cerrarSesionAdmin() {
-            sessionStorage.removeItem('iasd_admin_authenticated');
-            Object.keys(sessionStorage).forEach(k => {
-                if (k.startsWith('desbloqueado_')) sessionStorage.removeItem(k);
+            function toggleLoginPasswordVisibility() {
+                const passwordInput = document.getElementById('login-password');
+                const icon = document.getElementById('iconToggleLoginPassword');
+                if (!passwordInput) return;
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    if (icon) {
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    }
+                } else {
+                    passwordInput.type = 'password';
+                    if (icon) {
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                }
+            }
+
+            function cerrarSesionAdmin() {
+                sessionStorage.removeItem('iasd_admin_authenticated');
+                localStorage.removeItem('iasd_admin_authenticated');
+                Object.keys(sessionStorage).forEach(k => {
+                    if (k.startsWith('desbloqueado_')) sessionStorage.removeItem(k);
+                });
+                window.location.href = '/';
+            }
+
+            function cerrarLoginAdmin() {
+                window.location.href = '/';
+            }
+
+            window.validarLoginAdmin = validarLoginAdmin;
+            window.toggleLoginPasswordVisibility = toggleLoginPasswordVisibility;
+            window.cerrarSesionAdmin = cerrarSesionAdmin;
+            window.cerrarPanelAdminGeneral = cerrarSesionAdmin;
+            window.cerrarLoginAdmin = cerrarLoginAdmin;
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const overlay = document.getElementById('login-admin-overlay');
+                    if (overlay && overlay.style.display !== 'none') {
+                        e.preventDefault();
+                        validarLoginAdmin();
+                    }
+                }
             });
-            window.location.href = '/';
-        }
 
-        function cerrarLoginAdmin() {
-            window.location.href = '/';
-        }
-
-        window.validarLoginAdmin = validarLoginAdmin;
-        window.toggleLoginPasswordVisibility = toggleLoginPasswordVisibility;
-        window.cerrarSesionAdmin = cerrarSesionAdmin;
-        window.cerrarPanelAdminGeneral = cerrarSesionAdmin;
-        window.cerrarLoginAdmin = cerrarLoginAdmin;
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                const overlay = document.getElementById('login-admin-overlay');
-                if (overlay && overlay.style.display !== 'none') {
-                    validarLoginAdmin();
-                }
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            checkAdminAuth();
-            document.querySelectorAll('.sidebar-btn-logout, .btn-cerrar-sesion').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    cerrarSesionAdmin();
+            document.addEventListener('DOMContentLoaded', () => {
+                checkAdminAuth();
+                document.querySelectorAll('.sidebar-btn-logout, .btn-cerrar-sesion').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        cerrarSesionAdmin();
+                    });
                 });
             });
-        });
+        })();
     </script>
 </body>
 

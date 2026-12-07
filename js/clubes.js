@@ -458,3 +458,141 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         initCaminoCristo();
     }
 })();
+
+/* ===== AUDIO DE IDEALES (R2 VOZ NATURAL) Y HIMNOS OFICIALES (YOUTUBE) DE LOS 3 CLUBES ===== */
+(function () {
+    const IDEALES_AUDIO_URLS = {
+        aventureros_voto: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664234014-3b54c1e8.mp3',
+        aventureros_lema: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664232829-9b1c1219.mp3',
+        aventureros_ley: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664233530-62583fe8.mp3',
+        conquistadores_voto: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664235757-72c57bb2.mp3',
+        conquistadores_blanco: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664234453-a4be8687.mp3',
+        conquistadores_lema: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664234797-9463688b.mp3',
+        conquistadores_ley: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664235313-0e53b997.mp3',
+        guias_voto: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664237565-0f1e89e7.mp3',
+        guias_blanco: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664236208-1499bcf0.mp3',
+        guias_lema: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664236559-4aadd5ff.mp3',
+        guias_ley: 'https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/audio/1796664237138-7b6a967b.mp3'
+    };
+
+    let currentAudio = null;
+    let currentBtn = null;
+
+    function resetBtn(btn) {
+        if (!btn) return;
+        btn.classList.remove('is-playing');
+        const defaultLabel = btn.dataset.defaultLabel || 'Escuchar';
+        btn.innerHTML = `<i class="fas fa-volume-up"></i> <span>${defaultLabel}</span>`;
+    }
+
+    function stopCurrentIdealAudio() {
+        if (currentAudio) {
+            try {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            } catch (e) {}
+            currentAudio = null;
+        }
+        if (currentBtn) {
+            resetBtn(currentBtn);
+            currentBtn = null;
+        }
+    }
+
+    function initClubIdealesAudio() {
+        document.querySelectorAll('.club-ideal-audio-btn[data-ideal-audio]').forEach(btn => {
+            if (btn.dataset.audioBound) return;
+            btn.dataset.audioBound = '1';
+            const span = btn.querySelector('span');
+            btn.dataset.defaultLabel = span ? span.textContent.trim() : 'Escuchar';
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const key = btn.getAttribute('data-ideal-audio');
+                const url = IDEALES_AUDIO_URLS[key];
+                if (!url) return;
+
+                if (currentBtn === btn && currentAudio && !currentAudio.paused) {
+                    stopCurrentIdealAudio();
+                    return;
+                }
+
+                stopCurrentIdealAudio();
+
+                const audio = new Audio(url);
+                currentAudio = audio;
+                currentBtn = btn;
+                btn.classList.add('is-playing');
+                btn.innerHTML = '<i class="fas fa-stop"></i> <span>Detener</span>';
+
+                audio.addEventListener('ended', () => {
+                    if (currentBtn === btn) stopCurrentIdealAudio();
+                });
+                audio.addEventListener('error', () => {
+                    if (currentBtn === btn) stopCurrentIdealAudio();
+                });
+
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        if (currentBtn === btn) stopCurrentIdealAudio();
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('.club-himno-cover-btn[data-himno-yt]').forEach(btn => {
+            if (btn.dataset.ytBound) return;
+            btn.dataset.ytBound = '1';
+            btn.addEventListener('click', () => {
+                stopCurrentIdealAudio();
+                const ytId = btn.getAttribute('data-himno-yt');
+                const title = btn.getAttribute('data-himno-title') || 'Himno Oficial';
+                const shell = btn.closest('.club-himno-video-shell');
+                if (!shell || !ytId) return;
+                shell.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&playsinline=1&autoplay=1" title="${title.replace(/"/g, '&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initClubIdealesAudio);
+    } else {
+        initClubIdealesAudio();
+    }
+
+    // Acceso directo por enlace: /#camino-a-cristo o /?ir=camino-a-cristo
+    function abrirEnlaceDirectoCaminoCristo() {
+        const hash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        const params = new URLSearchParams(window.location.search || '');
+        const ir = (params.get('ir') || '').trim().toLowerCase();
+        const target = ir || hash;
+
+        if (target === 'camino-a-cristo' || target === 'audio-camino-a-cristo' || target === 'guias-audio') {
+            if (typeof window.showPage === 'function') {
+                window.showPage('guias');
+            }
+            const scrollAlAudio = () => {
+                const audioCard = document.getElementById('audio-camino-a-cristo') || document.getElementById('ccAudioPlayer');
+                if (audioCard && typeof audioCard.scrollIntoView === 'function') {
+                    audioCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    audioCard.style.boxShadow = '0 0 0 4px rgba(201, 157, 59, 0.75), 0 18px 40px rgba(11, 43, 79, 0.25)';
+                    setTimeout(() => { audioCard.style.boxShadow = ''; }, 3500);
+                }
+            };
+            setTimeout(scrollAlAudio, 250);
+            setTimeout(scrollAlAudio, 800);
+        } else if (target === 'guias') {
+            if (typeof window.showPage === 'function') {
+                window.showPage('guias');
+            }
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(abrirEnlaceDirectoCaminoCristo, 120));
+    } else {
+        setTimeout(abrirEnlaceDirectoCaminoCristo, 120);
+    }
+    window.addEventListener('hashchange', abrirEnlaceDirectoCaminoCristo);
+})();
