@@ -1562,7 +1562,7 @@ const SupabaseSync = {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {}
 
-    if (!window.supabaseClient || connectionStatus.ok === false || _tablesNotFound.has(table)) return;
+    if (!window.supabaseClient || (connectionStatus.checked && connectionStatus.ok === false) || _tablesNotFound.has(table)) return;
 
     try {
       const matchCol = matchColOverride || TABLE_MATCH_COLS[table] || 'id';
@@ -1654,8 +1654,8 @@ const SupabaseSync = {
   },
 
   _syncDeletions(table, matchCol, currentPayload) {
-    if (!window.supabaseClient || !matchCol || matchCol.includes(',') || connectionStatus.ok === false) return;
-    if (table === 'alumnos_identidades' || table === 'respuestas_examenes' || table === 'inscripciones_cursos' || table === 'transmisiones' || table === 'cronograma_predicadores') return;
+    if (!window.supabaseClient || !matchCol || matchCol.includes(',') || (connectionStatus.checked && connectionStatus.ok === false)) return;
+    if (table === 'anuncios' || table === 'alumnos_identidades' || table === 'respuestas_examenes' || table === 'inscripciones_cursos' || table === 'transmisiones' || table === 'cronograma_predicadores') return;
 
     const currentIds = new Set(
       (currentPayload || [])
@@ -1690,7 +1690,7 @@ const SupabaseSync = {
       try { localStorage.setItem(key, JSON.stringify(localList)); } catch (e) {}
     }
 
-    if (!window.supabaseClient || connectionStatus.ok === false) return;
+    if (!window.supabaseClient || (connectionStatus.checked && connectionStatus.ok === false)) return;
 
     const transformer = transformRow || (TABLE_TRANSFORMERS[table] ? TABLE_TRANSFORMERS[table].toDb : null);
     const payload = transformer ? transformer(row) : row;
@@ -1727,7 +1727,7 @@ const SupabaseSync = {
       try { localStorage.setItem(key, JSON.stringify(localList)); } catch (e) {}
     }
 
-    if (!window.supabaseClient || connectionStatus.ok === false) return;
+    if (!window.supabaseClient || (connectionStatus.checked && connectionStatus.ok === false)) return;
 
     try {
       const query = window.supabaseClient.from(table).delete().eq(targetCol, targetVal);

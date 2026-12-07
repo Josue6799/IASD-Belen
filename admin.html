@@ -19,7 +19,7 @@
 
     <!-- Hojas de Estilo Modulares -->
     <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/main.css?v=2" />
+    <link rel="stylesheet" href="css/main.css?v=3.1" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
     <link rel="stylesheet" href="css/animations.css" />
@@ -632,7 +632,7 @@
             <div class="form-anuncio-grid">
                 <div class="form-group full-width">
                     <label>Título del evento</label>
-                    <input type="text" id="anuncioTitulo" placeholder="Ej: Culto de Oración Especial (opcional)">
+                    <input type="text" id="anuncioTitulo" maxlength="200" placeholder="Ej: Culto de Oración Especial (opcional)">
                 </div>
                 <div class="form-group">
                     <label>Fecha del evento</label>
@@ -746,14 +746,9 @@
                     data-csp-input="filtrarAnunciosQuitar()">
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem; padding:0.6rem 0.8rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;">
-                <button type="button" id="btnAplicarOrdenPublico" data-csp-click="aplicarOrdenDiapositivasPublicas()"
-                    style="background:linear-gradient(135deg, #1a3a4a 0%, #2a5a74 100%); color:#ffffff; border:1px solid #d4a038; padding:0.55rem 1.1rem; border-radius:8px; font-weight:700; font-size:0.88rem; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem; box-shadow:0 2px 5px rgba(0,0,0,0.12); transition:all 0.2s;"
-                    title="Aplica y sincroniza este orden exacto con las diapositivas de la página pública en Supabase">
-                    <i class="fas fa-sync-alt"></i> Aplicar Orden a las Diapositivas Públicas
-                </button>
-                <span style="font-size:0.8rem; color:#475569; display:inline-flex; align-items:center; gap:0.35rem;">
-                    <i class="fas fa-info-circle" style="color:#d4a038;"></i> Ordena con ⬆️ / ⬇️ y pulsa este botón para guardar.
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem; padding:0.65rem 0.9rem; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px;">
+                <span id="estadoAutoguardadoAnuncios" style="font-size:0.84rem; font-weight:600; color:#15803d; display:inline-flex; align-items:center; gap:0.45rem;">
+                    <i class="fas fa-cloud-upload-alt"></i> Autoguardado activo: cada cambio o movimiento con ⬆️ / ⬇️ se guarda enseguida en la nube.
                 </span>
             </div>
 
@@ -782,11 +777,11 @@
     <!-- Módulos JavaScript para Administración -->
     <script src="js/supabase.min.js"></script>
     <script src="js/storage.js"></script>
-    <script src="js/supabase-client.js"></script>
+    <script src="js/supabase-client.js?v=5.0"></script>
     <script src="js/seguridad.js"></script>
     <script src="js/calendar.js"></script>
     <script src="js/transmisiones.js"></script>
-    <script src="js/admin-general.js"></script>
+    <script src="js/admin-general.js?v=5.1"></script>
 
     <!-- Control de Autenticación y Navegación Exclusiva de Admin -->
     <script>

@@ -3279,14 +3279,126 @@ window.addEventListener('storage', function (e) {
 const STORAGE_ANUNCIOS = 'anuncios_eventos';
 const STORAGE_ORDEN_ANUNCIOS = 'orden_manual_anuncios';
 let anuncioPendienteEditarId = null;
+let guardandoAnuncioEnCurso = false;
 
-function sincronizarOrdenAnunciosEnSupabase(ordenIds) {
-    if (!window.supabaseClient || !Array.isArray(ordenIds) || ordenIds.length === 0) return;
+function actualizarIndicadorAutoguardadoAnuncios(texto, color = '#15803d') {
+    const el = document.getElementById('estadoAutoguardadoAnuncios');
+    if (!el) return;
+    el.innerHTML = texto;
+    el.style.color = color;
+}
+
+function normalizarFilaAnuncioDb(r) {
+    if (!r || r.id === '_orden_anuncios' || String(r.id).startsWith('_')) return null;
+    const fInicio = r.fecha_inicio || r.fechaInicio || (r.fecha ? String(r.fecha).substring(0, 10) : '');
+    const fFin = r.fecha_fin || r.fechaFin || fInicio;
+    const rawHInicio = (r.hora_inicio || r.horaInicio || r.hora || '').trim();
+    const esHInicioValida = Boolean(rawHInicio && rawHInicio !== '00:00' && rawHInicio !== '00:00:00' && rawHInicio !== '0:00');
+    const hInicio = esHInicioValida ? rawHInicio : '';
+    const rawHFin = (r.hora_fin || r.horaFin || '').trim();
+    const esHFinValida = Boolean(rawHFin && rawHFin !== '00:00' && rawHFin !== '00:00:00' && rawHFin !== '0:00');
+    const hFin = esHFinValida ? rawHFin : (esHInicioValida ? hInicio : '');
+    return {
+        id: r.id != null ? String(r.id) : '',
+        titulo: r.titulo || '',
+        contenido: r.contenido || r.descripcion || '',
+        categoria: r.categoria || 'Anuncio General',
+        ubicacion: r.ubicacion || 'Templo Principal',
+        fecha_inicio: fInicio,
+        hora_inicio: hInicio,
+        fecha_fin: fFin,
+        hora_fin: hFin,
+        fechaInicio: fInicio,
+        fechaFin: fFin,
+        horaInicio: hInicio,
+        horaFin: hFin,
+        imagen: r.imagen || r.imagen_url || r.image || r.url || '',
+        activo: r.activo !== undefined ? Boolean(r.activo) : true
+    };
+}
+
+async function cargarAnunciosFrescosDesdeSupabase() {
+    if (!window.supabaseClient) return cargarAnuncios();
+    try {
+        const { data, error } = await window.supabaseClient.from('anuncios').select('*');
+        if (error || !Array.isArray(data)) {
+            if (error) console.warn('⚠️ No se pudieron recargar los anuncios desde Supabase:', error);
+            return cargarAnuncios();
+        }
+        const configRow = data.find(r => r && (r.id === '_orden_anuncios' || String(r.id) === '_orden_anuncios'));
+        if (configRow && configRow.contenido) {
+            try {
+                const parsedOrd = JSON.parse(configRow.contenido);
+                if (Array.isArray(parsedOrd)) {
+                    localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(parsedOrd));
+                    window._ordenManualAnunciosCache = parsedOrd;
+                }
+            } catch (e) {}
+        }
+        const normalizados = data.map(normalizarFilaAnuncioDb).filter(Boolean);
+        window.datosAnunciosSupabase = normalizados;
+        try {
+            localStorage.setItem(STORAGE_ANUNCIOS, JSON.stringify(normalizados));
+        } catch (e) {}
+        if (typeof renderizarAnunciosPublicos === 'function') {
+            renderizarAnunciosPublicos();
+        }
+        const modalQuitar = document.getElementById('modalQuitarAnuncio');
+        if (modalQuitar && modalQuitar.classList.contains('active') && modalQuitar.style.display !== 'none') {
+            filtrarAnunciosQuitar();
+        }
+        return normalizados;
+    } catch (err) {
+        console.warn('⚠️ Error de red recargando anuncios desde Supabase:', err);
+        return cargarAnuncios();
+    }
+}
+window.cargarAnunciosFrescosDesdeSupabase = cargarAnunciosFrescosDesdeSupabase;
+
+async function obtenerOrdenActualDesdeNube() {
+    let ordLocal = [];
+    try {
+        const raw = localStorage.getItem(STORAGE_ORDEN_ANUNCIOS);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) ordLocal = parsed.map(x => String(x));
+        }
+    } catch (e) {}
+
+    if (!window.supabaseClient) return ordLocal;
+
+    try {
+        const { data, error } = await window.supabaseClient
+            .from('anuncios')
+            .select('contenido')
+            .eq('id', '_orden_anuncios')
+            .limit(1);
+
+        const row = Array.isArray(data) && data.length > 0 ? data[0] : null;
+        if (!error && row && row.contenido) {
+            const parsedCloud = JSON.parse(row.contenido);
+            if (Array.isArray(parsedCloud) && parsedCloud.length > 0) {
+                const limpio = parsedCloud.map(x => String(x));
+                try {
+                    localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(limpio));
+                    window._ordenManualAnunciosCache = limpio;
+                } catch (e) {}
+                return limpio;
+            }
+        }
+    } catch (err) {
+        console.warn('⚠️ No se pudo consultar _orden_anuncios remoto, usando orden local:', err);
+    }
+    return ordLocal;
+}
+
+async function sincronizarOrdenAnunciosEnSupabase(ordenIds) {
+    if (!window.supabaseClient || !Array.isArray(ordenIds)) return { ok: false, error: 'Sin cliente Supabase' };
     try {
         const payload = [{
             id: '_orden_anuncios',
             titulo: '_config_orden_anuncios',
-            contenido: JSON.stringify(ordenIds),
+            contenido: JSON.stringify(ordenIds.map(x => String(x))),
             categoria: 'Sistema',
             ubicacion: 'Sistema',
             activo: false,
@@ -3296,17 +3408,16 @@ function sincronizarOrdenAnunciosEnSupabase(ordenIds) {
             hora_fin: '',
             imagen: ''
         }];
-        window.supabaseClient.from('anuncios').upsert(payload, { onConflict: 'id' })
-            .then(({ error }) => {
-                if (!error) {
-                    console.log('✅ Orden de anuncios sincronizado con Supabase');
-                } else {
-                    console.warn('⚠️ No se pudo sincronizar el orden en Supabase:', error);
-                }
-            })
-            .catch(err => console.warn('⚠️ Error de red al sincronizar orden:', err));
-    } catch (e) {
-        console.warn('Error en sincronizarOrdenAnunciosEnSupabase:', e);
+        const { error } = await window.supabaseClient.from('anuncios').upsert(payload, { onConflict: 'id' });
+        if (!error) {
+            console.log('✅ Orden de anuncios sincronizado con Supabase');
+            return { ok: true, error: null };
+        }
+        console.warn('⚠️ No se pudo sincronizar el orden en Supabase:', error);
+        return { ok: false, error: error.message || 'Error al guardar orden' };
+    } catch (err) {
+        console.warn('⚠️ Error de red al sincronizar orden:', err);
+        return { ok: false, error: err && err.message ? err.message : 'Error de red' };
     }
 }
 window.sincronizarOrdenAnunciosEnSupabase = sincronizarOrdenAnunciosEnSupabase;
@@ -3443,7 +3554,7 @@ function obtenerAnunciosOrdenados(listaBase) {
     return lista;
 }
 
-function moverPosicionAnuncio(id, direccion) {
+async function moverPosicionAnuncio(id, direccion) {
     const lista = obtenerAnunciosOrdenados();
     const idx = lista.findIndex(a => String(a.id) === String(id));
     if (idx === -1) return;
@@ -3456,36 +3567,44 @@ function moverPosicionAnuncio(id, direccion) {
     lista[idx] = lista[nuevoIdx];
     lista[nuevoIdx] = temp;
 
-    // Guardar nuevo orden de IDs en localStorage
+    // Guardar nuevo orden de IDs en memoria y localStorage
     const nuevoOrden = lista.map(a => String(a.id));
     try {
         localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(nuevoOrden));
         window._ordenManualAnunciosCache = nuevoOrden;
     } catch (e) {}
 
-    // Sincronizar nuevo orden con Supabase en la nube
-    sincronizarOrdenAnunciosEnSupabase(nuevoOrden);
-
-    // Guardar lista completa reordenada
-    guardarAnuncios(lista);
-
-    // Refrescar modal de gestión de anuncios
+    // Actualizar vista al instante (sin re-subir todos los anuncios)
+    guardarAnuncios(lista, true);
     filtrarAnunciosQuitar();
-
-    // Refrescar en la página pública si está presente
     if (typeof renderizarAnunciosPublicos === 'function') {
         renderizarAnunciosPublicos();
     }
 
-    mostrarToastAnuncios('<i class="fas fa-arrows-alt-v"></i> Posición actualizada y guardada', '#1a3a4a');
+    actualizarIndicadorAutoguardadoAnuncios('<i class="fas fa-spinner fa-spin"></i> Guardando orden en la nube...', '#b45309');
+
+    // Sincronizar orden inmediatamente en Supabase con confirmación real
+    const res = await sincronizarOrdenAnunciosEnSupabase(nuevoOrden);
+    if (res.ok) {
+        actualizarIndicadorAutoguardadoAnuncios('<i class="fas fa-check-circle"></i> Orden guardado automáticamente en la nube', '#15803d');
+        mostrarToastAnuncios('<i class="fas fa-check-circle"></i> Orden guardado en la nube al instante', '#1a3a4a');
+    } else {
+        actualizarIndicadorAutoguardadoAnuncios('<i class="fas fa-exclamation-triangle"></i> Sin conexión: orden guardado solo en este dispositivo', '#c62828');
+        mostrarToastAnuncios('<i class="fas fa-exclamation-triangle"></i> No se pudo guardar el orden en Supabase', '#c62828');
+    }
 }
 
-function guardarAnuncios(anuncios) {
+function guardarAnuncios(anuncios, omitirSyncCompleto = false) {
     const limpios = (Array.isArray(anuncios) ? anuncios : []).filter(a => a && a.id !== '_orden_anuncios' && !String(a.id).startsWith('_'));
     window.datosAnunciosSupabase = limpios;
-    StorageHelper.set(STORAGE_ANUNCIOS, limpios);
+    if (omitirSyncCompleto) {
+        try {
+            localStorage.setItem(STORAGE_ANUNCIOS, JSON.stringify(limpios));
+        } catch (e) {}
+    } else {
+        StorageHelper.set(STORAGE_ANUNCIOS, limpios);
+    }
     window.dispatchEvent(new CustomEvent('datosAnunciosActualizados'));
-    window.dispatchEvent(new Event('datosAnunciosActualizados'));
 }
 
 // --- Toast de Anuncios ---
@@ -3725,9 +3844,13 @@ function initAnuncioImagenUploader() {
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAnuncioImagenUploader);
+    document.addEventListener('DOMContentLoaded', () => {
+        initAnuncioImagenUploader();
+        setTimeout(() => cargarAnunciosFrescosDesdeSupabase(), 150);
+    });
 } else {
     initAnuncioImagenUploader();
+    setTimeout(() => cargarAnunciosFrescosDesdeSupabase(), 150);
 }
 
 // --- Agregar / Editar Anuncio ---
@@ -3836,7 +3959,8 @@ function duplicarAnuncio(id) {
     document.body.style.overflow = 'hidden';
 }
 
-function guardarNuevoAnuncio() {
+async function guardarNuevoAnuncio() {
+    if (guardandoAnuncioEnCurso) return;
     if (subiendoImagenAnuncio) {
         mostrarAlertaAdmin('⏳ Espera a que termine de subir la imagen a R2 antes de guardar.');
         return;
@@ -3851,56 +3975,120 @@ function guardarNuevoAnuncio() {
     const imagen = document.getElementById('anuncioImagen').value.trim();
     const contenido = document.getElementById('anuncioContenido').value.trim();
 
+    if (!titulo && !contenido && !imagen) {
+        mostrarAlertaAdmin('⚠️ Agrega al menos un título, contenido o una imagen para publicar el anuncio.');
+        return;
+    }
+
+    if (titulo.length > 200) {
+        mostrarAlertaAdmin('⚠️ El título no puede superar los 200 caracteres (actualmente tiene ' + titulo.length + ').');
+        return;
+    }
+
     if (fechaFin && fechaInicio && fechaFin < fechaInicio) {
         mostrarAlertaAdmin('⚠️ La fecha de fin no puede ser anterior a la fecha de inicio.');
         return;
     }
 
-    const anuncios = cargarAnuncios();
-
-    if (anuncioPendienteEditarId !== null) {
-        const idx = anuncios.findIndex(a => String(a.id) === String(anuncioPendienteEditarId));
-        if (idx !== -1) {
-            anuncios[idx].titulo = titulo;
-            anuncios[idx].fechaInicio = fechaInicio;
-            anuncios[idx].horaInicio = horaInicio || '';
-            anuncios[idx].fechaFin = fechaFin || fechaInicio;
-            anuncios[idx].horaFin = horaFin || horaInicio || '';
-            anuncios[idx].ubicacion = ubicacion;
-            anuncios[idx].categoria = categoria;
-            anuncios[idx].imagen = imagen;
-            anuncios[idx].contenido = contenido;
-        }
-        anuncioPendienteEditarId = null;
-    } else {
-        const nuevoId = Date.now();
-        anuncios.unshift({
-            id: nuevoId,
-            titulo: titulo,
-            contenido: contenido,
-            fechaInicio: fechaInicio,
-            horaInicio: horaInicio || '',
-            fechaFin: fechaFin || fechaInicio,
-            horaFin: horaFin || horaInicio || '',
-            ubicacion: ubicacion,
-            imagen: imagen || '',
-            categoria: categoria || 'Anuncio General'
-        });
-        try {
-            let ord = JSON.parse(localStorage.getItem(STORAGE_ORDEN_ANUNCIOS) || '[]');
-            if (!Array.isArray(ord)) ord = [];
-            ord = [String(nuevoId), ...ord.filter(x => String(x) !== String(nuevoId))];
-            localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(ord));
-            window._ordenManualAnunciosCache = ord;
-            sincronizarOrdenAnunciosEnSupabase(ord);
-        } catch (e) {}
+    const btnGuardar = document.getElementById('btnGuardarAnuncio');
+    const originalBtnHtml = btnGuardar ? btnGuardar.innerHTML : '';
+    guardandoAnuncioEnCurso = true;
+    if (btnGuardar) {
+        btnGuardar.disabled = true;
+        btnGuardar.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando en la nube...';
     }
 
-    guardarAnuncios(anuncios);
-    cerrarModalAgregarAnuncio();
-    mostrarToastAnuncios('<i class="fas fa-check-circle"></i> Anuncio o evento guardado correctamente');
+    try {
+        const esEdicion = anuncioPendienteEditarId !== null;
+        const targetId = esEdicion ? String(anuncioPendienteEditarId) : String(Date.now());
+        const fechaFinFinal = fechaFin || fechaInicio || '';
+        const horaFinFinal = horaFin || horaInicio || '';
 
-    filtrarAnunciosQuitar();
+        const anuncioLocal = {
+            id: targetId,
+            titulo: titulo,
+            contenido: contenido,
+            fechaInicio: fechaInicio || '',
+            horaInicio: horaInicio || '',
+            fechaFin: fechaFinFinal,
+            horaFin: horaFinFinal,
+            fecha_inicio: fechaInicio || '',
+            hora_inicio: horaInicio || '',
+            fecha_fin: fechaFinFinal,
+            hora_fin: horaFinFinal,
+            ubicacion: ubicacion || 'Templo Principal',
+            imagen: imagen || '',
+            categoria: categoria || 'Anuncio General',
+            activo: true
+        };
+
+        const dbPayload = {
+            id: targetId,
+            titulo: titulo,
+            contenido: contenido,
+            categoria: categoria || 'Anuncio General',
+            ubicacion: ubicacion || 'Templo Principal',
+            fecha_inicio: fechaInicio || '',
+            hora_inicio: horaInicio || '00:00',
+            fecha_fin: fechaFinFinal,
+            hora_fin: horaFinFinal || '00:00',
+            imagen: imagen || '',
+            activo: true
+        };
+
+        if (window.supabaseClient) {
+            const { error } = await window.supabaseClient
+                .from('anuncios')
+                .upsert([dbPayload], { onConflict: 'id' });
+            if (error) {
+                throw new Error(error.message || 'No se pudo guardar en Supabase');
+            }
+        }
+
+        // Asegurar lista actualizada en memoria antes de insertar/editar localmente
+        let anuncios = cargarAnuncios();
+        if (esEdicion) {
+            const idx = anuncios.findIndex(a => String(a.id) === targetId);
+            if (idx !== -1) {
+                anuncios[idx] = anuncioLocal;
+            } else {
+                anuncios.unshift(anuncioLocal);
+            }
+            anuncioPendienteEditarId = null;
+        } else {
+            anuncios = [anuncioLocal, ...anuncios.filter(a => String(a.id) !== targetId)];
+            try {
+                let ord = await obtenerOrdenActualDesdeNube();
+                if (!Array.isArray(ord)) ord = [];
+                ord = [targetId, ...ord.filter(x => String(x) !== targetId)];
+                localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(ord));
+                window._ordenManualAnunciosCache = ord;
+                await sincronizarOrdenAnunciosEnSupabase(ord);
+            } catch (e) {}
+        }
+
+        guardarAnuncios(anuncios, true);
+        if (!esEdicion && anuncios.length <= 1 && window.supabaseClient) {
+            cargarAnunciosFrescosDesdeSupabase();
+        }
+        cerrarModalAgregarAnuncio();
+        mostrarToastAnuncios(
+            esEdicion
+                ? '<i class="fas fa-check-circle"></i> Cambios guardados en la nube'
+                : '<i class="fas fa-check-circle"></i> Anuncio publicado en la nube correctamente'
+        );
+
+        filtrarAnunciosQuitar();
+    } catch (err) {
+        console.error('❌ Error guardando anuncio en Supabase:', err);
+        mostrarAlertaAdmin('❌ No se pudo guardar el anuncio en la nube: ' + (err && err.message ? err.message : 'Verifica tu conexión a internet e inténtalo de nuevo.'));
+    } finally {
+        guardandoAnuncioEnCurso = false;
+        if (btnGuardar) {
+            btnGuardar.disabled = false;
+            btnGuardar.innerHTML = originalBtnHtml || '<i class="fas fa-paper-plane"></i> Publicar Evento';
+        }
+    }
 }
 
 function generarVistaPreviaAnuncio() {
@@ -4061,28 +4249,33 @@ function renderizarAnunciosPublicos() {
 }
 
 // Escuchar cambios del Admin y de Supabase
+function sincronizarCacheDesdeEventoAnuncios(e) {
+    if (e && Array.isArray(e.detail)) {
+        window.datosAnunciosSupabase = e.detail.filter(a => a && a.id !== '_orden_anuncios' && !String(a.id).startsWith('_'));
+    } else {
+        try {
+            const raw = localStorage.getItem(STORAGE_ANUNCIOS);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    window.datosAnunciosSupabase = parsed.filter(a => a && a.id !== '_orden_anuncios' && !String(a.id).startsWith('_'));
+                }
+            }
+        } catch (err) {}
+    }
+    renderizarAnunciosPublicos();
+    const modalQuitar = document.getElementById('modalQuitarAnuncio');
+    if (modalQuitar && modalQuitar.classList.contains('active')) {
+        filtrarAnunciosQuitar();
+    }
+}
+
 window.addEventListener('datosAnunciosActualizados', renderizarAnunciosPublicos);
-window.addEventListener('supabase_synced_anuncios_eventos', function () {
-    renderizarAnunciosPublicos();
-    const modalQuitar = document.getElementById('modalQuitarAnuncio');
-    if (modalQuitar && modalQuitar.classList.contains('active')) {
-        filtrarAnunciosQuitar();
-    }
-});
-window.addEventListener('supabase_synced_anuncios', function () {
-    renderizarAnunciosPublicos();
-    const modalQuitar = document.getElementById('modalQuitarAnuncio');
-    if (modalQuitar && modalQuitar.classList.contains('active')) {
-        filtrarAnunciosQuitar();
-    }
-});
+window.addEventListener('supabase_synced_anuncios_eventos', sincronizarCacheDesdeEventoAnuncios);
+window.addEventListener('supabase_synced_anuncios', sincronizarCacheDesdeEventoAnuncios);
 window.addEventListener('storage', function (e) {
     if (e.key === STORAGE_ANUNCIOS || e.key === STORAGE_ORDEN_ANUNCIOS) {
-        renderizarAnunciosPublicos();
-        const modalQuitar = document.getElementById('modalQuitarAnuncio');
-        if (modalQuitar && modalQuitar.classList.contains('active')) {
-            filtrarAnunciosQuitar();
-        }
+        sincronizarCacheDesdeEventoAnuncios();
     }
 });
 
@@ -4104,6 +4297,8 @@ function abrirModalQuitarAnuncio() {
         modal.classList.add('active');
     }
     document.body.style.overflow = 'hidden';
+    // Traer siempre la lista más fresca desde Supabase al abrir el gestor
+    cargarAnunciosFrescosDesdeSupabase();
 }
 
 function cerrarModalQuitarAnuncio(event) {
@@ -4155,7 +4350,13 @@ function renderizarListaQuitar(anuncios) {
     anuncios.forEach((a, index) => {
         const bgRow = index % 2 === 0 ? '#ffffff' : '#f9f8f5';
         const fecha = a.fechaInicio ? new Date(a.fechaInicio + 'T00:00:00').toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sin fecha';
-        const tituloEscapado = (a.titulo || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const tituloRaw = (a.titulo || '').trim();
+        const contenidoResumen = (a.contenido || '').trim().replace(/\s+/g, ' ').slice(0, 55);
+        const etiquetaVisible = tituloRaw
+            ? tituloRaw
+            : (contenidoResumen ? contenidoResumen + (a.contenido.trim().length > 55 ? '…' : '') : (a.imagen ? '📷 Anuncio solo imagen' : '(Sin título)'));
+        const tituloEscapado = etiquetaVisible.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const estiloTitulo = tituloRaw ? 'color:#1a3a4a; font-weight:600;' : 'color:#64748b; font-style:italic; font-weight:500;';
 
         const fullIdx = todos.findIndex(x => String(x.id) === String(a.id));
         const posNum = fullIdx !== -1 ? fullIdx + 1 : index + 1;
@@ -4171,7 +4372,7 @@ function renderizarListaQuitar(anuncios) {
                 <button type="button" data-csp-click="moverPosicionAnuncio('${a.id}', 1)" ${esUltimo ? 'disabled' : ''} style="background:${esUltimo ? '#e2e8f0' : '#1a3a4a'}; color:${esUltimo ? '#94a3b8' : '#ffffff'}; border:none; width:28px; height:28px; border-radius:50%; cursor:${esUltimo ? 'not-allowed' : 'pointer'}; font-size:0.75rem; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.1);" title="${esUltimo ? 'Ya está en la última posición' : 'Bajar anuncio'}"><i class="fas fa-arrow-down"></i></button>
             </div>
         </td>
-        <td style="padding:0.7rem; font-weight:600; color:#1a3a4a;">${tituloEscapado}</td>
+        <td style="padding:0.7rem; ${estiloTitulo}">${tituloEscapado}</td>
         <td style="padding:0.7rem; color:#5a6474;">${a.categoria || 'Anuncio General'}</td>
         <td style="padding:0.7rem; color:#5a6474; white-space:nowrap;">${fecha}</td>
         <td style="padding:0.7rem; text-align:center; white-space:nowrap;">
@@ -4191,24 +4392,39 @@ function confirmarEliminarAnuncio(id) {
     const anuncio = anuncios.find(a => String(a.id) === String(id));
     if (!anuncio) return;
 
+    const nombreEliminar = (anuncio.titulo || '').trim() || (anuncio.contenido || '').trim().slice(0, 45) || 'este anuncio';
+
     mostrarConfirmAdmin(
-        `¿Estás seguro de que deseas eliminar el anuncio "<strong>${anuncio.titulo}</strong>"? esta acción afectará la página principal.`,
+        `¿Estás seguro de que deseas eliminar el anuncio "<strong>${nombreEliminar}</strong>"? Esta acción afectará la página principal de inmediato.`,
         'Eliminar anuncio',
-        function () {
-            StorageHelper.delete(STORAGE_ANUNCIOS, id, 'id');
-            let nuevosAnuncios = cargarAnuncios().filter(a => String(a.id) !== String(id));
+        async function () {
             try {
-                let ord = JSON.parse(localStorage.getItem(STORAGE_ORDEN_ANUNCIOS) || '[]');
-                if (Array.isArray(ord)) {
-                    ord = ord.filter(x => String(x) !== String(id));
-                    localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(ord));
-                    window._ordenManualAnunciosCache = ord;
-                    sincronizarOrdenAnunciosEnSupabase(ord);
+                if (window.supabaseClient) {
+                    const { error } = await window.supabaseClient
+                        .from('anuncios')
+                        .delete()
+                        .eq('id', String(id));
+                    if (error) {
+                        throw new Error(error.message || 'No se pudo eliminar en Supabase');
+                    }
                 }
-            } catch (e) {}
-            guardarAnuncios(nuevosAnuncios);
-            filtrarAnunciosQuitar();
-            mostrarToastAnuncios('<i class="fas fa-trash"></i> Anuncio eliminado correctamente', '#c62828');
+                let nuevosAnuncios = cargarAnuncios().filter(a => String(a.id) !== String(id));
+                try {
+                    let ord = await obtenerOrdenActualDesdeNube();
+                    if (Array.isArray(ord)) {
+                        ord = ord.filter(x => String(x) !== String(id));
+                        localStorage.setItem(STORAGE_ORDEN_ANUNCIOS, JSON.stringify(ord));
+                        window._ordenManualAnunciosCache = ord;
+                        await sincronizarOrdenAnunciosEnSupabase(ord);
+                    }
+                } catch (e) {}
+                guardarAnuncios(nuevosAnuncios, true);
+                filtrarAnunciosQuitar();
+                mostrarToastAnuncios('<i class="fas fa-trash"></i> Anuncio eliminado de la nube correctamente', '#c62828');
+            } catch (err) {
+                console.error('❌ Error al eliminar anuncio en Supabase:', err);
+                mostrarAlertaAdmin('❌ No se pudo eliminar el anuncio en la nube: ' + (err && err.message ? err.message : 'Verifica tu conexión e inténtalo de nuevo.'));
+            }
         }
     );
 }
