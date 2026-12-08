@@ -1135,6 +1135,11 @@ function abrirModalClub(clubNombre, event) {
     modal.dataset.club = clubNombre;
 
     titulo.textContent = 'Opciones para ' + clubNombre;
+    const btnAnunciosGuias = document.getElementById('btnClubAnunciosGuias');
+    if (btnAnunciosGuias) {
+        const esGuias = clubNombre === 'Guías Mayores' || clubNombre === 'Guias Mayores';
+        btnAnunciosGuias.style.display = esGuias ? 'flex' : 'none';
+    }
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }

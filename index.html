@@ -30,7 +30,7 @@ rel="stylesheet" />
 <link rel="stylesheet" href="css/creencias-editorial.css?v=4.1" />
 <link rel="stylesheet" href="css/doctrinas-editorial.css?v=4.0" />
 <link rel="stylesheet" href="css/aventureros-editorial.css?v=4.0" />
-<link rel="stylesheet" href="css/guias-editorial.css?v=4.0" />
+<link rel="stylesheet" href="css/guias-editorial.css?v=4.1" />
 <style id="cookie-consent-styles">
 /* ==========================================================================
    POLÍTICAS LEGALES, BANNER DE COOKIES & GOOGLE CONSENT MODE (LEY 1581 / 2012)
@@ -5757,6 +5757,9 @@ alt="Logo Guías Mayores" class="club-hero-logo-img" />
 discipulado apasionado para formar y guiar a las nuevas generaciones.</p>
 <div class="club-hero-chips">
 <span class="club-hero-chip"
+data-csp-click="ClubesManager.scrollToSection('seccion-anuncios-guias')"><i
+class="fas fa-bullhorn"></i> Anuncios</span>
+<span class="club-hero-chip"
 data-csp-click="ClubesManager.scrollToSection('seccion-ideales-guias')"><i
 class="fas fa-star"></i> Ideales</span>
 <span class="club-hero-chip"
@@ -5777,6 +5780,23 @@ class="fas fa-calendar-alt"></i> Calendario</span>
 </div>
 </div>
 </div>
+<section id="seccion-anuncios-guias" class="gm-anuncios-section" aria-label="Anuncios de Guías Mayores">
+<div class="gm-anuncios-header">
+<div>
+<span class="gm-anuncios-kicker"><i class="fas fa-bullhorn"></i> Tablero del Club</span>
+<h2 class="gm-anuncios-title">Anuncios de Guías Mayores</h2>
+<p class="gm-anuncios-sub">Avisos oficiales, reuniones, uniforme requerido, campamentos y actividades del club.</p>
+</div>
+<span id="gmAnunciosCount" class="gm-anuncios-count">Cargando avisos...</span>
+</div>
+<div id="gmAnunciosGrid" class="gm-anuncios-grid">
+<div class="gm-anuncios-empty">
+<div class="gm-anuncios-empty-icon"><i class="fas fa-spinner fa-spin"></i></div>
+<h4>Cargando anuncios del club...</h4>
+<p>Conectando con la nube para mostrarte los avisos más recientes.</p>
+</div>
+</div>
+</section>
 <div class="club-section-header" id="seccion-ideales-guias">
 <span class="club-section-tag"><i class="fas fa-award"></i> Excelencia y Liderazgo</span>
 <h2 class="club-section-title">Ideales de Guías Mayores</h2>
@@ -13095,10 +13115,11 @@ style="border-radius: 2rem; font-size: 0.82rem; border-color: var(--golden); col
 </div>
 <script src="js/supabase.min.js"></script>
 <script src="js/storage.js"></script>
-<script src="js/supabase-client.js"></script>
+<script src="js/supabase-client.js?v=5.1"></script>
 <script src="js/app.js"></script>
-<script src="js/biblioteca.js"></script>
-<script src="js/clubes.js?v=4.4"></script>
+<script src="js/biblioteca.js?v=2.0"></script>
+<script src="js/clubes.js?v=4.5"></script>
+<script src="js/guias-anuncios.js?v=1.0"></script>
 <script src="js/router.js"></script>
 <script src="js/calendar.js"></script>
 <script src="js/creencias.js"></script>

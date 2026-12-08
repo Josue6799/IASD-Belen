@@ -1654,28 +1654,10 @@ const SupabaseSync = {
   },
 
   _syncDeletions(table, matchCol, currentPayload) {
-    if (!window.supabaseClient || !matchCol || matchCol.includes(',') || (connectionStatus.checked && connectionStatus.ok === false)) return;
-    if (table === 'anuncios' || table === 'alumnos_identidades' || table === 'respuestas_examenes' || table === 'inscripciones_cursos' || table === 'transmisiones' || table === 'cronograma_predicadores') return;
-
-    const currentIds = new Set(
-      (currentPayload || [])
-        .map(item => item && item[matchCol] != null ? String(item[matchCol]) : null)
-        .filter(Boolean)
-    );
-
-    Promise.resolve(window.supabaseClient.from(table).select(matchCol))
-      .then(({ data, error } = {}) => {
-        if (!error && Array.isArray(data)) {
-          const deletedIds = data
-            .map(row => row && row[matchCol] != null ? String(row[matchCol]) : null)
-            .filter(id => id && !String(id).startsWith('_') && !currentIds.has(id));
-
-          if (deletedIds.length > 0) {
-            Promise.resolve(window.supabaseClient.from(table).delete().in(matchCol, deletedIds)).catch(() => {});
-          }
-        }
-      })
-      .catch(() => {});
+    // Desactivado globalmente por seguridad: un localStorage vacío o desactualizado
+    // en un dispositivo nuevo jamás debe ejecutar borrados masivos en Supabase.
+    // Las eliminaciones intencionales siempre se realizan de forma explícita con .delete().
+    return;
   },
 
   insert(key, table, row, transformRow) {

@@ -561,18 +561,21 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         initClubIdealesAudio();
     }
 
-    // Acceso directo por enlace: /#camino-a-cristo o /?ir=camino-a-cristo
+    // Acceso directo por enlace: /#camino-a-cristo, /#anuncios-guias o /?ir=...
     let deepLinkUserInteracted = false;
     ['touchstart', 'wheel', 'mousedown'].forEach(ev => {
         window.addEventListener(ev, () => { deepLinkUserInteracted = true; }, { passive: true, once: true });
     });
 
-    function esEnlaceCaminoCristo() {
+    function obtenerDestinoGuias() {
         const hash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
         const params = new URLSearchParams(window.location.search || '');
         const ir = (params.get('ir') || '').trim().toLowerCase();
         const target = ir || hash;
-        return target === 'camino-a-cristo' || target === 'audio-camino-a-cristo' || target === 'guias-audio';
+        if (target === 'camino-a-cristo' || target === 'audio-camino-a-cristo' || target === 'guias-audio') return 'audio';
+        if (target === 'anuncios-guias' || target === 'seccion-anuncios-guias' || target === 'guias-anuncios') return 'anuncios';
+        if (target === 'guias') return 'guias';
+        return '';
     }
 
     function ocultarBienvenidaParaEnlaceDirecto() {
@@ -584,72 +587,75 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         document.body.style.overflow = '';
     }
 
-    function desplazarAlAudiolibroCC(forzar) {
+    function desplazarADestinoGuias(destino, forzar) {
         if (!forzar && deepLinkUserInteracted) return;
-        const audioCard = document.getElementById('audio-camino-a-cristo') || document.getElementById('ccAudioPlayer');
-        if (!audioCard) return;
-        const rect = audioCard.getBoundingClientRect();
+        let el = null;
+        if (destino === 'audio') {
+            el = document.getElementById('audio-camino-a-cristo') || document.getElementById('ccAudioPlayer');
+        } else if (destino === 'anuncios') {
+            el = document.getElementById('seccion-anuncios-guias');
+            if (window.GuiasAnuncios && typeof window.GuiasAnuncios.cargar === 'function') {
+                window.GuiasAnuncios.cargar();
+            }
+        }
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
         if (rect.height === 0) return;
         const y = Math.max(0, rect.top + window.pageYOffset - 85);
         window.scrollTo({ top: y, behavior: 'smooth' });
-        audioCard.style.boxShadow = '0 0 0 4px rgba(201, 157, 59, 0.8), 0 18px 40px rgba(11, 43, 79, 0.25)';
-        setTimeout(() => { audioCard.style.boxShadow = ''; }, 4000);
+        el.style.boxShadow = '0 0 0 4px rgba(201, 157, 59, 0.8), 0 18px 40px rgba(11, 43, 79, 0.25)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 4000);
     }
 
     function abrirEnlaceDirectoCaminoCristo() {
-        const hash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
-        const params = new URLSearchParams(window.location.search || '');
-        const ir = (params.get('ir') || '').trim().toLowerCase();
-        const target = ir || hash;
+        const destino = obtenerDestinoGuias();
+        if (!destino) return;
 
-        if (esEnlaceCaminoCristo()) {
+        if (destino === 'audio' || destino === 'anuncios') {
             deepLinkUserInteracted = false;
             ocultarBienvenidaParaEnlaceDirecto();
 
-            const irAGuiasYAudio = () => {
+            const irAGuiasYSeccion = () => {
                 if (typeof window.showPage !== 'function') return false;
                 const guiasEl = document.getElementById('guias');
                 const yaActivo = guiasEl && guiasEl.classList.contains('active');
                 if (!yaActivo) {
                     window.showPage('guias');
                 } else {
-                    desplazarAlAudiolibroCC(true);
+                    desplazarADestinoGuias(destino, true);
                 }
                 return true;
             };
 
-            // Escuchar cuando router.js termina su transición de 160ms y su scrollTo(0)
             const onPageChanged = (e) => {
-                if (e && e.detail && e.detail.pageId === 'guias' && esEnlaceCaminoCristo()) {
+                if (e && e.detail && e.detail.pageId === 'guias' && obtenerDestinoGuias() === destino) {
                     window.removeEventListener('pageChanged', onPageChanged);
                     ocultarBienvenidaParaEnlaceDirecto();
-                    setTimeout(() => desplazarAlAudiolibroCC(true), 120);
-                    setTimeout(() => desplazarAlAudiolibroCC(false), 700);
-                    setTimeout(() => desplazarAlAudiolibroCC(false), 1400);
+                    setTimeout(() => desplazarADestinoGuias(destino, true), 120);
+                    setTimeout(() => desplazarADestinoGuias(destino, false), 700);
+                    setTimeout(() => desplazarADestinoGuias(destino, false), 1400);
                 }
             };
             window.addEventListener('pageChanged', onPageChanged);
 
-            // Ejecutar después de que app.js termine su getInitialRoute() inicial
             let intentos = 0;
             const timer = setInterval(() => {
                 intentos++;
-                if (irAGuiasYAudio() || intentos >= 20) {
+                if (irAGuiasYSeccion() || intentos >= 20) {
                     clearInterval(timer);
-                    // Respaldo adicional por si app.js volvió a 'home' justo después
                     setTimeout(() => {
-                        if (!esEnlaceCaminoCristo()) return;
+                        if (obtenerDestinoGuias() !== destino) return;
                         ocultarBienvenidaParaEnlaceDirecto();
                         const guiasEl = document.getElementById('guias');
                         if (guiasEl && !guiasEl.classList.contains('active') && typeof window.showPage === 'function') {
                             window.showPage('guias');
                         } else {
-                            desplazarAlAudiolibroCC(false);
+                            desplazarADestinoGuias(destino, false);
                         }
                     }, 450);
                 }
             }, 150);
-        } else if (target === 'guias') {
+        } else if (destino === 'guias') {
             setTimeout(() => {
                 if (typeof window.showPage === 'function') window.showPage('guias');
             }, 300);
@@ -662,18 +668,20 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         setTimeout(abrirEnlaceDirectoCaminoCristo, 220);
     }
     window.addEventListener('load', () => {
-        if (esEnlaceCaminoCristo()) {
+        const destino = obtenerDestinoGuias();
+        if (destino === 'audio' || destino === 'anuncios') {
             ocultarBienvenidaParaEnlaceDirecto();
             const guiasEl = document.getElementById('guias');
             if (guiasEl && !guiasEl.classList.contains('active') && typeof window.showPage === 'function') {
                 window.showPage('guias');
             } else {
-                setTimeout(() => desplazarAlAudiolibroCC(false), 200);
+                setTimeout(() => desplazarADestinoGuias(destino, false), 200);
             }
         }
     });
     window.addEventListener('hashchange', () => {
-        if (esEnlaceCaminoCristo()) {
+        const destino = obtenerDestinoGuias();
+        if (destino === 'audio' || destino === 'anuncios') {
             setTimeout(abrirEnlaceDirectoCaminoCristo, 220);
         }
     });

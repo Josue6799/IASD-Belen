@@ -754,3 +754,426 @@
         height: 145px;
     }
 }
+
+/* ---------- 7. ANUNCIOS EXCLUSIVOS DE GUÍAS MAYORES ---------- */
+#guias .gm-anuncios-section {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    margin-bottom: 2.75rem;
+    border: 1px solid rgba(11, 28, 48, 0.09);
+    border-top: 4px solid #c99d3b;
+    box-shadow: 0 14px 36px rgba(11, 28, 48, 0.08);
+}
+
+#guias .gm-anuncios-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(11, 28, 48, 0.08);
+}
+
+#guias .gm-anuncios-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9a7420;
+    background: rgba(201, 157, 59, 0.14);
+    border: 1px solid rgba(201, 157, 59, 0.35);
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+}
+
+#guias .gm-anuncios-title {
+    font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    color: #0b1c30;
+    margin: 0 0 0.25rem;
+}
+
+#guias .gm-anuncios-sub {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #5a6474;
+}
+
+#guias .gm-anuncios-count {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0b2b4f;
+    background: #f1f5f9;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+#guias .gm-anuncios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.35rem;
+}
+
+#guias .gm-anuncios-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2.2rem 1.25rem;
+    background: linear-gradient(180deg, #fbf9f4 0%, #ffffff 100%);
+    border: 1px dashed rgba(201, 157, 59, 0.45);
+    border-radius: 1.15rem;
+}
+
+#guias .gm-anuncios-empty-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    margin: 0 auto 0.8rem;
+    background: rgba(201, 157, 59, 0.15);
+    color: #c99d3b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+#guias .gm-anuncios-empty h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    color: #0b1c30;
+}
+
+#guias .gm-anuncios-empty p {
+    margin: 0 auto;
+    max-width: 520px;
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.55;
+}
+
+#guias .gm-anuncio-card {
+    background: #ffffff;
+    border-radius: 1.2rem;
+    border: 1px solid rgba(11, 28, 48, 0.1);
+    box-shadow: 0 8px 24px rgba(11, 28, 48, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#guias .gm-anuncio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(11, 28, 48, 0.12);
+    border-color: rgba(201, 157, 59, 0.6);
+}
+
+#guias .gm-anuncio-card.is-pinned {
+    border: 1.5px solid #c99d3b;
+    box-shadow: 0 10px 28px rgba(201, 157, 59, 0.16);
+}
+
+#guias .gm-anuncio-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #0b1c30;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+#guias .gm-anuncio-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+#guias .gm-anuncio-card:hover .gm-anuncio-media img {
+    transform: scale(1.03);
+}
+
+#guias .gm-anuncio-pin-float {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    background: rgba(11, 28, 48, 0.88);
+    color: #f4d37a;
+    border: 1px solid rgba(229, 190, 99, 0.65);
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+#guias .gm-anuncio-body {
+    padding: 1.2rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gm-anuncio-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    margin-bottom: 0.7rem;
+}
+
+.gm-anuncio-cat,
+.gm-anuncio-uniforme,
+.gm-anuncio-pin-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.22rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.gm-cat-default { background: #e0f2fe; color: #075985; }
+.gm-cat-urgente { background: #fee2e2; color: #b91c1c; }
+.gm-cat-campamento { background: #dcfce7; color: #166534; }
+.gm-cat-investidura { background: #fef3c7; color: #92400e; }
+
+.gm-anuncio-pin-inline {
+    background: #0b1c30;
+    color: #f4d37a;
+}
+
+.gm-uniforme-gala { background: #0b2b4f; color: #f4d37a; }
+.gm-uniforme-campo { background: #ecfccb; color: #3f6212; }
+.gm-uniforme-camiseta { background: #ede9fe; color: #5b21b6; }
+
+#guias .gm-anuncio-title {
+    margin: 0 0 0.55rem;
+    font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
+    font-size: 1.18rem;
+    color: #0b1c30;
+    line-height: 1.3;
+}
+
+.gm-anuncio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.9rem;
+    font-size: 0.8rem;
+    color: #475569;
+    margin-bottom: 0.75rem;
+}
+
+.gm-anuncio-meta i {
+    color: #c99d3b;
+    margin-right: 0.2rem;
+}
+
+#guias .gm-anuncio-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #334155;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+#guias .gm-anuncio-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #f1f5f9;
+    margin-top: auto;
+}
+
+.gm-anuncio-btn-ver {
+    background: #f8fafc;
+    color: #0b2b4f;
+    border: 1px solid #cbd5e1;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.gm-anuncio-btn-ver:hover {
+    background: #0b2b4f;
+    color: #ffffff;
+    border-color: #0b2b4f;
+}
+
+.gm-anuncio-btn-wa {
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gm-anuncio-btn-wa:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+
+/* Modal de detalle del anuncio */
+.gm-anuncio-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    background: rgba(7, 21, 39, 0.82);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.gm-anuncio-modal.open {
+    display: flex;
+}
+
+.gm-anuncio-modal-dialog {
+    position: relative;
+    width: min(680px, 96vw);
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 1.35rem;
+    overflow-y: auto;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(201, 157, 59, 0.45);
+}
+
+.gm-anuncio-modal-close {
+    position: sticky;
+    top: 0.7rem;
+    float: right;
+    margin: 0.7rem 0.7rem -2.6rem 0;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(11, 28, 48, 0.82);
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gm-anuncio-modal-img-wrap {
+    background: #0b1c30;
+    text-align: center;
+}
+
+.gm-anuncio-modal-img-wrap img {
+    max-width: 100%;
+    max-height: 62vh;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.gm-anuncio-modal-body {
+    padding: 1.5rem 1.6rem 1.6rem;
+}
+
+.gm-anuncio-modal-title {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
+    font-size: 1.45rem;
+    color: #0b1c30;
+}
+
+.gm-anuncio-modal-text {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #1e293b;
+    margin-bottom: 1.25rem;
+}
+
+.gm-anuncio-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.9rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    #guias .gm-anuncios-section {
+        padding: 1.25rem 1rem;
+        border-radius: 1.15rem;
+        margin-bottom: 2rem;
+    }
+
+    #guias .gm-anuncios-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .gm-anuncio-modal-dialog {
+        max-height: 92dvh;
+        border-radius: 1.1rem;
+    }
+
+    .gm-anuncio-modal-body {
+        padding: 1.15rem 1.15rem 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #guias .gm-anuncios-header {
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+
+    #guias .gm-anuncio-body {
+        padding: 1rem;
+    }
+
+    #guias .gm-anuncio-actions {
+        flex-wrap: wrap;
+    }
+
+    .gm-anuncio-btn-ver,
+    .gm-anuncio-btn-wa {
+        flex: 1 1 130px;
+        justify-content: center;
+        min-height: 40px;
+        font-size: 0.82rem;
+    }
+}
