@@ -7,10 +7,36 @@
     let editandoId = null;
     let guardando = false;
 
+    const CARPETAS_BASE = ['General', 'El Camino a Cristo', 'Especialidades', 'Historia y Doctrina', 'Investidura'];
+
+    function normalizarCarpeta(val) {
+        const s = String(val || '').trim();
+        return s || 'General';
+    }
+
+    function obtenerCarpetasDisponibles(examenes, actual) {
+        const mapa = new Map();
+        CARPETAS_BASE.forEach(c => mapa.set(c.toLowerCase(), c));
+        (Array.isArray(examenes) ? examenes : []).forEach(ex => {
+            const c = normalizarCarpeta(ex?.carpeta);
+            if (!mapa.has(c.toLowerCase())) mapa.set(c.toLowerCase(), c);
+        });
+        const act = normalizarCarpeta(actual);
+        if (!mapa.has(act.toLowerCase())) mapa.set(act.toLowerCase(), act);
+        return Array.from(mapa.values());
+    }
+
+    function obtenerIndicesCorrectos(correcta, maxLen) {
+        const raw = Array.isArray(correcta) ? correcta : (correcta !== undefined && correcta !== null && correcta !== '' ? [correcta] : []);
+        const nums = raw.map(Number).filter(n => !isNaN(n) && n >= 0 && (maxLen === undefined || n < maxLen));
+        return Array.from(new Set(nums)).sort((a, b) => a - b);
+    }
+
     function crearDraftVacio(grupos) {
         const primerGrupo = Array.isArray(grupos) && grupos.length > 0 ? [grupos[0].id] : [];
         return {
             titulo: '',
+            carpeta: 'General',
             descripcion: '',
             tipo_asignacion: primerGrupo.length > 0 ? 'grupos' : 'todos',
             grupos_destino: primerGrupo,
@@ -44,6 +70,7 @@
     function clonarParaEditar(ex) {
         return {
             titulo: ex.titulo || '',
+            carpeta: normalizarCarpeta(ex.carpeta),
             descripcion: ex.descripcion || '',
             tipo_asignacion: ex.tipo_asignacion || 'grupos',
             grupos_destino: Array.isArray(ex.grupos_destino) ? [...ex.grupos_destino] : [],
@@ -81,6 +108,10 @@
             return el ? el.value : fb;
         };
         draft.titulo = val('gmExTitulo', '');
+        const selCarp = val('gmExCarpeta', 'General');
+        draft.carpeta = selCarp === '__nueva__'
+            ? normalizarCarpeta(val('gmExCarpetaNueva', 'General'))
+            : normalizarCarpeta(selCarp);
         draft.descripcion = val('gmExDesc', '');
         draft.tipo_asignacion = val('gmExTipoAsig', 'grupos');
         draft.estado = val('gmExEstado', 'publicado');
@@ -112,8 +143,11 @@
                     const opEl = container.querySelector(`[data-p-op="${idx}_${oi}"]`);
                     return opEl ? opEl.value : '';
                 });
-                const corrEl = container.querySelector(`input[name="gmExCorr_${idx}"]:checked`);
-                if (corrEl) p.correcta = Number(corrEl.value);
+                const corrEls = Array.from(container.querySelectorAll(`input[data-p-corr="${idx}"]:checked`))
+                    .map(el => Number(el.value))
+                    .filter(n => !isNaN(n))
+                    .sort((a, b) => a - b);
+                p.correcta = corrEls.length === 1 ? corrEls[0] : corrEls;
             } else if (p.tipo === 'vf') {
                 const corrEl = container.querySelector(`input[name="gmExCorr_${idx}"]:checked`);
                 if (corrEl) p.correcta = corrEl.value;
@@ -131,6 +165,8 @@
 
         const setGrpsSel = new Set(draft.grupos_destino);
         const setEstsSel = new Set(draft.estudiantes_destino);
+        const carpetasDisponibles = obtenerCarpetasDisponibles(state.examenes, draft.carpeta);
+        const carpetasEnUso = Array.from(new Set(state.examenes.map(ex => normalizarCarpeta(ex.carpeta)))).sort((a, b) => a.localeCompare(b, 'es'));
 
         container.innerHTML = `
             <!-- CONSTRUCTOR DE EXAMEN -->
@@ -146,10 +182,23 @@
                 </div>
 
                 <!-- Datos básicos -->
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.8rem;margin-bottom:1rem;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.8rem;margin-bottom:1rem;">
                     <div style="grid-column:1 / -1;">
                         <label style="display:block;font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:0.25rem;">Título del examen *</label>
                         <input type="text" id="gmExTitulo" maxlength="160" value="${esc(draft.titulo)}" placeholder="Ej: Evaluación · El Camino a Cristo (Capítulos 1 al 5)" style="width:100%;padding:0.68rem 0.9rem;border:1.5px solid #cbd5e1;border-radius:0.8rem;font-size:0.92rem;box-sizing:border-box;font-family:Inter,sans-serif;" />
+                    </div>
+                    <div>
+                        <label for="gmExCarpeta" style="display:block;font-size:0.8rem;font-weight:700;color:#0b2b4f;margin-bottom:0.25rem;">
+                            <i class="fas fa-folder" style="color:#c99d3b;"></i> Carpeta / Materia
+                        </label>
+                        <select id="gmExCarpeta" style="width:100%;padding:0.65rem 0.85rem;border:1.5px solid #cbd5e1;border-radius:0.8rem;font-size:0.88rem;font-weight:700;background:#ffffff;color:#0b1c30;box-sizing:border-box;font-family:Inter,sans-serif;">
+                            ${carpetasDisponibles.map(c => `<option value="${esc(c)}" ${normalizarCarpeta(draft.carpeta).toLowerCase() === c.toLowerCase() ? 'selected' : ''}>📁 ${esc(c)}</option>`).join('')}
+                            <option value="__nueva__">➕ Crear nueva carpeta...</option>
+                        </select>
+                    </div>
+                    <div id="gmExCarpetaNuevaWrap" style="display:none;">
+                        <label for="gmExCarpetaNueva" style="display:block;font-size:0.8rem;font-weight:700;color:#0b2b4f;margin-bottom:0.25rem;">Nombre de la nueva carpeta *</label>
+                        <input type="text" id="gmExCarpetaNueva" maxlength="80" placeholder="Ej: Año 2026 - Trimestre 1" style="width:100%;padding:0.65rem 0.9rem;border:1.5px solid #c99d3b;border-radius:0.8rem;font-size:0.88rem;box-sizing:border-box;font-family:Inter,sans-serif;" />
                     </div>
                     <div style="grid-column:1 / -1;">
                         <label style="display:block;font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:0.25rem;">Instrucciones / descripción (opcional)</label>
@@ -316,6 +365,10 @@
                         <i class="fas fa-folder-open" style="color:#c99d3b;"></i> 2. Exámenes Creados (${state.examenes.length})
                     </h4>
                     <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                        <select id="gmExFiltroCarpeta" style="padding:0.48rem 0.85rem;border:1.5px solid #cbd5e1;border-radius:999px;font-size:0.82rem;background:#fff;font-family:Inter,sans-serif;">
+                            <option value="todas">📁 Todas las carpetas</option>
+                            ${carpetasEnUso.map(c => `<option value="${esc(c)}">📁 ${esc(c)}</option>`).join('')}
+                        </select>
                         <select id="gmExFiltroEstado" style="padding:0.48rem 0.85rem;border:1.5px solid #cbd5e1;border-radius:999px;font-size:0.82rem;background:#fff;font-family:Inter,sans-serif;">
                             <option value="todos">Todos los estados</option>
                             <option value="publicado">🟢 Publicados</option>
@@ -328,6 +381,14 @@
                 <div id="gmExListaCreados"></div>
             </div>
         `;
+
+        // Mostrar/ocultar campo "Nueva carpeta"
+        container.querySelector('#gmExCarpeta')?.addEventListener('change', (e) => {
+            const wrap = container.querySelector('#gmExCarpetaNuevaWrap');
+            const inp = container.querySelector('#gmExCarpetaNueva');
+            if (wrap) wrap.style.display = e.target.value === '__nueva__' ? 'block' : 'none';
+            if (e.target.value === '__nueva__' && inp) inp.focus();
+        });
 
         // Cambiar tipo de asignación
         container.querySelector('#gmExTipoAsig')?.addEventListener('change', () => {
@@ -414,7 +475,11 @@
                 const p = draft.preguntas[qi];
                 if (p && p.opciones.length > 2) {
                     p.opciones.splice(oi, 1);
-                    if (Number(p.correcta) >= p.opciones.length) p.correcta = 0;
+                    const nuevos = obtenerIndicesCorrectos(p.correcta)
+                        .filter(x => x !== oi)
+                        .map(x => (x > oi ? x - 1 : x))
+                        .filter(x => x >= 0 && x < p.opciones.length);
+                    p.correcta = nuevos.length === 0 ? 0 : (nuevos.length === 1 ? nuevos[0] : nuevos);
                     renderExamenes(container, state, api);
                 }
             });
@@ -453,8 +518,10 @@
                         alerta(`⚠️ La pregunta #${i + 1} necesita al menos 2 opciones de respuesta.`);
                         return;
                     }
-                    if (!p.opciones[p.correcta] || !p.opciones[p.correcta].trim()) {
-                        alerta(`⚠️ Marca una opción con texto como respuesta correcta en la pregunta #${i + 1}.`);
+                    const corrIdxs = obtenerIndicesCorrectos(p.correcta, p.opciones.length)
+                        .filter(ci => p.opciones[ci] && p.opciones[ci].trim());
+                    if (corrIdxs.length === 0) {
+                        alerta(`⚠️ Marca al menos una opción con texto como respuesta correcta en la pregunta #${i + 1}.`);
                         return;
                     }
                 }
@@ -472,13 +539,20 @@
                 const preguntasLimpias = draft.preguntas.map((p, idx) => {
                     if (p.tipo === 'multiple') {
                         const opsConIdx = p.opciones.map((txt, oi) => ({ txt: txt.trim(), oi })).filter(x => x.txt);
-                        const newCorrectaIdx = Math.max(0, opsConIdx.findIndex(x => x.oi === Number(p.correcta)));
+                        const origCorrs = obtenerIndicesCorrectos(p.correcta, p.opciones.length);
+                        const mappedCorrs = origCorrs
+                            .map(orig => opsConIdx.findIndex(x => x.oi === orig))
+                            .filter(i => i >= 0)
+                            .sort((a, b) => a - b);
+                        const correctaFinal = mappedCorrs.length === 0
+                            ? 0
+                            : (mappedCorrs.length === 1 ? mappedCorrs[0] : mappedCorrs);
                         return {
                             id: p.id || ('p_' + (idx + 1)),
                             tipo: 'multiple',
                             enunciado: p.enunciado.trim(),
                             opciones: opsConIdx.map(x => x.txt),
-                            correcta: newCorrectaIdx,
+                            correcta: correctaFinal,
                             puntos: Number(p.puntos) || 10
                         };
                     }
@@ -505,6 +579,7 @@
                 const payload = {
                     id,
                     titulo: draft.titulo.trim(),
+                    carpeta: normalizarCarpeta(draft.carpeta),
                     descripcion: draft.descripcion.trim(),
                     tipo_asignacion: draft.tipo_asignacion,
                     grupos_destino: draft.tipo_asignacion === 'grupos' ? draft.grupos_destino : [],
@@ -552,10 +627,12 @@
             if (!listWrap) return;
             const q = (container.querySelector('#gmExBuscar')?.value || '').trim().toLowerCase();
             const fEst = container.querySelector('#gmExFiltroEstado')?.value || 'todos';
+            const fCarp = container.querySelector('#gmExFiltroCarpeta')?.value || 'todas';
 
             const filtrados = state.examenes.filter(ex => {
                 if (fEst !== 'todos' && ex.estado !== fEst) return false;
-                if (q && !(ex.titulo || '').toLowerCase().includes(q) && !(ex.descripcion || '').toLowerCase().includes(q)) return false;
+                if (fCarp !== 'todas' && normalizarCarpeta(ex.carpeta).toLowerCase() !== fCarp.toLowerCase()) return false;
+                if (q && !(ex.titulo || '').toLowerCase().includes(q) && !(ex.descripcion || '').toLowerCase().includes(q) && !normalizarCarpeta(ex.carpeta).toLowerCase().includes(q)) return false;
                 return true;
             });
 
@@ -608,11 +685,13 @@
                     ? `<span style="font-size:0.72rem;font-weight:700;padding:0.16rem 0.6rem;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;">🛡️ Antitrampa (${numAnti})</span>`
                     : '';
 
+                const carpetaEx = normalizarCarpeta(ex.carpeta);
                 return `
                     <div style="background:#ffffff;border:1.5px solid #e2e8f0;border-radius:1rem;padding:1rem;margin-bottom:0.8rem;display:flex;justify-content:space-between;align-items:center;gap:0.9rem;flex-wrap:wrap;">
                         <div style="flex:1;min-width:230px;">
                             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;margin-bottom:0.35rem;">
                                 <span style="font-size:0.72rem;font-weight:800;padding:0.16rem 0.6rem;border-radius:999px;background:${estColor[0]};color:${estColor[1]};">${estColor[2]}</span>
+                                <span style="font-size:0.72rem;font-weight:700;padding:0.16rem 0.6rem;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;">📁 ${esc(carpetaEx)}</span>
                                 ${destinoHtml}
                                 ${badgeNota}
                                 ${badgeAnti}
@@ -702,6 +781,7 @@
 
         container.querySelector('#gmExBuscar')?.addEventListener('input', renderLista);
         container.querySelector('#gmExFiltroEstado')?.addEventListener('change', renderLista);
+        container.querySelector('#gmExFiltroCarpeta')?.addEventListener('change', renderLista);
         renderLista();
     }
 
@@ -715,12 +795,13 @@
 
         let opcionesHtml = '';
         if (p.tipo === 'multiple') {
+            const corrSet = new Set(obtenerIndicesCorrectos(p.correcta, p.opciones.length));
             opcionesHtml = `
                 <div style="margin-top:0.65rem;">
-                    <div style="font-size:0.76rem;color:#475569;font-weight:700;margin-bottom:0.35rem;">Opciones (marca el círculo de la respuesta correcta):</div>
+                    <div style="font-size:0.76rem;color:#475569;font-weight:700;margin-bottom:0.35rem;">Opciones (marca una o varias casillas como respuesta correcta):</div>
                     ${p.opciones.map((op, oi) => `
                         <div style="display:flex;align-items:center;gap:0.45rem;margin-bottom:0.4rem;">
-                            <input type="radio" name="gmExCorr_${idx}" value="${oi}" ${Number(p.correcta) === oi ? 'checked' : ''} style="width:17px;height:17px;accent-color:#15803d;cursor:pointer;flex-shrink:0;" title="Marcar como correcta" />
+                            <input type="checkbox" data-p-corr="${idx}" value="${oi}" ${corrSet.has(oi) ? 'checked' : ''} style="width:17px;height:17px;accent-color:#15803d;cursor:pointer;flex-shrink:0;" title="Marcar como respuesta correcta" />
                             <span style="font-weight:800;font-size:0.8rem;color:#0b2b4f;min-width:18px;">${letras[oi] || (oi + 1)}.</span>
                             <input type="text" data-p-op="${idx}_${oi}" value="${esc(op)}" placeholder="Opción ${letras[oi] || (oi + 1)}" style="flex:1;min-width:0;padding:0.5rem 0.75rem;border:1.5px solid #cbd5e1;border-radius:0.65rem;font-size:0.86rem;box-sizing:border-box;font-family:Inter,sans-serif;" />
                             ${p.opciones.length > 2 ? `<button type="button" data-q-del-op="${idx}_${oi}" style="border:none;background:#fee2e2;color:#b91c1c;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:0.78rem;flex-shrink:0;" title="Quitar opción">&times;</button>` : ''}

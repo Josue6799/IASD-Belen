@@ -716,14 +716,34 @@
                 }
                 #seccionLmsGuiasAdmin #gmLmsFiltroGrupo,
                 #seccionLmsGuiasAdmin #gmLmsBuscarEst,
-                #seccionLmsGuiasAdmin #gmExBuscar {
+                #seccionLmsGuiasAdmin #gmExFiltroCarpeta,
+                #seccionLmsGuiasAdmin #gmExFiltroEstado,
+                #seccionLmsGuiasAdmin #gmExBuscar,
+                #seccionLmsGuiasAdmin #gmResFiltroGrp,
+                #seccionLmsGuiasAdmin #gmResFiltroEst,
+                #seccionLmsGuiasAdmin #gmResBuscar,
+                #seccionLmsGuiasAdmin #gmResBuscarEx {
                     width: 100% !important;
+                    min-width: 0 !important;
                     flex: 1 1 100% !important;
                 }
                 #seccionLmsGuiasAdmin #gmRevResumenLive {
                     width: 100% !important;
                     min-width: 0 !important;
                     text-align: left !important;
+                }
+            }
+            @media (min-width: 769px) {
+                #seccionLmsGuiasAdmin [data-open-carpeta],
+                #seccionLmsGuiasAdmin [data-open-examen],
+                #seccionLmsGuiasAdmin [data-open-estudiante] {
+                    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+                }
+                #seccionLmsGuiasAdmin [data-open-carpeta]:hover,
+                #seccionLmsGuiasAdmin [data-open-examen]:hover,
+                #seccionLmsGuiasAdmin [data-open-estudiante]:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 22px rgba(11, 28, 48, 0.1) !important;
                 }
             }
             @media (max-width: 480px) {
@@ -739,11 +759,27 @@
                     padding: 1rem 0.85rem !important;
                     border-radius: 1rem !important;
                 }
+                #seccionLmsGuiasAdmin #gmLmsTabBody div[style*="min-width:200px"],
                 #seccionLmsGuiasAdmin #gmLmsTabBody div[style*="min-width:210px"],
                 #seccionLmsGuiasAdmin #gmLmsTabBody div[style*="min-width:220px"],
                 #seccionLmsGuiasAdmin #gmLmsTabBody div[style*="min-width:230px"] {
                     min-width: 0 !important;
                     flex-basis: 100% !important;
+                }
+                #seccionLmsGuiasAdmin .gm-res-row {
+                    padding: 0.85rem !important;
+                    gap: 0.6rem !important;
+                }
+                #seccionLmsGuiasAdmin .gm-res-row > div:last-child {
+                    width: 100%;
+                    justify-content: space-between;
+                    padding-top: 0.45rem;
+                    border-top: 1px dashed #e2e8f0;
+                }
+                #seccionLmsGuiasAdmin [data-res-modo] {
+                    flex: 1 1 auto;
+                    justify-content: center;
+                    text-align: center;
                 }
                 #seccionLmsGuiasAdmin button,
                 #seccionLmsGuiasAdmin a[href*="wa.me"] {

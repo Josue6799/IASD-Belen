@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vigilia Distrital · Jesús y el Juicio Anunciado · IASD Belén</title>
+    <meta name="description" content="Vigilia Distrital: Jesús y el Juicio Anunciado. Sábado 12 de diciembre, 4:00 pm a 8:30 pm en la Iglesia Adventista Belén. ¡Ven y sé parte de esta vigilia de reflexión, oración y esperanza!" />
+
+    <link rel="icon" type="image/png" href="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/favicon-iasd-belen.png" />
+    <link rel="apple-touch-icon" href="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/favicon-iasd-belen.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --vg-navy-deep: #051428;
+            --vg-navy: #0b2b4f;
+            --vg-navy-mid: #163d6b;
+            --vg-gold: #c99d3b;
+            --vg-gold-light: #f4d37a;
+            --vg-bg: #f6f4ef;
+            --vg-card: #ffffff;
+            --vg-ink: #0b1c30;
+            --vg-muted: #526074;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: var(--vg-bg);
+            color: var(--vg-ink);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .vg-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(5, 20, 40, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 2.5px solid var(--vg-gold);
+            box-shadow: 0 6px 22px rgba(5, 20, 40, 0.3);
+        }
+
+        .vg-topbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.72rem max(1.1rem, env(safe-area-inset-left, 0px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .vg-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            color: #ffffff;
+            min-width: 0;
+        }
+
+        .vg-brand img {
+            height: 44px;
+            width: auto;
+            max-width: 155px;
+            object-fit: contain;
+            filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(201, 157, 59, 0.45));
+            flex-shrink: 0;
+        }
+
+        .vg-brand-text strong {
+            display: block;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.05rem;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .vg-brand-text span {
+            font-size: 0.72rem;
+            color: var(--vg-gold-light);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .vg-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.48rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(244, 211, 122, 0.45);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .vg-back-btn:hover {
+            background: rgba(201, 157, 59, 0.28);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .vg-hero {
+            position: relative;
+            background: var(--vg-navy-deep);
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .vg-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            opacity: 0.42;
+        }
+
+        .vg-hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(5, 20, 40, 0.72) 0%, rgba(5, 20, 40, 0.84) 65%, var(--vg-navy-deep) 100%);
+        }
+
+        .vg-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 1.25rem 3.8rem;
+            text-align: center;
+        }
+
+        .vg-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(201, 157, 59, 0.18);
+            border: 1.5px solid rgba(244, 211, 122, 0.55);
+            color: var(--vg-gold-light);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.34rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .vg-hero h1 {
+            margin: 0 0 0.75rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            line-height: 1.12;
+            color: #ffffff;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .vg-hero h1 span {
+            color: var(--vg-gold-light);
+            display: block;
+        }
+
+        .vg-hero-lead {
+            max-width: 680px;
+            margin: 0 auto 1.6rem;
+            font-size: clamp(0.95rem, 2vw, 1.12rem);
+            color: rgba(241, 245, 249, 0.92);
+            line-height: 1.65;
+            font-style: italic;
+        }
+
+        /* Countdown */
+        .vg-countdown {
+            display: inline-flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .vg-cd-box {
+            min-width: 74px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(244, 211, 122, 0.4);
+            border-radius: 0.9rem;
+            padding: 0.6rem 0.8rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .vg-cd-num {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--vg-gold-light);
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .vg-cd-lbl {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(241, 245, 249, 0.8);
+            font-weight: 700;
+        }
+
+        .vg-hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .vg-btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.6rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #e5be63 0%, var(--vg-gold) 100%);
+            color: var(--vg-navy-deep);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 10px 26px rgba(201, 157, 59, 0.36);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .vg-btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(201, 157, 59, 0.48);
+        }
+
+        .vg-btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 999px;
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 8px 22px rgba(22, 163, 74, 0.32);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .vg-btn-wa:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+
+        /* Main container */
+        .vg-main {
+            max-width: 1020px;
+            margin: -2.1rem auto 3rem;
+            padding: 0 1.1rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Info strip */
+        .vg-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .vg-info-card {
+            background: var(--vg-card);
+            border-radius: 1.15rem;
+            padding: 1.15rem 1.2rem;
+            border: 1px solid rgba(11, 28, 48, 0.1);
+            border-top: 4px solid var(--vg-gold);
+            box-shadow: 0 10px 28px rgba(5, 20, 40, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .vg-info-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, var(--vg-navy-deep) 0%, var(--vg-navy) 100%);
+            color: var(--vg-gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .vg-info-card small {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--vg-muted);
+            font-weight: 700;
+        }
+
+        .vg-info-card strong {
+            font-size: 0.98rem;
+            color: var(--vg-ink);
+        }
+
+        /* Section cards */
+        .vg-section {
+            background: var(--vg-card);
+            border-radius: 1.4rem;
+            padding: 2rem;
+            border: 1px solid rgba(11, 28, 48, 0.09);
+            box-shadow: 0 12px 32px rgba(5, 20, 40, 0.06);
+            margin-bottom: 1.65rem;
+        }
+
+        .vg-section-kicker {
+            display: inline-block;
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #9a7420;
+            margin-bottom: 0.35rem;
+        }
+
+        .vg-section h2 {
+            margin: 0 0 0.75rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.45rem, 3vw, 2rem);
+            color: var(--vg-navy);
+        }
+
+        .vg-section p.vg-intro {
+            margin: 0 0 1.4rem;
+            font-size: 0.98rem;
+            color: #334155;
+            line-height: 1.75;
+        }
+
+        .vg-verse-banner {
+            background: linear-gradient(135deg, #fbf8f1 0%, #f5efe0 100%);
+            border-left: 4px solid var(--vg-gold);
+            border-radius: 0.9rem;
+            padding: 1.15rem 1.3rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .vg-verse-banner blockquote {
+            margin: 0 0 0.4rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--vg-navy-deep);
+            line-height: 1.6;
+        }
+
+        .vg-verse-banner cite {
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #9a7420;
+        }
+
+        /* 4 Pillars */
+        .vg-pillars {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.1rem;
+        }
+
+        .vg-pillar {
+            background: #faf9f6;
+            border: 1.5px solid #e6e0d2;
+            border-radius: 1.1rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .vg-pillar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .vg-pillar-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--vg-navy);
+            color: var(--vg-gold-light);
+            font-size: 0.82rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .vg-pillar-ref {
+            font-size: 0.74rem;
+            font-weight: 800;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .vg-pillar h3 {
+            margin: 0.2rem 0 0;
+            font-size: 1.05rem;
+            color: var(--vg-navy);
+        }
+
+        .vg-pillar p {
+            margin: 0;
+            font-size: 0.89rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* Flyer + Program split */
+        .vg-split {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .vg-flyer-frame {
+            border-radius: 1.15rem;
+            overflow: hidden;
+            border: 2.5px solid var(--vg-gold);
+            box-shadow: 0 14px 36px rgba(5, 20, 40, 0.2);
+            background: var(--vg-navy-deep);
+        }
+
+        .vg-flyer-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .vg-moments {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin: 1.15rem 0 1.4rem;
+        }
+
+        .vg-moment {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.9rem;
+            padding: 0.85rem 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
+        .vg-moment i {
+            color: var(--vg-gold);
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+
+        .vg-moment strong {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--vg-navy);
+            margin-bottom: 0.15rem;
+        }
+
+        .vg-moment span {
+            font-size: 0.8rem;
+            color: var(--vg-muted);
+            line-height: 1.45;
+        }
+
+        .vg-footer {
+            text-align: center;
+            padding: 1.2rem 1rem calc(2.2rem + env(safe-area-inset-bottom, 0px));
+            font-size: 0.82rem;
+            color: var(--vg-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .vg-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .vg-pillars {
+                grid-template-columns: 1fr;
+            }
+            .vg-split {
+                grid-template-columns: 1fr;
+            }
+            .vg-flyer-frame {
+                max-width: 340px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .vg-hero-inner {
+                padding: 2.1rem 1rem 3rem;
+            }
+            .vg-section {
+                padding: 1.35rem 1.05rem;
+                border-radius: 1.15rem;
+            }
+            .vg-moments {
+                grid-template-columns: 1fr;
+            }
+            .vg-cd-box {
+                min-width: 66px;
+                padding: 0.5rem 0.65rem;
+            }
+            .vg-cd-num {
+                font-size: 1.32rem;
+            }
+            .vg-hero-actions a {
+                width: 100%;
+            }
+            .vg-back-btn {
+                font-size: 0.76rem;
+                padding: 0.42rem 0.82rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="vg-topbar">
+        <div class="vg-topbar-inner">
+            <a href="/" class="vg-brand">
+                <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/belen-logo-iasd_pvpdsk.png" alt="Logo IASD Belén" />
+                <div class="vg-brand-text">
+                    <strong>IASD Belén</strong>
+                    <span>Vigilia Distrital</span>
+                </div>
+            </a>
+            <a href="/" class="vg-back-btn">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio
+            </a>
+        </div>
+    </header>
+
+    <section class="vg-hero">
+        <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1796829862105-371fb13f.jpg"
+             alt="Jesús y el Juicio Anunciado" class="vg-hero-bg" />
+        <div class="vg-hero-scrim"></div>
+        <div class="vg-hero-inner">
+            <span class="vg-kicker"><i class="fas fa-star"></i> Vigilia Distrital · Evento Especial</span>
+            <h1>Jesús y el <span>Juicio Anunciado</span></h1>
+            <p class="vg-hero-lead">“¡Ven y sé parte de esta vigilia de reflexión, oración y esperanza!”</p>
+
+            <div class="vg-countdown" id="vgCountdown" aria-label="Cuenta regresiva para la Vigilia Distrital">
+                <div class="vg-cd-box"><span class="vg-cd-num" id="cdDias">--</span><span class="vg-cd-lbl">Días</span></div>
+                <div class="vg-cd-box"><span class="vg-cd-num" id="cdHoras">--</span><span class="vg-cd-lbl">Horas</span></div>
+                <div class="vg-cd-box"><span class="vg-cd-num" id="cdMin">--</span><span class="vg-cd-lbl">Min</span></div>
+                <div class="vg-cd-box"><span class="vg-cd-num" id="cdSeg">--</span><span class="vg-cd-lbl">Seg</span></div>
+            </div>
+
+            <div class="vg-hero-actions">
+                <a href="#tema-vigilia" class="vg-btn-gold"><i class="fas fa-bible"></i> Leer sobre el tema</a>
+                <a id="vgShareWa" href="#" target="_blank" rel="noopener noreferrer" class="vg-btn-wa">
+                    <i class="fab fa-whatsapp"></i> Invitar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="vg-main">
+        <!-- Datos clave del evento -->
+        <div class="vg-info-grid">
+            <div class="vg-info-card">
+                <div class="vg-info-icon"><i class="far fa-calendar-alt"></i></div>
+                <div>
+                    <small>Fecha</small>
+                    <strong>Sábado 12 de diciembre</strong>
+                </div>
+            </div>
+            <div class="vg-info-card">
+                <div class="vg-info-icon"><i class="far fa-clock"></i></div>
+                <div>
+                    <small>Horario</small>
+                    <strong>4:00 pm – 8:30 pm</strong>
+                </div>
+            </div>
+            <div class="vg-info-card">
+                <div class="vg-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <small>Lugar</small>
+                    <strong>Iglesia Adventista Belén</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explicación bíblica del tema -->
+        <section class="vg-section" id="tema-vigilia">
+            <span class="vg-section-kicker">Propósito y mensaje bíblico</span>
+            <h2>¿De qué trata “Jesús y el Juicio Anunciado”?</h2>
+            <p class="vg-intro">
+                Muchas veces la palabra <strong>“juicio”</strong> despierta temor o incertidumbre; sin embargo, en la Biblia el juicio anunciado para el tiempo del fin es una <strong>noticia llena de paz, justicia y esperanza</strong>. ¿Por qué? Porque en el centro del tribunal celestial está <strong>Jesucristo</strong>: el mismo Salvador que entregó su vida por nosotros es hoy nuestro Sumo Sacerdote y Abogado fiel.
+            </p>
+
+            <div class="vg-verse-banner">
+                <blockquote>
+                    “Temed a Dios, y dadle gloria, porque la hora de su juicio ha llegado; y adorad a aquel que hizo el cielo y la tierra, el mar y las fuentes de las aguas.”
+                </blockquote>
+                <cite>— Apocalipsis 14:7</cite>
+            </div>
+
+            <div class="vg-pillars">
+                <article class="vg-pillar">
+                    <div class="vg-pillar-top">
+                        <span class="vg-pillar-num">1</span>
+                        <span class="vg-pillar-ref">Apocalipsis 14:6–7</span>
+                    </div>
+                    <h3>El juicio dentro del Evangelio Eterno</h3>
+                    <p>El anuncio del juicio no está separado de la gracia: forma parte del “evangelio eterno”. Dios llama a toda persona a volver su mirada al Creador y descansar en su salvación.</p>
+                </article>
+
+                <article class="vg-pillar">
+                    <div class="vg-pillar-top">
+                        <span class="vg-pillar-num">2</span>
+                        <span class="vg-pillar-ref">Daniel 7:9–14, 22</span>
+                    </div>
+                    <h3>Un juicio a favor de los hijos de Dios</h3>
+                    <p>En la visión profética de Daniel, los libros se abren ante el trono celestial y el Hijo del Hombre interviene para que el fallo sea pronunciado <em>“en favor de los santos del Altísimo”</em>.</p>
+                </article>
+
+                <article class="vg-pillar">
+                    <div class="vg-pillar-top">
+                        <span class="vg-pillar-num">3</span>
+                        <span class="vg-pillar-ref">Hebreos 4:14–16 · 1 Juan 2:1</span>
+                    </div>
+                    <h3>Jesús, nuestro Abogado e Intercesor</h3>
+                    <p>No nos presentamos solos ante Dios. Cristo presenta su justicia perfecta en nuestro favor y nos invita a acercarnos <em>“confiadamente al trono de la gracia”</em> para alcanzar misericordia.</p>
+                </article>
+
+                <article class="vg-pillar">
+                    <div class="vg-pillar-top">
+                        <span class="vg-pillar-num">4</span>
+                        <span class="vg-pillar-ref">2 Pedro 3:11–13</span>
+                    </div>
+                    <h3>Consagración y esperanza en su regreso</h3>
+                    <p>Comprender el ministerio actual de Jesús nos motiva a vivir una fe sincera, reconciliarnos con Dios y aguardar con gozo el cielo nuevo y la tierra nueva donde mora la justicia.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Afiche oficial + qué viviremos -->
+        <section class="vg-section">
+            <div class="vg-split">
+                <div class="vg-flyer-frame">
+                    <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1796829861340-7fa30dea.jpg"
+                         alt="Afiche oficial Vigilia Distrital: Jesús y el Juicio Anunciado" loading="lazy" />
+                </div>
+                <div>
+                    <span class="vg-section-kicker">Te esperamos en familia</span>
+                    <h2>Una tarde y noche para renovar tu fe</h2>
+                    <p class="vg-intro" style="margin-bottom:0.8rem;">
+                        Trae tu Biblia, invita a tu familia y amigos, y acompáñanos en la <strong>Iglesia Adventista Belén</strong> para compartir juntos un encuentro especial de todo el distrito.
+                    </p>
+
+                    <div class="vg-moments">
+                        <div class="vg-moment">
+                            <i class="fas fa-book-open"></i>
+                            <div>
+                                <strong>Estudio de la Palabra</strong>
+                                <span>Profundizaremos en Daniel, Apocalipsis y el Santuario Celestial.</span>
+                            </div>
+                        </div>
+                        <div class="vg-moment">
+                            <i class="fas fa-praying-hands"></i>
+                            <div>
+                                <strong>Oración y Consagración</strong>
+                                <span>Espacios especiales de intercesión por las familias del distrito.</span>
+                            </div>
+                        </div>
+                        <div class="vg-moment">
+                            <i class="fas fa-music"></i>
+                            <div>
+                                <strong>Alabanza Inspiradora</strong>
+                                <span>Cantos y adoración centrados en la gracia de Cristo.</span>
+                            </div>
+                        </div>
+                        <div class="vg-moment">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>Comunión Distrital</strong>
+                                <span>Unidos como iglesia en reflexión y esperanza viva.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+                        <a id="vgShareWa2" href="#" target="_blank" rel="noopener noreferrer" class="vg-btn-wa">
+                            <i class="fab fa-whatsapp"></i> Compartir invitación
+                        </a>
+                        <a href="/" class="vg-btn-gold">
+                            <i class="fas fa-home"></i> Volver a IASD Belén
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="vg-footer">
+        Vigilia Distrital · Iglesia Adventista del Séptimo Día Belén · Sábado 12 de diciembre (4:00 pm – 8:30 pm)
+    </footer>
+
+    <script>
+        (function () {
+            const target = new Date('2026-12-12T16:00:00-05:00').getTime();
+            const endTarget = new Date('2026-12-12T20:30:00-05:00').getTime();
+            const wrap = document.getElementById('vgCountdown');
+
+            function tick() {
+                const now = Date.now();
+                if (now >= endTarget) {
+                    if (wrap) wrap.innerHTML = '<div class="vg-cd-box" style="padding:0.7rem 1.2rem;"><span class="vg-cd-lbl" style="font-size:0.82rem;color:#f4d37a;">Gracias por acompañarnos en esta Vigilia Distrital</span></div>';
+                    return;
+                }
+                if (now >= target) {
+                    if (wrap) wrap.innerHTML = '<div class="vg-cd-box" style="padding:0.7rem 1.2rem;"><span class="vg-cd-lbl" style="font-size:0.84rem;color:#86efac;">¡La Vigilia Distrital está en curso hoy en IASD Belén!</span></div>';
+                    return;
+                }
+                const diff = Math.max(0, target - now);
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, '0'); };
+                set('cdDias', d);
+                set('cdHoras', h);
+                set('cdMin', m);
+                set('cdSeg', s);
+            }
+            tick();
+            setInterval(tick, 1000);
+
+            const waMsg = '✨ *VIGILIA DISTRITAL: JESÚS Y EL JUICIO ANUNCIADO* ✨\n\n📅 *Fecha:* Sábado 12 de diciembre\n⏰ *Hora:* 4:00 pm – 8:30 pm\n📍 *Lugar:* Iglesia Adventista Belén\n\n¡Ven y sé parte de esta vigilia de reflexión, oración y esperanza!\n🔗 Conoce más sobre el tema aquí: https://belen7.com/vigilia-distrital.html';
+            const waUrl = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+            ['vgShareWa', 'vgShareWa2'].forEach(id => {
+                const a = document.getElementById(id);
+                if (a) a.href = waUrl;
+            });
+        })();
+    </script>
+</body>
+
+</html>

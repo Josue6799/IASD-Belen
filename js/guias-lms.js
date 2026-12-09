@@ -41,6 +41,7 @@
         enviando: false,
         resultadoRecienEnviado: null,
         detalleResultadoId: null,
+        filtroCarpeta: 'todas',
         ordenPreguntas: [],
         ordenOpcionesMap: {},
         antitrampaLog: { salidas: 0, intentos_copia: 0, enviado_por_salidas: false, eventos: [] },
@@ -371,6 +372,18 @@
         }
     }
 
+    function obtenerIndicesCorrectos(p) {
+        if (!p) return [];
+        const maxLen = Array.isArray(p.opciones) ? p.opciones.length : undefined;
+        const raw = Array.isArray(p.correcta) ? p.correcta : (p.correcta !== undefined && p.correcta !== null && p.correcta !== '' ? [p.correcta] : []);
+        return Array.from(new Set(raw.map(Number).filter(n => !isNaN(n) && n >= 0 && (maxLen === undefined || n < maxLen)))).sort((a, b) => a - b);
+    }
+
+    function estaRespondida(v) {
+        if (Array.isArray(v)) return v.length > 0;
+        return v !== undefined && v !== null && String(v).trim() !== '';
+    }
+
     function estaPendienteDeCalificacion(r) {
         return Boolean(r && (r.estado_revision === 'pendiente_revision' || r.requiere_revision === true));
     }
@@ -556,10 +569,7 @@
         const pregs = Array.isArray(ex.preguntas) ? ex.preguntas : [];
 
         if (!porTiempoAgotado) {
-            const sinResponder = pregs.filter(p => {
-                const v = st.respuestasBorrador[p.id];
-                return v === undefined || v === null || String(v).trim() === '';
-            }).length;
+            const sinResponder = pregs.filter(p => !estaRespondida(st.respuestasBorrador[p.id])).length;
 
             const msg = sinResponder > 0
                 ? `Tienes ${sinResponder} pregunta${sinResponder === 1 ? '' : 's'} sin responder. ¿Deseas enviar tu evaluación de todas formas?`
@@ -597,7 +607,13 @@
                 const resp = st.respuestasBorrador[p.id];
 
                 if (p.tipo === 'multiple') {
-                    const esOk = resp !== undefined && Number(resp) === Number(p.correcta);
+                    const esperadas = obtenerIndicesCorrectos(p);
+                    const elegidas = Array.isArray(resp)
+                        ? Array.from(new Set(resp.map(Number).filter(n => !isNaN(n)))).sort((a, b) => a - b)
+                        : (resp !== undefined && resp !== null && resp !== '' ? [Number(resp)] : []);
+                    const esOk = esperadas.length > 0
+                        && elegidas.length === esperadas.length
+                        && esperadas.every((v, i) => v === elegidas[i]);
                     const ganado = esOk ? pts : 0;
                     puntosObtenidos += ganado;
                     califPreguntas[p.id] = { puntos: ganado, max: pts, auto: true, correcta: esOk };
@@ -723,6 +739,11 @@
         document.getElementById('gmLmsLoginForm')?.addEventListener('submit', iniciarSesionEstudiante);
     }
 
+    function normalizarCarpeta(val) {
+        const s = String(val || '').trim();
+        return s || 'General';
+    }
+
     function renderDashboardEstudiante(root) {
         const est = st.estudiante;
         const grpMap = new Map(st.grupos.map(g => [g.id, g]));
@@ -735,6 +756,13 @@
             : '<span class="gm-lms-grp-pill">Miembro del Club</span>';
 
         const misExamenes = st.examenes.filter(ex => examenAplicaAEstudiante(ex, est));
+        const carpetasEx = Array.from(new Set(misExamenes.map(ex => normalizarCarpeta(ex.carpeta)))).sort((a, b) => a.localeCompare(b, 'es'));
+        if (st.filtroCarpeta !== 'todas' && !carpetasEx.some(c => c.toLowerCase() === st.filtroCarpeta.toLowerCase())) {
+            st.filtroCarpeta = 'todas';
+        }
+        const examenesVisibles = st.filtroCarpeta === 'todas'
+            ? misExamenes
+            : misExamenes.filter(ex => normalizarCarpeta(ex.carpeta).toLowerCase() === st.filtroCarpeta.toLowerCase());
 
         let tabHtml = '';
         if (st.tab === 'examenes') {
@@ -746,7 +774,18 @@
                         <p>Cuando tu instructor publique una evaluación para tu grupo, aparecerá aquí automáticamente.</p>
                     </div>`;
             } else {
-                tabHtml = `<div class="gm-lms-exams-grid">` + misExamenes.map(ex => {
+                const barraCarpetas = carpetasEx.length > 1
+                    ? `<div class="gm-lms-folder-bar" role="tablist" aria-label="Filtrar exámenes por carpeta">
+                            <button type="button" class="gm-lms-folder-chip ${st.filtroCarpeta === 'todas' ? 'active' : ''}" data-stu-folder="todas">Todas (${misExamenes.length})</button>
+                            ${carpetasEx.map(c => {
+                                const cnt = misExamenes.filter(ex => normalizarCarpeta(ex.carpeta).toLowerCase() === c.toLowerCase()).length;
+                                const isAct = st.filtroCarpeta.toLowerCase() === c.toLowerCase();
+                                return `<button type="button" class="gm-lms-folder-chip ${isAct ? 'active' : ''}" data-stu-folder="${esc(c)}"><i class="fas fa-folder"></i> ${esc(c)} (${cnt})</button>`;
+                            }).join('')}
+                       </div>`
+                    : '';
+
+                tabHtml = barraCarpetas + `<div class="gm-lms-exams-grid">` + examenesVisibles.map(ex => {
                     const pregs = Array.isArray(ex.preguntas) ? ex.preguntas : [];
                     const pts = pregs.reduce((a, p) => a + (Number(p.puntos) || 0), 0);
                     const entregasEx = st.misRespuestas.filter(r => r.examen_id === ex.id);
@@ -756,11 +795,13 @@
                     const entregasPublicadas = entregasEx.filter(r => !estaPendienteDeCalificacion(r));
                     const mejorNota = entregasPublicadas.length > 0 ? Math.max(...entregasPublicadas.map(r => Number(r.porcentaje) || 0)) : null;
                     const tienePendiente = entregasEx.some(r => estaPendienteDeCalificacion(r));
+                    const carpetaEx = normalizarCarpeta(ex.carpeta);
 
                     return `
                         <article class="gm-lms-exam-card">
                             <div class="gm-lms-exam-top">
                                 <span class="gm-lms-badge-open"><i class="fas fa-circle"></i> Disponible</span>
+                                <span class="gm-lms-badge-folder"><i class="fas fa-folder"></i> ${esc(carpetaEx)}</span>
                                 ${ex.codigo_acceso ? '<span class="gm-lms-badge-lock"><i class="fas fa-lock"></i> Requiere código</span>' : ''}
                             </div>
                             <h4 class="gm-lms-exam-title">${esc(ex.titulo)}</h4>
@@ -826,13 +867,15 @@
                                     const c = califs[p.id] || {};
                                     let respTxt = 'Sin respuesta';
                                     if (p.tipo === 'multiple' && val !== undefined && Array.isArray(p.opciones)) {
-                                        respTxt = p.opciones[Number(val)] || 'Sin respuesta';
+                                        const arrVal = Array.isArray(val) ? val : [val];
+                                        const txts = arrVal.map(idxV => p.opciones[Number(idxV)]).filter(Boolean);
+                                        respTxt = txts.length > 0 ? txts.join(', ') : 'Sin respuesta';
                                     } else if (val !== undefined && String(val).trim() !== '') {
                                         respTxt = String(val);
                                     }
                                     let corrTxt = '';
                                     if (p.tipo === 'multiple' && Array.isArray(p.opciones)) {
-                                        corrTxt = p.opciones[Number(p.correcta)] || '';
+                                        corrTxt = obtenerIndicesCorrectos(p).map(ci => p.opciones[ci]).filter(Boolean).join(', ');
                                     } else if (p.tipo === 'vf') {
                                         corrTxt = p.correcta || '';
                                     }
@@ -853,6 +896,7 @@
                         <div class="gm-lms-res-card">
                             <div class="gm-lms-res-head">
                                 <div>
+                                    ${ex ? `<span class="gm-lms-badge-folder" style="margin-bottom:0.3rem;display:inline-flex;"><i class="fas fa-folder"></i> ${esc(normalizarCarpeta(ex.carpeta))}</span>` : ''}
                                     <div class="gm-lms-res-title">${esc(ex ? ex.titulo : 'Evaluación')} <small>· Intento #${r.intento || 1}</small></div>
                                     <div class="gm-lms-res-date"><i class="far fa-calendar-alt"></i> ${esc(formatearFechaHora(r.enviado_en))}</div>
                                 </div>
@@ -915,6 +959,12 @@
                 render();
             });
         });
+        root.querySelectorAll('[data-stu-folder]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                st.filtroCarpeta = btn.getAttribute('data-stu-folder') || 'todas';
+                render();
+            });
+        });
         root.querySelectorAll('[data-start-exam]').forEach(btn => {
             btn.addEventListener('click', () => iniciarExamen(btn.getAttribute('data-start-exam')));
         });
@@ -940,10 +990,7 @@
         const maxSalidas = Number(anti.max_salidas) || 0;
         const letras = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-        const respondidas = pregs.filter(p => {
-            const v = st.respuestasBorrador[p.id];
-            return v !== undefined && v !== null && String(v).trim() !== '';
-        }).length;
+        const respondidas = pregs.filter(p => estaRespondida(st.respuestasBorrador[p.id])).length;
 
         root.innerHTML = `
             <div class="gm-lms-runner ${anti.bloquear_copiar ? 'gm-no-copy' : ''}">
@@ -982,12 +1029,21 @@
                             const opcionesRender = Array.isArray(st.ordenOpcionesMap[p.id])
                                 ? st.ordenOpcionesMap[p.id]
                                 : (p.opciones || []).map((texto, origIdx) => ({ origIdx, texto }));
-                            bodyQ = `<div class="gm-lms-options">` + opcionesRender.map((item, visIdx) => `
-                                <label class="gm-lms-opt-card ${val !== undefined && Number(val) === item.origIdx ? 'selected' : ''}">
-                                    <input type="radio" name="gmStuQ_${esc(p.id)}" value="${item.origIdx}" data-q-id="${esc(p.id)}" data-q-type="multiple" ${val !== undefined && Number(val) === item.origIdx ? 'checked' : ''} />
+                            const corrIdxs = obtenerIndicesCorrectos(p);
+                            const esVarias = corrIdxs.length > 1;
+                            const valArr = Array.isArray(val) ? val.map(Number) : (val !== undefined && val !== null && val !== '' ? [Number(val)] : []);
+                            const hintVarias = esVarias
+                                ? `<div class="gm-lms-multi-hint"><i class="fas fa-check-square"></i> Selecciona varias respuestas correctas (${corrIdxs.length})</div>`
+                                : '';
+                            bodyQ = hintVarias + `<div class="gm-lms-options">` + opcionesRender.map((item, visIdx) => {
+                                const isSel = valArr.includes(item.origIdx);
+                                return `
+                                <label class="gm-lms-opt-card ${isSel ? 'selected' : ''}">
+                                    <input type="${esVarias ? 'checkbox' : 'radio'}" name="gmStuQ_${esc(p.id)}" value="${item.origIdx}" data-q-id="${esc(p.id)}" data-q-type="${esVarias ? 'multiple_varias' : 'multiple'}" ${isSel ? 'checked' : ''} />
                                     <span class="gm-lms-opt-letter">${letras[visIdx] || (visIdx + 1)}</span>
                                     <span class="gm-lms-opt-text">${esc(item.texto)}</span>
-                                </label>`).join('') + `</div>`;
+                                </label>`;
+                            }).join('') + `</div>`;
                         } else if (p.tipo === 'vf') {
                             bodyQ = `<div class="gm-lms-options gm-lms-options-vf">` + ['Verdadero', 'Falso'].map(op => `
                                 <label class="gm-lms-opt-card ${val === op ? 'selected' : ''}">
@@ -1021,10 +1077,7 @@
             </div>`;
 
         const actualizarContador = () => {
-            const c = pregs.filter(p => {
-                const v = st.respuestasBorrador[p.id];
-                return v !== undefined && v !== null && String(v).trim() !== '';
-            }).length;
+            const c = pregs.filter(p => estaRespondida(st.respuestasBorrador[p.id])).length;
             const el = document.getElementById('gmLmsProgressLabel');
             if (el) el.textContent = `${c} / ${pregs.length} respondidas`;
         };
@@ -1033,11 +1086,25 @@
             inp.addEventListener('change', () => {
                 const qid = inp.getAttribute('data-q-id');
                 const qtype = inp.getAttribute('data-q-type');
-                st.respuestasBorrador[qid] = qtype === 'multiple' ? Number(inp.value) : inp.value;
                 const wrap = inp.closest('.gm-lms-options');
-                if (wrap) {
-                    wrap.querySelectorAll('.gm-lms-opt-card').forEach(c => c.classList.remove('selected'));
-                    inp.closest('.gm-lms-opt-card')?.classList.add('selected');
+                if (qtype === 'multiple_varias') {
+                    const checked = wrap
+                        ? Array.from(wrap.querySelectorAll('input[type="checkbox"]:checked')).map(c => Number(c.value)).sort((a, b) => a - b)
+                        : [];
+                    if (checked.length > 0) st.respuestasBorrador[qid] = checked;
+                    else delete st.respuestasBorrador[qid];
+                    if (wrap) {
+                        wrap.querySelectorAll('.gm-lms-opt-card').forEach(card => {
+                            const chk = card.querySelector('input[type="checkbox"]');
+                            card.classList.toggle('selected', Boolean(chk && chk.checked));
+                        });
+                    }
+                } else {
+                    st.respuestasBorrador[qid] = qtype === 'multiple' ? Number(inp.value) : inp.value;
+                    if (wrap) {
+                        wrap.querySelectorAll('.gm-lms-opt-card').forEach(c => c.classList.remove('selected'));
+                        inp.closest('.gm-lms-opt-card')?.classList.add('selected');
+                    }
                 }
                 actualizarContador();
             });

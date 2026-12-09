@@ -5,6 +5,21 @@
         const root = document.getElementById('heroParallax');
         if (!root) return;
 
+        // Remover automáticamente diapositivas temporales vencidas junto con su punto indicador
+        const nowTs = Date.now();
+        const preSlides = Array.from(root.querySelectorAll('.hero-slide'));
+        const preDots = Array.from(root.querySelectorAll('.hero-dot'));
+        for (let i = preSlides.length - 1; i >= 0; i--) {
+            const exp = preSlides[i].getAttribute('data-expires-after');
+            if (exp) {
+                const expTs = Date.parse(exp);
+                if (!isNaN(expTs) && nowTs >= expTs) {
+                    preSlides[i].remove();
+                    if (preDots[i]) preDots[i].remove();
+                }
+            }
+        }
+
         const slides = Array.from(root.querySelectorAll('.hero-slide'));
         const dots = Array.from(root.querySelectorAll('.hero-dot'));
         const prevBtn = root.querySelector('.hero-arrow-prev');

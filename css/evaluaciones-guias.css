@@ -511,6 +511,65 @@ body {
     border-radius: 999px;
 }
 
+.gm-lms-badge-folder {
+    background: #f1f5f9;
+    color: var(--gm-navy);
+    border: 1px solid #cbd5e1;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.gm-lms-badge-folder i {
+    color: var(--gm-gold);
+}
+
+.gm-lms-folder-bar {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+}
+
+.gm-lms-folder-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.gm-lms-folder-chip {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 0.46rem 0.88rem;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    touch-action: manipulation;
+}
+
+.gm-lms-folder-chip i {
+    color: var(--gm-gold);
+}
+
+.gm-lms-folder-chip.active {
+    background: var(--gm-navy);
+    border-color: var(--gm-navy);
+    color: var(--gm-gold-light);
+}
+
 .gm-lms-exam-title {
     margin: 0;
     font-size: 1.1rem;
@@ -751,6 +810,19 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
+}
+
+.gm-lms-multi-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gm-navy);
+    background: #e0f2fe;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
 }
 
 .gm-lms-options-vf {
