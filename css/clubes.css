@@ -1885,3 +1885,17 @@
         padding: 0.6rem 1.1rem;
     }
 }
+
+/* Tarjetas de ideales fijas (sin inclinación 3D ni movimiento al pasar el dedo o ratón) */
+.club-ideales-grid .tilt-card,
+.club-ideales-grid .tilt-card:hover,
+.club-ideales-grid .tilt-card:active,
+#guias .gm-ideal-card,
+#guias .gm-ideal-card:hover,
+#guias .gm-ideal-card:hover .gm-ideal-media img,
+#aventureros .av-ideal-card,
+#aventureros .av-ideal-card:hover,
+#aventureros .av-ideal-card:hover .av-ideal-media img {
+    transform: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
