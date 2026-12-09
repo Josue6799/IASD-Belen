@@ -561,7 +561,7 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         initClubIdealesAudio();
     }
 
-    // Acceso directo por enlace: /#camino-a-cristo, /#anuncios-guias o /?ir=...
+    // Acceso directo por enlace: /#camino-a-cristo, /#anuncios-guias, /#evaluaciones-guias o /?ir=...
     let deepLinkUserInteracted = false;
     ['touchstart', 'wheel', 'mousedown'].forEach(ev => {
         window.addEventListener(ev, () => { deepLinkUserInteracted = true; }, { passive: true, once: true });
@@ -574,8 +574,15 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         const target = ir || hash;
         if (target === 'camino-a-cristo' || target === 'audio-camino-a-cristo' || target === 'guias-audio') return 'audio';
         if (target === 'anuncios-guias' || target === 'seccion-anuncios-guias' || target === 'guias-anuncios') return 'anuncios';
+        if (target === 'lms-guias' || target === 'seccion-lms-guias' || target === 'evaluaciones-guias') return 'evaluaciones';
         if (target === 'guias') return 'guias';
         return '';
+    }
+
+    function redirigirAEvaluacionesGuias() {
+        if (!/evaluaciones-guias\.html/i.test(window.location.pathname || '')) {
+            window.location.replace('/evaluaciones-guias.html');
+        }
     }
 
     function ocultarBienvenidaParaEnlaceDirecto() {
@@ -610,6 +617,11 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
     function abrirEnlaceDirectoCaminoCristo() {
         const destino = obtenerDestinoGuias();
         if (!destino) return;
+
+        if (destino === 'evaluaciones') {
+            redirigirAEvaluacionesGuias();
+            return;
+        }
 
         if (destino === 'audio' || destino === 'anuncios') {
             deepLinkUserInteracted = false;
@@ -662,13 +674,19 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
         }
     }
 
-    if (document.readyState === 'loading') {
+    if (obtenerDestinoGuias() === 'evaluaciones') {
+        redirigirAEvaluacionesGuias();
+    } else if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => setTimeout(abrirEnlaceDirectoCaminoCristo, 220));
     } else {
         setTimeout(abrirEnlaceDirectoCaminoCristo, 220);
     }
     window.addEventListener('load', () => {
         const destino = obtenerDestinoGuias();
+        if (destino === 'evaluaciones') {
+            redirigirAEvaluacionesGuias();
+            return;
+        }
         if (destino === 'audio' || destino === 'anuncios') {
             ocultarBienvenidaParaEnlaceDirecto();
             const guiasEl = document.getElementById('guias');
@@ -681,6 +699,10 @@ const ClubesManager=function(){"use strict";let _particleCanvases={};let _animat
     });
     window.addEventListener('hashchange', () => {
         const destino = obtenerDestinoGuias();
+        if (destino === 'evaluaciones') {
+            redirigirAEvaluacionesGuias();
+            return;
+        }
         if (destino === 'audio' || destino === 'anuncios') {
             setTimeout(abrirEnlaceDirectoCaminoCristo, 220);
         }

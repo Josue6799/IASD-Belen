@@ -30,7 +30,7 @@ rel="stylesheet" />
 <link rel="stylesheet" href="css/creencias-editorial.css?v=4.1" />
 <link rel="stylesheet" href="css/doctrinas-editorial.css?v=4.0" />
 <link rel="stylesheet" href="css/aventureros-editorial.css?v=4.0" />
-<link rel="stylesheet" href="css/guias-editorial.css?v=4.1" />
+<link rel="stylesheet" href="css/guias-editorial.css?v=4.6" />
 <style id="cookie-consent-styles">
 /* ==========================================================================
    POLÍTICAS LEGALES, BANNER DE COOKIES & GOOGLE CONSENT MODE (LEY 1581 / 2012)
@@ -5774,6 +5774,9 @@ class="fas fa-tshirt"></i> Uniformes</span>
 <span class="club-hero-chip"
 data-csp-click="ClubesManager.scrollToSection('clubesCaminoCristo')"><i
 class="fas fa-book-open"></i> El Camino a Cristo</span>
+<span class="club-hero-chip club-hero-chip-eval"
+data-csp-click="abrirIngresoEvaluacionesGuias()"><i
+class="fas fa-graduation-cap"></i> Evaluaciones</span>
 <span class="club-hero-chip"
 data-csp-click="ClubesManager.scrollToSection('seccion-calendario-guias')"><i
 class="fas fa-calendar-alt"></i> Calendario</span>
@@ -6241,6 +6244,28 @@ Tu navegador no soporta audio HTML5.
 </div>
 <div id="ccYtPlaylist" class="cc-yt-playlist" role="list"></div>
 </aside>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-lms-guias" class="gm-lms-section gm-eval-entry-section" aria-label="Evaluaciones de Guías Mayores">
+<div class="gm-eval-entry-card">
+<div class="gm-eval-entry-logo">
+<img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/guias_pa0ybt.png" alt="Logo oficial Club de Guías Mayores" loading="lazy" />
+</div>
+<div class="gm-eval-entry-body">
+<span class="gm-lms-kicker"><i class="fas fa-compass"></i> Club de Guías Mayores</span>
+<h2 class="gm-lms-title">Evaluaciones de Guías Mayores</h2>
+<p class="gm-lms-sub">Ingresa a tu espacio personal para presentar los exámenes asignados a tu grupo y consultar únicamente tus calificaciones y comentarios.</p>
+<ul class="gm-eval-entry-perks">
+<li><i class="fas fa-check-circle"></i> Solo ves los exámenes que te corresponden</li>
+<li><i class="fas fa-check-circle"></i> Calificaciones personales y comentarios del instructor</li>
+<li><i class="fas fa-check-circle"></i> Página exclusiva de Guías Mayores sin distracciones</li>
+</ul>
+<div class="gm-eval-entry-actions">
+<button type="button" id="btnAbrirModalEvalGuias" class="gm-eval-entry-btn">
+<i class="fas fa-sign-in-alt"></i> Ingresar a Mis Evaluaciones
+</button>
 </div>
 </div>
 </div>
@@ -13118,8 +13143,9 @@ style="border-radius: 2rem; font-size: 0.82rem; border-color: var(--golden); col
 <script src="js/supabase-client.js?v=5.1"></script>
 <script src="js/app.js"></script>
 <script src="js/biblioteca.js?v=2.0"></script>
-<script src="js/clubes.js?v=4.5"></script>
+<script src="js/clubes.js?v=4.7"></script>
 <script src="js/guias-anuncios.js?v=1.0"></script>
+<script src="js/guias-lms.js?v=2.2"></script>
 <script src="js/router.js"></script>
 <script src="js/calendar.js"></script>
 <script src="js/creencias.js"></script>

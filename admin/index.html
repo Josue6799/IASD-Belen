@@ -27,6 +27,91 @@
 
     <!-- CSP Safe Event Delegator -->
     <script src="js/event-delegator.js"></script>
+
+    <style id="modal-club-responsive-fix">
+        #modalClubOpciones {
+            padding: 1rem !important;
+            box-sizing: border-box;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        #modalClubOpciones .modal-club-card {
+            min-height: auto !important;
+            max-height: 92vh !important;
+            overflow-y: auto !important;
+            padding: 1.5rem 1.5rem 1.55rem !important;
+            width: min(460px, 94vw) !important;
+            max-width: 460px !important;
+            box-sizing: border-box !important;
+        }
+        #modalClubOpciones .modal-club-titulo {
+            margin: 0 0 0.85rem !important;
+            padding: 0 2.4rem !important;
+            font-size: 1.3rem !important;
+            line-height: 1.25 !important;
+        }
+        #modalClubOpciones .modal-club-herramientas {
+            margin-bottom: 1.05rem !important;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+        #modalClubOpciones .modal-club-botones {
+            gap: 0.8rem !important;
+            justify-content: flex-start !important;
+        }
+        #modalClubOpciones .modal-club-btn {
+            padding: 0.92rem 1.15rem !important;
+            gap: 0.85rem !important;
+            border-radius: 1rem !important;
+            box-sizing: border-box !important;
+        }
+        #modalClubOpciones .modal-club-btn .btn-icono {
+            font-size: 1.65rem !important;
+            width: 40px !important;
+            flex-shrink: 0;
+        }
+        #modalClubOpciones .modal-club-btn .btn-titulo {
+            font-size: 1.04rem !important;
+            line-height: 1.2;
+        }
+        #modalClubOpciones .modal-club-btn .btn-descripcion {
+            font-size: 0.78rem !important;
+            line-height: 1.35 !important;
+            opacity: 0.88 !important;
+        }
+        @media (min-width: 640px) {
+            #modalClubOpciones .modal-club-card.is-guias-club {
+                width: min(680px, 92vw) !important;
+                max-width: 680px !important;
+                padding: 1.65rem 1.85rem 1.75rem !important;
+            }
+            #modalClubOpciones .modal-club-card.is-guias-club .modal-club-botones {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.85rem !important;
+            }
+            #modalClubOpciones .modal-club-card.is-guias-club #btnClubLmsGuias {
+                grid-column: 1 / -1 !important;
+            }
+            #modalClubOpciones .modal-club-card.is-guias-club .modal-club-btn {
+                height: 100%;
+                align-items: center;
+            }
+        }
+        @media (max-width: 639px) {
+            #modalClubOpciones .modal-club-card {
+                width: 95vw !important;
+                max-width: 95vw !important;
+                max-height: 90dvh !important;
+                padding: 1.25rem 1rem 1.3rem !important;
+            }
+            #modalClubOpciones .modal-club-btn {
+                padding: 0.85rem 1rem !important;
+            }
+        }
+    </style>
 </head>
 
 <body style="background: #f8fafc; margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden;">
@@ -341,6 +426,13 @@
                     <span class="btn-texto">
                         <span class="btn-titulo" style="color:#f4d37a;">Anuncios del Club</span>
                         <span class="btn-descripcion" style="color:rgba(255,255,255,0.82);">Publicar y gestionar avisos de Guías Mayores</span>
+                    </span>
+                </button>
+                <button id="btnClubLmsGuias" class="modal-club-btn" style="display:none; background:linear-gradient(135deg,#1e3a5f 0%,#0b1c30 100%); border:1.5px solid rgba(201,157,59,0.65); color:#ffffff;" data-csp-click="abrirLmsGuiasAdmin()">
+                    <span class="btn-icono">🎓</span>
+                    <span class="btn-texto">
+                        <span class="btn-titulo" style="color:#f4d37a;">Evaluaciones del Club</span>
+                        <span class="btn-descripcion" style="color:rgba(255,255,255,0.82);">Estudiantes, grupos, exámenes y resultados</span>
                     </span>
                 </button>
             </div>
@@ -771,8 +863,11 @@
     <script src="js/seguridad.js"></script>
     <script src="js/calendar.js"></script>
     <script src="js/transmisiones.js"></script>
-    <script src="js/admin-general.js?v=5.2"></script>
+    <script src="js/admin-general.js?v=5.4"></script>
     <script src="js/admin-guias-anuncios.js?v=1.1"></script>
+    <script src="js/admin-guias-lms.js?v=1.3"></script>
+    <script src="js/admin-guias-lms-examenes.js?v=1.5"></script>
+    <script src="js/admin-guias-lms-resultados.js?v=1.3"></script>
 
     <!-- Control de Autenticación y Navegación Exclusiva de Admin -->
     <script>

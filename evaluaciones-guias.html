@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Evaluaciones · Club de Guías Mayores · IASD Belén</title>
+
+    <link rel="icon" type="image/png" href="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/guias_pa0ybt.png" />
+    <link rel="apple-touch-icon" href="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/guias_pa0ybt.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/evaluaciones-guias.css?v=1.3" />
+</head>
+
+<body data-gm-eval-page="standalone">
+    <!-- Encabezado oficial con logo y colores de Guías Mayores -->
+    <header class="gm-eval-topbar">
+        <div class="gm-eval-topbar-inner">
+            <div class="gm-eval-brand">
+                <div class="gm-eval-logo-wrap">
+                    <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/guias_pa0ybt.png" alt="Logo oficial Club de Guías Mayores" />
+                </div>
+                <div class="gm-eval-brand-text">
+                    <h1>Guías <span>Mayores</span></h1>
+                    <p>Evaluaciones del Club · IASD Belén</p>
+                </div>
+            </div>
+            <a href="/#guias" class="gm-eval-back-btn">
+                <i class="fas fa-arrow-left"></i> Volver a Guías Mayores
+            </a>
+        </div>
+    </header>
+
+    <!-- Banner de bienvenida limpio -->
+    <section class="gm-eval-banner">
+        <div class="gm-eval-banner-inner">
+            <span class="gm-eval-kicker"><i class="fas fa-compass"></i> Club de Guías Mayores</span>
+            <h2>Mis Evaluaciones y Calificaciones</h2>
+            <p>Espacio personal para presentar tus exámenes asignados y consultar únicamente tus resultados y comentarios de la directiva.</p>
+        </div>
+    </section>
+
+    <!-- Contenido principal (Login / Mis Exámenes / Responder / Mis Calificaciones) -->
+    <main class="gm-eval-main" id="seccion-lms-guias">
+        <div class="gm-eval-surface">
+            <div id="gmLmsPortalRoot">
+                <div class="gm-lms-empty">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <h4>Cargando tus evaluaciones...</h4>
+                    <p>Conectando con la nube de Guías Mayores.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="gm-eval-footer">
+        Club de Guías Mayores · Iglesia Adventista del Séptimo Día Belén
+    </footer>
+
+    <script src="js/supabase.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/supabase-client.js?v=5.1"></script>
+    <script src="js/guias-lms.js?v=2.2"></script>
+</body>
+
+</html>

@@ -1136,9 +1136,18 @@ function abrirModalClub(clubNombre, event) {
 
     titulo.textContent = 'Opciones para ' + clubNombre;
     const btnAnunciosGuias = document.getElementById('btnClubAnunciosGuias');
+    const btnLmsGuias = document.getElementById('btnClubLmsGuias');
+    const esGuias = clubNombre === 'Guías Mayores' || clubNombre === 'Guias Mayores';
     if (btnAnunciosGuias) {
-        const esGuias = clubNombre === 'Guías Mayores' || clubNombre === 'Guias Mayores';
         btnAnunciosGuias.style.display = esGuias ? 'flex' : 'none';
+    }
+    if (btnLmsGuias) {
+        btnLmsGuias.style.display = esGuias ? 'flex' : 'none';
+    }
+    const card = modal.querySelector('.modal-club-card');
+    if (card) {
+        card.classList.toggle('is-guias-club', esGuias);
+        card.scrollTop = 0;
     }
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
