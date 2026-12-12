@@ -12,29 +12,35 @@
     const FALLBACK_SEMANA = {
         trimestre: '4° Trimestre 2026',
         tema_trimestre: 'El Don de Profecía',
-        numero_leccion: 11,
-        titulo_leccion: 'Manifestación profética en momentos cruciales',
-        fecha_semana: '4° Trimestre 2026 · Lección 11',
-        versiculo_cita: 'Amós 3:7',
-        versiculo_texto: 'Nada hace Dios, el Señor, sin revelar su secreto a sus siervos los profetas.',
-        pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/LeccionAdultos4to2026.pdf',
-        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/11-comentarios-del-maestro_es.pdf',
-        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/11%20Lecci%C3%B3n%2011_%20Manifestaci%C3%B3n%20prof%C3%A9tica%20en%20momentos.pdf',
+        numero_leccion: 12,
+        titulo_leccion: 'Revelaciones proféticas del fin de los tiempos',
+        fecha_semana: '4° Trimestre 2026 · Lección 12 (12–19 dic)',
+        versiculo_cita: 'Joel 2:28-29',
+        versiculo_texto: 'Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones. Y también sobre los siervos y sobre las siervas derramaré mi Espíritu en aquellos días.',
+        pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-12.pdf',
+        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/12-comentarios-del-maestro_es.pdf',
+        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/12%20Lecci%C3%B3n%2012_%20Revelaciones%20prof%C3%A9ticas%20del%20fin%20de%20.pdf',
         audio_url: '',
-        resumen_estudiante: 'A lo largo de toda la historia bíblica, Dios nunca ha dejado a Su pueblo sin dirección en los momentos más decisivos (Amós 3:7). Antes del diluvio envió a Noé como pregonero de justicia; en tiempos de opresión levantó a Débora; en medio de la apostasía llamó al arrepentimiento mediante Elías; durante el exilio envió esperanza y restauración; y en la isla de Patmos dio a Juan el Apocalipsis para sostener a la iglesia en el tiempo de espera. Así también, en el tiempo del fin, el Señor sigue guiando a Su pueblo mediante Su Palabra y la voz profética.',
-        resumen_maestro: 'Objetivo de la clase: Guiar a los estudiantes a ver el patrón amoroso de Dios a lo largo de la historia (Amós 3:7): en cada momento crucial, el Señor levanta voces proféticas para advertir del peligro, llamar al arrepentimiento y ofrecer salvación. Enfoque pedagógico: Recorra con la clase la línea histórica de la semana —Noé antes del diluvio (2 Ped. 2:5), Débora en los días de los jueces (Juec. 4), Elías en el Carmelo (1 Rey. 18), los profetas en el exilio (Isa. 59; Neh. 9:30) y Juan en Patmos (Apoc. 1:1-3)— mostrando que detrás de cada advertencia profética late la gracia redentora de Cristo. Punto clave a aclarar: Explique cómo el surgimiento del ministerio profético en 1844 continúa el mismo patrón bíblico de Dios al consolar, organizar y guiar a Su pueblo en el tiempo del fin, siempre en total subordinación a la Biblia. Cierre y llamado: Invite a la clase a escuchar con humildad la voz de Dios hoy y a prepararse con esperanza para el pronto regreso de Jesús.',
+        resumen_estudiante: 'La Escritura promete que, antes del gran día del Señor, Dios derramaría Su Espíritu sobre toda carne y manifestaría el don profético en medio de Su pueblo (Joel 2:28-29). Esa promesa comenzó a cumplirse en Pentecostés (Hechos 2) y continúa obrando mediante los dones espirituales que edifican a la iglesia (Efesios 4:11-14). En Apocalipsis 12:17 y 19:10 descubrimos que el pueblo remanente del tiempo del fin guarda los mandamientos de Dios y tiene el testimonio de Jesús, que es el espíritu de la profecía. Por eso Pablo nos exhorta a no apagar el Espíritu ni menospreciar las profecías, sino a examinarlo todo a la luz de la Biblia (1 Tesalonicenses 5:19-21).',
+        resumen_maestro: 'Objetivo de la clase: Mostrar con claridad bíblica que la manifestación del don profético en el tiempo del fin no es una novedad aislada, sino el cumplimiento directo de la promesa de Joel 2:28-29, inaugurada en Pentecostés (Hechos 2) y confirmada en la identidad del pueblo remanente (Apocalipsis 12:17; 19:10). Enfoque pedagógico: Recorra con la clase la progresión semanal —la promesa de Joel, el derramamiento del Espíritu en Pentecostés, el propósito edificador de los dones espirituales (Efesios 4:11-14), las dos señales del remanente en Apocalipsis y la actitud equilibrada ante las manifestaciones modernas (1 Tesalonicenses 5:19-21)— subrayando que todo don genuino exalta a Cristo y nos lleva de regreso a las Escrituras. Punto clave a aclarar: Ayude a la clase a evitar dos extremos peligrosos: rechazar el don profético por incredulidad o aceptar cualquier manifestación sin probarla por la Palabra de Dios. Cierre y llamado: Invite a cada miembro a pedir la llenura del Espíritu Santo, valorar el consejo profético a la luz de la Biblia y vivir en gozosa preparación para la venida de Jesús.',
         videos: [
             {
-                id: '5yP4iEUBAyI',
-                titulo: '11. Manifestación profética en momentos cruciales — El Don de Profecía',
-                canal: 'Escuela Sabática SUMtv',
-                descripcion: 'Repaso completo de la Lección 11 sobre cómo Dios levanta voces proféticas en los momentos decisivos de la historia.'
+                id: 'nFlUbYzYU7A',
+                titulo: 'Lección 12: Revelaciones proféticas en el tiempo del fin',
+                canal: 'Pastor Joel Flores',
+                descripcion: 'Repaso completo de la Lección 12 sobre la promesa de Joel 2, Pentecostés y el don profético en el tiempo del fin.'
             },
             {
-                id: 'Nt5jfWcvrtc',
-                titulo: 'Lección 11 — Autoridad y Relevancia Proféticas',
-                canal: 'Alejandro Bullón',
-                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón para el estudio de esta semana en la Escuela Sabática.'
+                id: 'TlC3TGOvMSk',
+                titulo: 'Lección 12: Revelaciones proféticas del fin de los tiempos',
+                canal: 'Pr. Anthony Araujo',
+                descripcion: 'Análisis bíblico claro y práctico sobre los dones del Espíritu, el remanente de Apocalipsis 12:17 y el discernimiento espiritual.'
+            },
+            {
+                id: 'ekwUz7WO77k',
+                titulo: 'Lección 12: Revelaciones proféticas del fin de los tiempos · ¿Qué prometió Dios?',
+                canal: 'Crecer en la Fe',
+                descripcion: 'Estudio devocional y preguntas clave para preparar la clase de Escuela Sabática de esta semana.'
             }
         ],
         preguntas_maestro: []
@@ -327,14 +333,14 @@
     // =========================================================================
     // 4. AUDIO REAL DE LA LECCIÓN (7 DÍAS MP3 + AUDIO SEMANAL PERSONALIZADO)
     // =========================================================================
-    const AUDIO_DIAS_L11 = [
-        { label: 'Lección 11 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-SABADO.mp3' },
-        { label: 'Lección 11 · Domingo (Advertencia de desastre)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-DOMINGO.mp3' },
-        { label: 'Lección 11 · Lunes (Una madre en Israel)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-LUNES.mp3' },
-        { label: 'Lección 11 · Martes (Un llamado al arrepentimiento)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-MARTES.mp3' },
-        { label: 'Lección 11 · Miércoles (Esperanza en el exilio)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-MIERCOLES.mp3' },
-        { label: 'Lección 11 · Jueves (Un profeta para el tiempo de espera)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-JUEVES.mp3' },
-        { label: 'Lección 11 · Viernes (La voz profética)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-11-VIERNES.mp3' }
+    const AUDIO_DIAS_L12 = [
+        { label: 'Lección 12 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-SABADO.mp3' },
+        { label: 'Lección 12 · Domingo (La promesa de Joel)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-DOMINGO.mp3' },
+        { label: 'Lección 12 · Lunes (Pentecostés)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-LUNES.mp3' },
+        { label: 'Lección 12 · Martes (Dones del Espíritu)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-MARTES.mp3' },
+        { label: 'Lección 12 · Miércoles (El remanente del tiempo del fin)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-MIERCOLES.mp3' },
+        { label: 'Lección 12 · Jueves (Manifestaciones modernas)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-JUEVES.mp3' },
+        { label: 'Lección 12 · Viernes (Para estudiar y meditar)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-VIERNES.mp3' }
     ];
 
     function initAudioDaysPlayer() {
@@ -346,7 +352,7 @@
         bar.querySelectorAll('[data-audio-day]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = parseInt(btn.getAttribute('data-audio-day'), 10) || 0;
-                const item = AUDIO_DIAS_L11[idx];
+                const item = AUDIO_DIAS_L12[idx];
                 if (!item) return;
                 bar.querySelectorAll('[data-audio-day]').forEach(b => b.classList.toggle('active', b === btn));
                 if (titleEl) titleEl.textContent = item.label;

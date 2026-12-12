@@ -8,62 +8,62 @@
 (function () {
     'use strict';
 
-    const FALLBACK_PREGUNTAS_L11 = [
+    const FALLBACK_PREGUNTAS_L12 = [
         {
             dia: 'Sábado / Introducción',
             categoria: 'Rompehielos',
-            pregunta: 'Según Amós 3:7, Dios nunca actúa en los momentos decisivos sin revelar Su propósito a Sus profetas. ¿Qué nos dice este hábito divino sobre el carácter y el amor de Dios hacia la humanidad?',
-            versiculo: 'Amós 3:7',
-            pista: 'Invite a la clase a pensar cómo reaccionamos cuando alguien que nos ama nos advierte a tiempo de un peligro real: la profecía es una expresión de gracia, no de temor.'
+            pregunta: 'Según Joel 2:28-29, Dios prometió derramar Su Espíritu sobre hijos, hijas, ancianos, jóvenes y siervos. ¿Por qué es tan esperanzador que el Espíritu Santo no haga acepción de personas ni de edades?',
+            versiculo: 'Joel 2:28-29',
+            pista: 'Invite a la clase a notar el alcance inclusivo de la promesa: Dios desea usar a toda Su iglesia —jóvenes, adultos y ancianos— para dar testimonio en el tiempo del fin.'
         },
         {
             dia: 'Domingo',
-            categoria: 'Advertencia de desastre',
-            pregunta: 'Noé fue llamado "pregonero de justicia" (2 Pedro 2:5) mientras construía el arca durante más de un siglo. ¿De qué manera el mensaje de Noé unió la advertencia del juicio con una invitación de salvación?',
-            versiculo: '2 Pedro 2:5; Génesis 6:5-8',
-            pista: 'Destaque que el arca permaneció abierta hasta el último momento: cada advertencia divina siempre incluye una puerta de escape y misericordia.'
+            categoria: 'La promesa de Joel',
+            pregunta: 'En Joel 2:28-32 la promesa del derramamiento del Espíritu aparece justo antes del día grande y espantoso del Señor. ¿Qué relación hay entre recibir la guía profética del Espíritu y permanecer firmes en los últimos días?',
+            versiculo: 'Joel 2:28-32',
+            pista: 'Resalte que el don profético es una provisión de gracia para preparar y sostener al pueblo de Dios antes de la segunda venida de Cristo.'
         },
         {
             dia: 'Lunes',
-            categoria: 'Una madre en Israel',
-            pregunta: 'En medio de la opresión cananea y el desánimo espiritual, Dios levantó a la profetisa Débora (Jueces 4:4-16). ¿Qué enseña su liderazgo sobre cómo Dios capacita y usa a quienes confían en Su Palabra en tiempos de crisis?',
-            versiculo: 'Jueces 4:4-16',
-            pista: 'Enfatice que Débora no buscó gloria personal; fortaleció la fe de Barac y dirigió la atención del pueblo al poder libertador del Señor.'
+            categoria: 'Pentecostés',
+            pregunta: 'Cuando Pedro predicó en Pentecostés citó directamente a Joel 2 (Hechos 2:16-18). ¿Cómo demuestra el Pentecostés que la promesa de Joel comenzó allí pero apunta también hacia un cumplimiento pleno en el tiempo del fin?',
+            versiculo: 'Hechos 2:1-21',
+            pista: 'Conecte la lluvia temprana en Pentecostés con la lluvia tardía antes del regreso de Jesús: el mismo Espíritu que impulsó a la iglesia primitiva terminará la obra final.'
         },
         {
             dia: 'Martes',
-            categoria: 'Un llamado al arrepentimiento',
-            pregunta: 'En el monte Carmelo, Elías preguntó: "¿Hasta cuándo claudicaréis vosotros entre dos pensamientos?" (1 Reyes 18:21). ¿Cuáles son hoy las "dos opiniones" entre las que más fácilmente vacilamos como creyentes?',
-            versiculo: '1 Reyes 18:21, 38-39',
-            pista: 'Lleve el diálogo a decisiones prácticas: el verdadero arrepentimiento comienza cuando dejamos la tibieza espiritual y elegimos servir al Dios verdadero de todo corazón.'
+            categoria: 'Dones del Espíritu',
+            pregunta: 'Pablo enseña en Efesios 4:11-14 que Cristo dio profetas y otros dones a la iglesia hasta que todos lleguemos a la unidad de la fe. ¿Qué nos indica eso sobre la vigencia de los dones espirituales hoy?',
+            versiculo: 'Efesios 4:11-14; 1 Corintios 12:4-11',
+            pista: 'Enfatice que los dones nunca se dan para presumir ni dividir, sino para edificar el cuerpo de Cristo y protegernos de doctrinas engañosas.'
         },
         {
             dia: 'Miércoles',
-            categoria: 'Esperanza en el exilio',
-            pregunta: 'Aun cuando Israel ignoró repetidamente a los profetas y terminó en cautiverio (Nehemías 9:30; Isaías 59:1-4), Dios levantó mensajeros como Ezequiel y Daniel en el exilio. ¿Por qué no abandona Dios a Su pueblo ni siquiera cuando sufre las consecuencias de sus errores?',
-            versiculo: 'Isaías 59:1-4; Nehemías 9:30; 2 Crónicas 36:15',
-            pista: 'Resalte la paciencia redentora de Dios: incluso en la disciplina, el objetivo divino siempre es restaurar la relación y renovar la esperanza.'
+            categoria: 'El remanente del tiempo del fin',
+            pregunta: 'Apocalipsis 12:17 describe al remanente con dos marcas inseparables: guardan los mandamientos de Dios y tienen el testimonio de Jesucristo (Apocalipsis 19:10). ¿Por qué necesitamos ambas características juntas?',
+            versiculo: 'Apocalipsis 12:17; 19:10',
+            pista: 'Explique que la obediencia sin relación viva con Jesús se vuelve legalismo, y el hablar de profecía sin fidelidad a la ley de Dios carece de fundamento bíblico.'
         },
         {
             dia: 'Jueves',
-            categoria: 'Un profeta para el tiempo de espera',
-            pregunta: 'La iglesia primitiva enfrentaba persecución y la incertidumbre de cuándo regresaría Jesús. ¿Cómo sostuvo el mensaje dado a Juan en Patmos (Apocalipsis 1:1-3) la fidelidad de los creyentes entonces, y cómo nos fortalece hoy?',
-            versiculo: 'Apocalipsis 1:1-3; Hechos 1:10-11',
-            pista: 'Aclare que el Apocalipsis es "la revelación de Jesucristo": su propósito central es darnos certeza de Su triunfo final y animarnos a permanecer fieles mientras esperamos.'
+            categoria: 'Manifestaciones modernas',
+            pregunta: 'En 1 Tesalonicenses 5:19-21 Pablo da tres consejos: no apaguéis al Espíritu, no menospreciéis las profecías, examinadlo todo y retened lo bueno. ¿Cómo aplicamos este equilibrio frente a reclamos proféticos modernos y al valorar el ministerio de Elena G. de White?',
+            versiculo: '1 Tesalonicenses 5:19-21; Isaías 8:20',
+            pista: 'Recuerde que la Biblia es siempre la regla suprema de fe y práctica: toda manifestación profética genuina coincide con las Escrituras y exalta a Jesús.'
         },
         {
             dia: 'Viernes',
-            categoria: 'La voz profética',
-            pregunta: 'Así como Dios habló en cada momento crucial de la historia bíblica, también consoló y guio al naciente movimiento adventista tras el gran chasco de 1844. ¿Cómo debemos valorar hoy el don profético manteniendo siempre a la Biblia como nuestra norma suprema?',
-            versiculo: 'Amós 3:7; Apocalipsis 12:17; 19:10',
-            pista: 'Recuerde que la manifestación profética en el tiempo del fin nunca reemplaza a las Escrituras, sino que ilumina el camino, consuela a la iglesia y nos lleva de vuelta a la Biblia.'
+            categoria: 'Para estudiar y meditar',
+            pregunta: 'Mirando toda la semana, ¿cómo nos ayuda el estudio de la Biblia junto con el consejo del Espíritu de Profecía a vivir con paz y sin temor frente a los eventos finales?',
+            versiculo: '2 Crónicas 20:20; Joel 2:32',
+            pista: 'Subraye que las revelaciones proféticas del fin no buscan asustarnos, sino darnos certeza del amor y la victoria final de Cristo.'
         },
         {
             dia: 'Cierre y Decisión',
             categoria: 'Compromiso',
-            pregunta: '¿Qué paso concreto puedes dar esta semana para estar más atento a la voz de Dios en Su Palabra y vivir preparado con esperanza para el regreso de Jesús?',
-            versiculo: 'Apocalipsis 1:3; Amós 3:7',
-            pista: 'Cierre orando en grupo para agradecer a Dios por nunca dejar a Su iglesia a oscuras y pedir un corazón dócil para obedecer Su dirección.'
+            pregunta: '¿Qué paso práctico puedes dar esta semana para buscar diariamente la llenura del Espíritu Santo y profundizar en la Palabra de Dios con tu familia?',
+            versiculo: 'Joel 2:28-29; 1 Tesalonicenses 5:21',
+            pista: 'Cierre con una oración pidiendo al Señor el derramamiento de Su Espíritu sobre IASD Belén, discernimiento bíblico y preparación gozosa para Su pronto regreso.'
         }
     ];
 
@@ -71,7 +71,7 @@
     const NOTES_KEY = 'iasd_belen_es_apuntes_2026';
 
     const MSTATE = {
-        preguntas: FALLBACK_PREGUNTAS_L11.slice(),
+        preguntas: FALLBACK_PREGUNTAS_L12.slice(),
         qIndex: 0,
         showHint: false,
         prayers: [],
@@ -119,7 +119,7 @@
             <!-- 0. Resumen Pedagógico Dirigido al Maestro (con imágenes) -->
             <section class="es-section" id="resumenMaestro">
                 <div class="es-section-head">
-                    <span id="esResumenMaeKicker" class="es-kicker">Guía Rápida del Maestro · Lección 11</span>
+                    <span id="esResumenMaeKicker" class="es-kicker">Guía Rápida del Maestro · Lección 12</span>
                     <h2 class="es-section-title">Resumen Pedagógico para Dirigir la Clase</h2>
                     <p class="es-section-sub">Panorama visual diseñado exclusivamente para maestros: qué enfatizar, qué aclarar y cómo cerrar con un llamado práctico.</p>
                 </div>
@@ -127,9 +127,9 @@
                 <div class="es-maestro-brief-showcase">
                     <div class="es-maestro-brief-body">
                         <span class="es-maestro-brief-pill"><i class="fas fa-chalkboard-teacher"></i> Enfoque del Maestro</span>
-                        <h3 id="esResumenMaeTitulo">Cómo enseñar "Manifestación profética en momentos cruciales"</h3>
+                        <h3 id="esResumenMaeTitulo">Cómo enseñar "Revelaciones proféticas del fin de los tiempos"</h3>
                         <p id="esResumenMaeTexto" class="es-maestro-brief-text">
-                            Objetivo de la clase: Guiar a los estudiantes a ver el patrón amoroso de Dios a lo largo de la historia (Amós 3:7): en cada momento crucial, el Señor levanta voces proféticas para advertir del peligro, llamar al arrepentimiento y ofrecer salvación.
+                            Objetivo de la clase: Mostrar con claridad bíblica que la manifestación del don profético en el tiempo del fin es el cumplimiento directo de la promesa de Joel 2:28-29, inaugurada en Pentecostés (Hechos 2) y confirmada en la identidad del pueblo remanente (Apocalipsis 12:17; 19:10).
                         </p>
                     </div>
                     <div class="es-maestro-brief-photo">
@@ -141,19 +141,19 @@
                 <div class="es-brief-grid">
                     <div class="es-brief-card">
                         <h4><i class="fas fa-bullseye" style="color:var(--gold);"></i> Objetivo Central</h4>
-                        <p>Mostrar que Dios jamás abandona a Su pueblo en las crisis (Amós 3:7), sino que envía profetas para advertir, rescatar y guiar.</p>
+                        <p>Mostrar que Dios prometió derramar Su Espíritu y el don profético en los últimos días (Joel 2:28-29) para guiar y sostener a Su iglesia.</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-bible" style="color:var(--blue-accent);"></i> Énfasis Teológico</h4>
-                        <p>Conectar a Noé, Débora, Elías, los profetas del exilio y Juan en Patmos como evidencia de la gracia y fidelidad redentora de Cristo.</p>
+                        <p>Conectar Joel 2, Pentecostés (Hechos 2), los dones de Efesios 4:11-14 y las dos señales del remanente en Apocalipsis 12:17 y 19:10.</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-exclamation-circle" style="color:#d97706;"></i> Punto a Aclarar</h4>
-                        <p>Explicar que el ministerio profético en el tiempo del fin (desde 1844) sigue el mismo patrón bíblico sin reemplazar jamás a la Biblia.</p>
+                        <p>Evitar dos extremos: rechazar el don profético o aceptar cualquier mensaje sin probarlo con la Biblia (1 Tesalonicenses 5:19-21).</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-praying-hands" style="color:#16a34a;"></i> Llamado Final</h4>
-                        <p>Invitar a cada alumno a escuchar con humildad la Palabra de Dios y vivir preparado con esperanza para el regreso de Jesús (Apoc. 1:3).</p>
+                        <p>Invitar a cada alumno a pedir la llenura del Espíritu Santo y vivir en gozosa preparación para el regreso de Jesús.</p>
                     </div>
                 </div>
             </section>
@@ -167,28 +167,28 @@
                 </div>
 
                 <div class="es-maestro-res-grid">
-                    <a id="esLinkFolletoPorDias" href="https://sabbath-school-pdf.adventech.io/pdf/es/2026-04/218dd346b7a81058cdb692aefc4a1478b4d360a0f0a28f440830f842f18c5273/218dd346b7a81058cdb692aefc4a1478b4d360a0f0a28f440830f842f18c5273.pdf" class="es-mres-card es-mres-featured">
+                    <a id="esLinkFolletoPorDias" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-12.pdf" class="es-mres-card es-mres-featured">
                         <div class="es-mres-icon"><i class="fas fa-book-open"></i></div>
-                        <span id="esDiasPdfPill" class="es-mres-pill">Estudio Diario · Lección 11</span>
+                        <span id="esDiasPdfPill" class="es-mres-pill">Estudio Diario · Lección 12</span>
                         <h3>Folleto de la Lección por Días (Sábado a Viernes)</h3>
-                        <p>Texto oficial completo día por día de la Lección 11 (Sábado 5 dic a Viernes 11 dic) listo para repasar y enseñar.</p>
-                        <span class="es-mres-cta">Leer Lección 11 por Días <i class="fas fa-book-open"></i></span>
+                        <p>Texto oficial completo día por día de la Lección 12 (Sábado 12 dic a Viernes 18 dic) listo para repasar y enseñar.</p>
+                        <span class="es-mres-cta">Leer Lección 12 por Días <i class="fas fa-book-open"></i></span>
                     </a>
 
-                    <a id="esLinkFolletoMaestro" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/11-comentarios-del-maestro_es.pdf" class="es-mres-card">
+                    <a id="esLinkFolletoMaestro" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/12-comentarios-del-maestro_es.pdf" class="es-mres-card">
                         <div class="es-mres-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                        <span id="esMaePdfPill" class="es-mres-pill">Guía Didáctica · Lección 11</span>
+                        <span id="esMaePdfPill" class="es-mres-pill">Guía Didáctica · Lección 12</span>
                         <h3>Comentarios del Maestro</h3>
                         <p>Parte I: Panorama General, Parte II: Comentario profundo y Parte III: Aplicación a la vida para dirigir la clase del sábado.</p>
-                        <span class="es-mres-cta">Leer Comentarios (Lección 11) <i class="fas fa-book-open"></i></span>
+                        <span class="es-mres-cta">Leer Comentarios (Lección 12) <i class="fas fa-book-open"></i></span>
                     </a>
 
-                    <a id="esLinkNotasEgw" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/11%20Lecci%C3%B3n%2011_%20Manifestaci%C3%B3n%20prof%C3%A9tica%20en%20momentos.pdf" class="es-mres-card">
+                    <a id="esLinkNotasEgw" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/12%20Lecci%C3%B3n%2012_%20Revelaciones%20prof%C3%A9ticas%20del%20fin%20de%20.pdf" class="es-mres-card">
                         <div class="es-mres-icon"><i class="fas fa-feather-alt"></i></div>
-                        <span id="esEgwPdfPill" class="es-mres-pill">Espíritu de Profecía · Lección 11</span>
+                        <span id="esEgwPdfPill" class="es-mres-pill">Espíritu de Profecía · Lección 12</span>
                         <h3>Notas de Elena G. de White</h3>
-                        <p>Citas inspiradas día por día seleccionadas específicamente para la Lección 11 (Manifestación profética en momentos cruciales).</p>
-                        <span class="es-mres-cta">Leer PDF de Notas (Lección 11) <i class="fas fa-book-open"></i></span>
+                        <p>Citas inspiradas día por día seleccionadas específicamente para la Lección 12 (Revelaciones proféticas del fin de los tiempos).</p>
+                        <span class="es-mres-cta">Leer PDF de Notas (Lección 12) <i class="fas fa-book-open"></i></span>
                     </a>
 
                     <div class="es-mres-card es-mres-live">
@@ -206,7 +206,7 @@
             <!-- 2. Banco Interactivo de Preguntas de la Lección (#2) -->
             <section class="es-section" id="bancoPreguntasMaestro">
                 <div class="es-section-head">
-                    <span id="esQBankKicker" class="es-kicker">Dinámica Participativa · Lección 11</span>
+                    <span id="esQBankKicker" class="es-kicker">Dinámica Participativa · Lección 12</span>
                     <h2 class="es-section-title">Banco de Preguntas para Dirigir la Clase</h2>
                     <p class="es-section-sub">Preguntas diseñadas para despertar el diálogo bíblico en jóvenes y adultos. Usa el botón para pasar a la siguiente.</p>
                 </div>
@@ -223,7 +223,7 @@
                     <div id="esQText" class="es-q-question"></div>
 
                     <div class="es-q-meta-row">
-                        <span id="esQVerse" class="es-q-verse"><i class="fas fa-bible"></i> Amós 3:7</span>
+                        <span id="esQVerse" class="es-q-verse"><i class="fas fa-bible"></i> Joel 2:28-29</span>
                         <button type="button" id="esBtnToggleHint" class="es-q-hint-toggle">
                             <i class="far fa-lightbulb"></i> Ver pista pedagógica
                         </button>
@@ -286,7 +286,7 @@
             <div class="es-fs-topbar">
                 <div class="es-fs-brand">
                     <i class="fas fa-chalkboard-teacher" style="color:var(--gold-light);"></i>
-                    <span id="esFsLessonTitle">Modo Dar Clase · Lección 11</span>
+                    <span id="esFsLessonTitle">Modo Dar Clase · Lección 12</span>
                 </div>
                 <div class="es-fs-tools">
                     <button type="button" id="esFsFontDown" class="es-fs-tool-btn" title="Reducir letra">A-</button>
@@ -303,7 +303,7 @@
             <div class="es-fs-body">
                 <div class="es-fs-main-col">
                     <div class="es-fs-card es-fs-verse-banner">
-                        <span class="es-fs-label"><i class="fas fa-bible"></i> Versículo de Memoria · <strong id="esFsVerseCita">Amós 3:7</strong></span>
+                        <span class="es-fs-label"><i class="fas fa-bible"></i> Versículo de Memoria · <strong id="esFsVerseCita">Joel 2:28-29</strong></span>
                         <p id="esFsVerseText" class="es-fs-verse-text"></p>
                     </div>
 
@@ -352,7 +352,7 @@
     }
 
     function renderCurrentQuestion() {
-        const list = MSTATE.preguntas.length > 0 ? MSTATE.preguntas : FALLBACK_PREGUNTAS_L11;
+        const list = MSTATE.preguntas.length > 0 ? MSTATE.preguntas : FALLBACK_PREGUNTAS_L12;
         if (MSTATE.qIndex < 0) MSTATE.qIndex = list.length - 1;
         if (MSTATE.qIndex >= list.length) MSTATE.qIndex = 0;
 
@@ -477,8 +477,8 @@
         const timerEl = document.getElementById('esFsTimerDisplay');
         const mainTimer = document.getElementById('esTimerDisplay');
 
-        if (titleEl) titleEl.textContent = `Lección ${s.numero_leccion || 11}: ${s.titulo_leccion || 'Manifestación profética en momentos cruciales'}`;
-        if (citaEl) citaEl.textContent = s.versiculo_cita || 'Amós 3:7';
+        if (titleEl) titleEl.textContent = `Lección ${s.numero_leccion || 12}: ${s.titulo_leccion || 'Revelaciones proféticas del fin de los tiempos'}`;
+        if (citaEl) citaEl.textContent = s.versiculo_cita || 'Joel 2:28-29';
         if (verseEl) verseEl.textContent = `“${s.versiculo_texto || ''}”`;
         if (timerEl && mainTimer) timerEl.textContent = mainTimer.textContent;
         if (notesEl) {
@@ -512,7 +512,8 @@
 
     function syncSemanaToMaestro(semana) {
         if (!semana) return;
-        const lec = semana.numero_leccion || 11;
+        const lec = semana.numero_leccion || 12;
+        const linkDias = document.getElementById('esLinkFolletoPorDias');
         const linkMae = document.getElementById('esLinkFolletoMaestro');
         const linkEgw = document.getElementById('esLinkNotasEgw');
         const diasPill = document.getElementById('esDiasPdfPill');
@@ -523,6 +524,7 @@
         const maeTitulo = document.getElementById('esResumenMaeTitulo');
         const maeTexto = document.getElementById('esResumenMaeTexto');
 
+        if (linkDias && semana.pdf_adultos_url) linkDias.href = semana.pdf_adultos_url;
         if (linkMae && semana.pdf_maestros_url) linkMae.href = semana.pdf_maestros_url;
         if (linkEgw && semana.notas_egw_url) linkEgw.href = semana.notas_egw_url;
         if (diasPill) diasPill.textContent = `Estudio Diario · Lección ${lec}`;
@@ -537,7 +539,7 @@
             MSTATE.preguntas = semana.preguntas_maestro.slice();
             MSTATE.qIndex = 0;
         } else {
-            MSTATE.preguntas = FALLBACK_PREGUNTAS_L11.slice();
+            MSTATE.preguntas = FALLBACK_PREGUNTAS_L12.slice();
             MSTATE.qIndex = 0;
         }
         renderCurrentQuestion();
@@ -559,7 +561,7 @@
             linkDias.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    const lec = getSemana().numero_leccion || 11;
+                    const lec = getSemana().numero_leccion || 12;
                     window.ESCUELA_SABATICA.openPdf(linkDias.href, `Folleto de la Lección por Días · Lección ${lec}`);
                 }
             });
@@ -568,7 +570,7 @@
             linkMae.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    const lec = getSemana().numero_leccion || 11;
+                    const lec = getSemana().numero_leccion || 12;
                     window.ESCUELA_SABATICA.openPdf(linkMae.href, `Comentarios del Maestro · Lección ${lec}`);
                 }
             });
@@ -577,7 +579,7 @@
             linkEgw.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    const lec = getSemana().numero_leccion || 11;
+                    const lec = getSemana().numero_leccion || 12;
                     window.ESCUELA_SABATICA.openPdf(linkEgw.href, `Notas de Elena G. de White · Lección ${lec}`);
                 }
             });

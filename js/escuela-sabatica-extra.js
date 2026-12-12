@@ -1,99 +1,99 @@
 /**
  * Escuela Sabática · Textos Clave de la Semana + Mini-Quiz Interactivo | IASD Belén
- * Lección 11 · 4° Trimestre 2026: Manifestación profética en momentos cruciales
+ * Lección 12 · 4° Trimestre 2026: Revelaciones proféticas del fin de los tiempos
  * 100% autónomo en el navegador (cero modificaciones a la base de datos).
  */
 (function () {
     'use strict';
 
-    const TEXTOS_SEMANA_L11 = [
+    const TEXTOS_SEMANA_L12 = [
         {
-            cita: 'Amós 3:7',
-            tema: 'Versículo de memoria · Revelación profética',
-            texto: 'Nada hace Dios, el Señor, sin revelar su secreto a sus siervos los profetas.'
+            cita: 'Joel 2:28-29',
+            tema: 'Versículo de memoria · La promesa de Joel',
+            texto: 'Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones. Y también sobre los siervos y sobre las siervas derramaré mi Espíritu en aquellos días.'
         },
         {
-            cita: '2 Pedro 2:5',
-            tema: 'Advertencia de desastre · Noé',
-            texto: 'Y si no perdonó al mundo antiguo, sino que guardó a Noé, pregonero de justicia, con otras siete personas, trayendo el diluvio sobre el mundo de los impíos.'
+            cita: 'Hechos 2:16-18',
+            tema: 'Pentecostés · Cumplimiento de la promesa',
+            texto: 'Mas esto es lo dicho por el profeta Joel: Y en los postreros días, dice Dios, derramaré de mi Espíritu sobre toda carne, y vuestros hijos y vuestras hijas profetizarán; vuestros jóvenes verán visiones, y vuestros ancianos soñarán sueños.'
         },
         {
-            cita: 'Jueces 4:4-5',
-            tema: 'Una madre en Israel · Débora',
-            texto: 'Gobernaba en aquel tiempo a Israel una mujer, Débora, profetisa, mujer de Lapidot; y acostumbraba sentarse bajo la palmera de Débora, y los hijos de Israel subían a ella a juicio.'
+            cita: 'Efesios 4:11-13',
+            tema: 'Dones del Espíritu · Edificación de la iglesia',
+            texto: 'Y él mismo constituyó a unos, apóstoles; a otros, profetas; a otros, evangelistas; a otros, pastores y maestros, a fin de perfeccionar a los santos para la obra del ministerio, para la edificación del cuerpo de Cristo, hasta que todos lleguemos a la unidad de la fe.'
         },
         {
-            cita: '1 Reyes 18:21',
-            tema: 'Un llamado al arrepentimiento · Elías',
-            texto: 'Y acercándose Elías a todo el pueblo, dijo: ¿Hasta cuándo claudicaréis vosotros entre dos pensamientos? Si Jehová es Dios, seguidle; y si Baal, id en pos de él.'
+            cita: 'Apocalipsis 12:17',
+            tema: 'El remanente del tiempo del fin',
+            texto: 'Entonces el dragón se llenó de ira contra la mujer; y se fue a hacer guerra contra el resto de la descendencia de ella, los que guardan los mandamientos de Dios y tienen el testimonio de Jesucristo.'
         },
         {
-            cita: 'Nehemías 9:30',
-            tema: 'Esperanza y paciencia en el exilio',
-            texto: 'Les soportaste por muchos años, y les testificaste con tu Espíritu por medio de tus profetas, pero no escucharon; por lo cual los entregaste en mano de los pueblos de la tierra.'
+            cita: 'Apocalipsis 19:10',
+            tema: 'El testimonio de Jesús · Espíritu de profecía',
+            texto: 'Yo me postré a sus pies para adorarle. Y él me dijo: Mira, no lo hagas; yo soy consiervo tuyo, y de tus hermanos que retienen el testimonio de Jesús. Adora a Dios; porque el testimonio de Jesús es el espíritu de la profecía.'
         },
         {
-            cita: 'Apocalipsis 1:3',
-            tema: 'Un profeta para el tiempo de espera · Juan',
-            texto: 'Bienaventurado el que lee, y los que oyen las palabras de esta profecía, y guardan las cosas en ella escritas; porque el tiempo está cerca.'
+            cita: '1 Tesalonicenses 5:19-21',
+            tema: 'Manifestaciones modernas · Discernimiento bíblico',
+            texto: 'No apaguéis al Espíritu. No menospreciéis las profecías. Examinadlo todo; retened lo bueno.'
         }
     ];
 
-    const QUIZ_L11 = [
+    const QUIZ_L12 = [
         {
-            pregunta: 'Según Amós 3:7, ¿qué demuestra el hecho de que Dios envíe profetas en los momentos más decisivos de la historia?',
+            pregunta: 'Según Joel 2:28-29, ¿sobre quiénes prometió Dios derramar Su Espíritu y el don profético en los últimos días?',
             opciones: [
-                'Que Dios actúa en secreto sin avisar jamás a la humanidad',
-                'Que Dios ama a Su pueblo y revela Su voluntad para advertir, guiar y salvar',
-                'Que los profetas solo fueron necesarios antes del diluvio',
-                'Que la historia humana ocurre al azar sin dirección divina'
+                'Únicamente sobre los sacerdotes del templo en Jerusalén',
+                'Sobre toda carne: hijos, hijas, ancianos, jóvenes, siervos y siervas',
+                'Solo sobre los apóstoles del primer siglo y nadie más',
+                'Exclusivamente sobre reyes y gobernantes de las naciones'
             ],
             correcta: 1,
-            explicacion: 'Amós 3:7 enseña que el Señor no deja a Su pueblo a la deriva: en Su amor revela Su propósito a través de los profetas para ofrecer salvación y esperanza.'
+            explicacion: 'Joel 2:28-29 revela el carácter inclusivo de la promesa divina: Dios derrama Su Espíritu sin distinción de edad, género ni condición social para guiar a Su pueblo.'
         },
         {
-            pregunta: '¿Cómo describe 2 Pedro 2:5 el ministerio de Noé antes del diluvio?',
+            pregunta: '¿Qué evento del Nuevo Testamento inauguró el cumplimiento de la profecía de Joel 2 (Hechos 2:16-18)?',
             opciones: [
-                'Como un observador silencioso que solo construyó un barco',
-                'Como un pregonero de justicia que advirtió del juicio y ofreció rescate en el arca',
-                'Como un rey militar encargado de conquistar naciones',
-                'Como un sacerdote exclusivo del templo de Jerusalén'
+                'La construcción del segundo templo en Jerusalén',
+                'El derramamiento del Espíritu Santo en el día de Pentecostés',
+                'El cruce del mar Rojo bajo el liderazgo de Moisés',
+                'El viaje misionero de Pablo hacia Roma'
             ],
             correcta: 1,
-            explicacion: 'Noé fue "pregonero de justicia": su predicación y el arca combinaron la advertencia del juicio inminente con una invitación abierta a la gracia salvadora de Dios.'
+            explicacion: 'Pedro declaró en Hechos 2:16 que el derramamiento del Espíritu en Pentecostés era el inicio del cumplimiento de Joel 2, anticipando también la lluvia tardía del tiempo del fin.'
         },
         {
-            pregunta: 'En el tiempo de los jueces (Jueces 4:4-16), ¿qué papel cumplió la profetisa Débora en medio de la opresión cananea?',
+            pregunta: 'Según Efesios 4:11-14, ¿cuál es el propósito principal por el cual Cristo dio profetas y otros dones espirituales a Su iglesia?',
             opciones: [
-                'Aconsejó a Israel rendirse definitivamente ante Sísara',
-                'Transmitió la dirección de Dios, fortaleció la fe de Barac y guio al pueblo a la liberación',
-                'Reemplazó las leyes de Moisés por costumbres cananeas',
-                'Se retiró del liderazgo espiritual durante la crisis'
+                'Reemplazar la autoridad de la Santa Biblia',
+                'Crear competencias espirituales entre los creyentes',
+                'Perfeccionar a los santos, edificar el cuerpo de Cristo y protegernos del error',
+                'Servir únicamente durante los primeros treinta años de la iglesia'
             ],
-            correcta: 1,
-            explicacion: 'Dios levantó a Débora como profetisa y "madre en Israel" para animar al pueblo, recordar las promesas del pacto y guiarlo a la victoria con el poder del Señor.'
+            correcta: 2,
+            explicacion: 'Efesios 4:11-14 muestra que los dones del Espíritu tienen como fin edificar a la iglesia, fortalecer la unidad de la fe y guardarnos de ser llevados por falsas doctrinas.'
         },
         {
-            pregunta: 'En el monte Carmelo (1 Reyes 18:21), ¿cuál fue el llamado central del profeta Elías al pueblo de Israel?',
+            pregunta: '¿Cuáles son las dos características inseparables del pueblo remanente del tiempo del fin según Apocalipsis 12:17 y 19:10?',
             opciones: [
-                'Mezclar la adoración a Dios con los cultos a Baal',
-                'Dejar de vacilar entre dos pensamientos y volverse de todo corazón al Dios verdadero',
-                'Abandonar definitivamente el estudio de los mandamientos',
-                'Esperar sin tomar ninguna decisión espiritual'
+                'Riqueza material y poder político en el mundo',
+                'Guardar los mandamientos de Dios y tener el testimonio de Jesús (el espíritu de la profecía)',
+                'Vivir aislados en el desierto sin predicar el evangelio',
+                'Rechazar toda manifestación de los dones del Espíritu'
             ],
             correcta: 1,
-            explicacion: 'Elías confrontó la apostasía llamando al pueblo a una decisión clara y sincera de arrepentimiento y fidelidad hacia el único Dios verdadero.'
+            explicacion: 'Apocalipsis 12:17 identifica al remanente por su fidelidad a los mandamientos de Dios y por poseer el testimonio de Jesucristo, que Apocalipsis 19:10 define como el espíritu de la profecía.'
         },
         {
-            pregunta: '¿Por qué entregó Dios el libro de Apocalipsis a Juan en la isla de Patmos (Apocalipsis 1:1-3)?',
+            pregunta: '¿Qué actitud equilibrada enseña 1 Tesalonicenses 5:19-21 frente a las manifestaciones proféticas modernas?',
             opciones: [
-                'Para causar temor y confusión sin ofrecer esperanza',
-                'Para sostener la fe, revelar el triunfo final de Cristo y preparar a la iglesia en el tiempo de espera',
-                'Para reemplazar los evangelios y las cartas apostólicas',
-                'Solo como un relato simbólico sin relación con la venida de Jesús'
+                'Aceptar cualquier mensaje sobrenatural sin revisarlo con la Biblia',
+                'Rechazar automáticamente toda profecía sin escucharla',
+                'No apagar el Espíritu ni menospreciar las profecías, sino examinarlo todo y retener lo bueno',
+                'Ignorar las Escrituras y guiarse solo por emociones personales'
             ],
-            correcta: 1,
-            explicacion: 'El mensaje dado a Juan en Patmos sostiene la esperanza de los creyentes bajo prueba y proclama la seguridad del pronto regreso de Jesucristo.'
+            correcta: 2,
+            explicacion: 'Pablo nos llama al discernimiento bíblico: valorar con humildad la obra del Espíritu Santo y probar cada mensaje a la luz de la Palabra de Dios (Isaías 8:20).'
         }
     ];
 
@@ -126,7 +126,7 @@
                 </div>
 
                 <div class="es-textos-grid">
-                    ${TEXTOS_SEMANA_L11.map((t, idx) => `
+                    ${TEXTOS_SEMANA_L12.map((t, idx) => `
                         <article class="es-texto-card">
                             <div class="es-texto-top">
                                 <span class="es-texto-cita"><i class="fas fa-bible"></i> ${esc(t.cita)}</span>
@@ -149,7 +149,7 @@
 
         mount.querySelectorAll('[data-copy-v]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const item = TEXTOS_SEMANA_L11[parseInt(btn.getAttribute('data-copy-v'), 10)];
+                const item = TEXTOS_SEMANA_L12[parseInt(btn.getAttribute('data-copy-v'), 10)];
                 if (!item) return;
                 const payload = `📖 ${item.cita}\n“${item.texto}”`;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -164,7 +164,7 @@
 
         mount.querySelectorAll('[data-wa-v]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const item = TEXTOS_SEMANA_L11[parseInt(btn.getAttribute('data-wa-v'), 10)];
+                const item = TEXTOS_SEMANA_L12[parseInt(btn.getAttribute('data-wa-v'), 10)];
                 if (!item) return;
                 const msg = `📖 *${item.cita}*\n“${item.texto}”\n\n✨ Escuela Sabática · IASD Belén: ${window.location.href.split('#')[0]}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -193,12 +193,12 @@
         if (!body) return;
 
         if (QSTATE.finished) {
-            const total = QUIZ_L11.length;
+            const total = QUIZ_L12.length;
             let titulo = '¡Buen repaso!';
-            let sub = 'Sigue confiando en la guía fiel de Dios a través de Su Palabra y Sus profetas cada día (Amós 3:7).';
+            let sub = 'Sigue pidiendo la llenura del Espíritu Santo y estudiando Su Palabra cada día (Joel 2:28-29).';
             if (QSTATE.score === total) {
                 titulo = '¡Puntaje Perfecto! 🏆';
-                sub = '¡Excelente dominio de la Lección 11! Estás súper listo para el repaso del sábado.';
+                sub = '¡Excelente dominio de la Lección 12! Estás súper listo para el repaso del sábado.';
             } else if (QSTATE.score >= 4) {
                 titulo = '¡Muy Bien Hecho! ✨';
                 sub = 'Se nota que estudiaste con dedicación esta semana.';
@@ -229,18 +229,18 @@
             });
 
             document.getElementById('esQuizShareWaBtn').addEventListener('click', () => {
-                const msg = `🏆 Saqué *${QSTATE.score}/${total}* en el Mini-Quiz de la *Lección 11 (Manifestación profética en momentos cruciales)* de Escuela Sabática · IASD Belén!\n\n¿Cuánto sacas tú? Pruébalo aquí:\n👉 ${window.location.href.split('#')[0]}#miniQuizLeccion`;
+                const msg = `🏆 Saqué *${QSTATE.score}/${total}* en el Mini-Quiz de la *Lección 12 (Revelaciones proféticas del fin de los tiempos)* de Escuela Sabática · IASD Belén!\n\n¿Cuánto sacas tú? Pruébalo aquí:\n👉 ${window.location.href.split('#')[0]}#miniQuizLeccion`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
             });
             return;
         }
 
-        const q = QUIZ_L11[QSTATE.index];
-        const pct = Math.round(((QSTATE.index) / QUIZ_L11.length) * 100);
+        const q = QUIZ_L12[QSTATE.index];
+        const pct = Math.round(((QSTATE.index) / QUIZ_L12.length) * 100);
 
         body.innerHTML = `
             <div class="es-quiz-top">
-                <span class="es-q-tag-dia">Pregunta ${QSTATE.index + 1} de ${QUIZ_L11.length}</span>
+                <span class="es-q-tag-dia">Pregunta ${QSTATE.index + 1} de ${QUIZ_L12.length}</span>
                 <span class="es-q-counter">Aciertos: ${QSTATE.score}</span>
             </div>
             <div class="es-progress-bar-wrap" style="margin-bottom:1.1rem;">
@@ -258,7 +258,7 @@
             <div id="esQuizFeedback" class="es-quiz-feedback" style="display:none;"></div>
             <div id="esQuizNextWrap" style="display:none; margin-top:1rem; justify-content:flex-end;">
                 <button type="button" id="esQuizNextBtn" class="es-btn-gold" style="padding:0.68rem 1.4rem; font-size:0.86rem;">
-                    ${QSTATE.index + 1 < QUIZ_L11.length ? 'Siguiente pregunta <i class="fas fa-arrow-right"></i>' : 'Ver mi puntaje <i class="fas fa-trophy"></i>'}
+                    ${QSTATE.index + 1 < QUIZ_L12.length ? 'Siguiente pregunta <i class="fas fa-arrow-right"></i>' : 'Ver mi puntaje <i class="fas fa-trophy"></i>'}
                 </button>
             </div>
         `;
@@ -294,7 +294,7 @@
         if (nextBtn) {
             nextBtn.addEventListener('click', () => {
                 QSTATE.answered = false;
-                if (QSTATE.index + 1 < QUIZ_L11.length) {
+                if (QSTATE.index + 1 < QUIZ_L12.length) {
                     QSTATE.index++;
                 } else {
                     QSTATE.finished = true;
