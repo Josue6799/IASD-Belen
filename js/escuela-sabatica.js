@@ -12,35 +12,41 @@
     const FALLBACK_SEMANA = {
         trimestre: '4° Trimestre 2026',
         tema_trimestre: 'El Don de Profecía',
-        numero_leccion: 12,
-        titulo_leccion: 'Revelaciones proféticas del fin de los tiempos',
-        fecha_semana: '4° Trimestre 2026 · Lección 12 (12–19 dic)',
-        versiculo_cita: 'Joel 2:28-29',
-        versiculo_texto: 'Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones. Y también sobre los siervos y sobre las siervas derramaré mi Espíritu en aquellos días.',
-        pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-12.pdf',
-        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/12-comentarios-del-maestro_es.pdf',
-        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/12%20Lecci%C3%B3n%2012_%20Revelaciones%20prof%C3%A9ticas%20del%20fin%20de%20.pdf',
+        numero_leccion: 13,
+        titulo_leccion: 'Bendiciones de la Palabra profética',
+        fecha_semana: '4° Trimestre 2026 · Lección 13 (19–26 dic)',
+        versiculo_cita: '2 Timoteo 3:16-17',
+        versiculo_texto: 'Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.',
+        pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-13.pdf',
+        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/13-comentarios-del-maestro_es.pdf',
+        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/13%20Lecci%C3%B3n%2013_%20Bendiciones%20de%20la%20palabra%20prof%C3%A9tica.pdf',
         audio_url: '',
-        resumen_estudiante: 'La Escritura promete que, antes del gran día del Señor, Dios derramaría Su Espíritu sobre toda carne y manifestaría el don profético en medio de Su pueblo (Joel 2:28-29). Esa promesa comenzó a cumplirse en Pentecostés (Hechos 2) y continúa obrando mediante los dones espirituales que edifican a la iglesia (Efesios 4:11-14). En Apocalipsis 12:17 y 19:10 descubrimos que el pueblo remanente del tiempo del fin guarda los mandamientos de Dios y tiene el testimonio de Jesús, que es el espíritu de la profecía. Por eso Pablo nos exhorta a no apagar el Espíritu ni menospreciar las profecías, sino a examinarlo todo a la luz de la Biblia (1 Tesalonicenses 5:19-21).',
-        resumen_maestro: 'Objetivo de la clase: Mostrar con claridad bíblica que la manifestación del don profético en el tiempo del fin no es una novedad aislada, sino el cumplimiento directo de la promesa de Joel 2:28-29, inaugurada en Pentecostés (Hechos 2) y confirmada en la identidad del pueblo remanente (Apocalipsis 12:17; 19:10). Enfoque pedagógico: Recorra con la clase la progresión semanal —la promesa de Joel, el derramamiento del Espíritu en Pentecostés, el propósito edificador de los dones espirituales (Efesios 4:11-14), las dos señales del remanente en Apocalipsis y la actitud equilibrada ante las manifestaciones modernas (1 Tesalonicenses 5:19-21)— subrayando que todo don genuino exalta a Cristo y nos lleva de regreso a las Escrituras. Punto clave a aclarar: Ayude a la clase a evitar dos extremos peligrosos: rechazar el don profético por incredulidad o aceptar cualquier manifestación sin probarla por la Palabra de Dios. Cierre y llamado: Invite a cada miembro a pedir la llenura del Espíritu Santo, valorar el consejo profético a la luz de la Biblia y vivir en gozosa preparación para la venida de Jesús.',
+        resumen_estudiante: 'Al cerrar el trimestre sobre El Don de Profecía, descubrimos las abundantes bendiciones que Dios derrama sobre Su iglesia a través de la Palabra profética (2 Timoteo 3:16-17; 2 Pedro 1:19). Toda profecía genuina exalta a Jesucristo como el centro de nuestra salvación, confirma y nos conduce de regreso a la autoridad suprema de la Biblia, actúa como un detector divino que nos protege del engaño, brinda consuelo y esperanza en tiempos de prueba, y une al cuerpo de Cristo en verdad y misión.',
+        resumen_maestro: 'Objetivo de la clase: Cerrar el trimestre sobre El Don de Profecía guiando a los estudiantes a agradecer y apropiarse de las cinco grandes bendiciones de la Palabra profética (2 Timoteo 3:16-17; 2 Pedro 1:19): exalta a Cristo, confirma la Biblia, discierne la verdad frente al engaño, consuela al pueblo en sus pruebas y une a la iglesia en misión. Enfoque pedagógico: Recorra los cinco ejes de domingo a jueves —Juan 5:39, 2 Pedro 1:19-21, Isaías 8:20, 1 Corintios 14:3 y Efesios 4:11-13— invitando a los hermanos a compartir testimonios de cómo la Palabra y el Espíritu de Profecía han fortalecido su caminar con Jesús. Punto clave a aclarar: Recuerde con claridad que las bendiciones del don profético nunca reemplazan la Biblia ni generan miedo, sino que nos acercan a Cristo y edifican la unidad de la iglesia. Cierre y llamado: Invite a la clase a renovar su compromiso diario de leer la Biblia con oración y a compartir con gozo la esperanza del pronto regreso de Jesús.',
         videos: [
             {
-                id: 'nFlUbYzYU7A',
-                titulo: 'Lección 12: Revelaciones proféticas en el tiempo del fin',
-                canal: 'Pastor Joel Flores',
-                descripcion: 'Repaso completo de la Lección 12 sobre la promesa de Joel 2, Pentecostés y el don profético en el tiempo del fin.'
+                id: 'FS9qIP_2yEk',
+                titulo: 'Bendiciones de la Palabra Profética — Lección 13',
+                canal: 'Alejandro Bullón',
+                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón sobre cómo la Palabra profética exalta a Cristo y bendice nuestra vida diaria.'
             },
             {
-                id: 'TlC3TGOvMSk',
-                titulo: 'Lección 12: Revelaciones proféticas del fin de los tiempos',
+                id: 'MCiy_Olg4zA',
+                titulo: 'Estudio de Escuela Sabática · Lec. 13: «Bendiciones de la palabra profética»',
+                canal: 'IADPA TV',
+                descripcion: 'Repaso oficial de la División Interamericana para cerrar el estudio del 4° Trimestre 2026 sobre El Don de Profecía.'
+            },
+            {
+                id: 'ZjlsRI6y44Y',
+                titulo: 'Lección 13: Bendiciones de la Palabra profética',
                 canal: 'Pr. Anthony Araujo',
-                descripcion: 'Análisis bíblico claro y práctico sobre los dones del Espíritu, el remanente de Apocalipsis 12:17 y el discernimiento espiritual.'
+                descripcion: 'Análisis bíblico día por día: cómo la profecía confirma la Biblia, discierne la verdad, consuela y une a la iglesia.'
             },
             {
-                id: 'ekwUz7WO77k',
-                titulo: 'Lección 12: Revelaciones proféticas del fin de los tiempos · ¿Qué prometió Dios?',
-                canal: 'Crecer en la Fe',
-                descripcion: 'Estudio devocional y preguntas clave para preparar la clase de Escuela Sabática de esta semana.'
+                id: 'x9ctyXl_ntI',
+                titulo: 'Bendiciones de la Palabra Profética · Lección 13 (4° Trimestre 2026)',
+                canal: 'Rubén Bullón',
+                descripcion: 'Comentario completo de la Lección 13 con aplicaciones espirituales para jóvenes y adultos.'
             }
         ],
         preguntas_maestro: []
@@ -333,14 +339,14 @@
     // =========================================================================
     // 4. AUDIO REAL DE LA LECCIÓN (7 DÍAS MP3 + AUDIO SEMANAL PERSONALIZADO)
     // =========================================================================
-    const AUDIO_DIAS_L12 = [
-        { label: 'Lección 12 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-SABADO.mp3' },
-        { label: 'Lección 12 · Domingo (La promesa de Joel)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-DOMINGO.mp3' },
-        { label: 'Lección 12 · Lunes (Pentecostés)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-LUNES.mp3' },
-        { label: 'Lección 12 · Martes (Dones del Espíritu)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-MARTES.mp3' },
-        { label: 'Lección 12 · Miércoles (El remanente del tiempo del fin)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-MIERCOLES.mp3' },
-        { label: 'Lección 12 · Jueves (Manifestaciones modernas)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-JUEVES.mp3' },
-        { label: 'Lección 12 · Viernes (Para estudiar y meditar)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-12-VIERNES.mp3' }
+    const AUDIO_DIAS_L13 = [
+        { label: 'Lección 13 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-SABADO.mp3' },
+        { label: 'Lección 13 · Domingo (La profecía exalta a Cristo)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-DOMINGO.mp3' },
+        { label: 'Lección 13 · Lunes (La profecía confirma la Biblia)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-LUNES.mp3' },
+        { label: 'Lección 13 · Martes (Detector divino de la verdad)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-MARTES.mp3' },
+        { label: 'Lección 13 · Miércoles (La profecía consuela al pueblo de Dios)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-MIERCOLES.mp3' },
+        { label: 'Lección 13 · Jueves (Une el cuerpo de la iglesia en Cristo)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-JUEVES.mp3' },
+        { label: 'Lección 13 · Viernes (Para estudiar y meditar)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-VIERNES.mp3' }
     ];
 
     function initAudioDaysPlayer() {
@@ -352,7 +358,7 @@
         bar.querySelectorAll('[data-audio-day]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = parseInt(btn.getAttribute('data-audio-day'), 10) || 0;
-                const item = AUDIO_DIAS_L12[idx];
+                const item = AUDIO_DIAS_L13[idx];
                 if (!item) return;
                 bar.querySelectorAll('[data-audio-day]').forEach(b => b.classList.toggle('active', b === btn));
                 if (titleEl) titleEl.textContent = item.label;

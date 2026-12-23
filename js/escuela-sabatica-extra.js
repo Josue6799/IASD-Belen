@@ -1,99 +1,99 @@
 /**
  * Escuela Sabática · Textos Clave de la Semana + Mini-Quiz Interactivo | IASD Belén
- * Lección 12 · 4° Trimestre 2026: Revelaciones proféticas del fin de los tiempos
+ * Lección 13 · 4° Trimestre 2026: Bendiciones de la Palabra profética
  * 100% autónomo en el navegador (cero modificaciones a la base de datos).
  */
 (function () {
     'use strict';
 
-    const TEXTOS_SEMANA_L12 = [
+    const TEXTOS_SEMANA_L13 = [
         {
-            cita: 'Joel 2:28-29',
-            tema: 'Versículo de memoria · La promesa de Joel',
-            texto: 'Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones. Y también sobre los siervos y sobre las siervas derramaré mi Espíritu en aquellos días.'
+            cita: '2 Timoteo 3:16-17',
+            tema: 'Versículo de memoria · Toda la Escritura es inspirada',
+            texto: 'Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.'
         },
         {
-            cita: 'Hechos 2:16-18',
-            tema: 'Pentecostés · Cumplimiento de la promesa',
-            texto: 'Mas esto es lo dicho por el profeta Joel: Y en los postreros días, dice Dios, derramaré de mi Espíritu sobre toda carne, y vuestros hijos y vuestras hijas profetizarán; vuestros jóvenes verán visiones, y vuestros ancianos soñarán sueños.'
+            cita: '2 Pedro 1:19-21',
+            tema: 'La palabra profética más segura · Confirma la Biblia',
+            texto: 'Tenemos también la palabra profética más segura, a la cual hacéis bien en estar atentos como a una antorcha que alumbra en lugar oscuro, hasta que el día esclarezca y el lucero de la mañana salga en vuestros corazones.'
+        },
+        {
+            cita: 'Juan 5:39',
+            tema: 'La profecía exalta a Cristo',
+            texto: 'Escudriñad las Escrituras; porque a vosotros os parece que en ellas tenéis la vida eterna; y ellas son las que dan testimonio de mí.'
+        },
+        {
+            cita: 'Isaías 8:20',
+            tema: 'Detector divino de la verdad',
+            texto: '¡A la ley y al testimonio! Si no dijeren conforme a esto, es porque no les ha amanecido.'
+        },
+        {
+            cita: '1 Corintios 14:3',
+            tema: 'La profecía consuela y edifica al pueblo de Dios',
+            texto: 'Pero el que profetiza habla a los hombres para edificación, exhortación y consolación.'
         },
         {
             cita: 'Efesios 4:11-13',
-            tema: 'Dones del Espíritu · Edificación de la iglesia',
+            tema: 'La profecía une el cuerpo de la iglesia en Cristo',
             texto: 'Y él mismo constituyó a unos, apóstoles; a otros, profetas; a otros, evangelistas; a otros, pastores y maestros, a fin de perfeccionar a los santos para la obra del ministerio, para la edificación del cuerpo de Cristo, hasta que todos lleguemos a la unidad de la fe.'
-        },
-        {
-            cita: 'Apocalipsis 12:17',
-            tema: 'El remanente del tiempo del fin',
-            texto: 'Entonces el dragón se llenó de ira contra la mujer; y se fue a hacer guerra contra el resto de la descendencia de ella, los que guardan los mandamientos de Dios y tienen el testimonio de Jesucristo.'
-        },
-        {
-            cita: 'Apocalipsis 19:10',
-            tema: 'El testimonio de Jesús · Espíritu de profecía',
-            texto: 'Yo me postré a sus pies para adorarle. Y él me dijo: Mira, no lo hagas; yo soy consiervo tuyo, y de tus hermanos que retienen el testimonio de Jesús. Adora a Dios; porque el testimonio de Jesús es el espíritu de la profecía.'
-        },
-        {
-            cita: '1 Tesalonicenses 5:19-21',
-            tema: 'Manifestaciones modernas · Discernimiento bíblico',
-            texto: 'No apaguéis al Espíritu. No menospreciéis las profecías. Examinadlo todo; retened lo bueno.'
         }
     ];
 
-    const QUIZ_L12 = [
+    const QUIZ_L13 = [
         {
-            pregunta: 'Según Joel 2:28-29, ¿sobre quiénes prometió Dios derramar Su Espíritu y el don profético en los últimos días?',
+            pregunta: 'Según 2 Timoteo 3:16-17, ¿para qué es útil toda la Escritura inspirada por Dios?',
             opciones: [
-                'Únicamente sobre los sacerdotes del templo en Jerusalén',
-                'Sobre toda carne: hijos, hijas, ancianos, jóvenes, siervos y siervas',
-                'Solo sobre los apóstoles del primer siglo y nadie más',
-                'Exclusivamente sobre reyes y gobernantes de las naciones'
+                'Únicamente para conocer datos históricos antiguos',
+                'Para enseñar, redargüir, corregir e instruir en justicia, preparándonos para toda buena obra',
+                'Solo para los teólogos y dirigentes de la iglesia',
+                'Para reemplazar la oración y el servicio al prójimo'
             ],
             correcta: 1,
-            explicacion: 'Joel 2:28-29 revela el carácter inclusivo de la promesa divina: Dios derrama Su Espíritu sin distinción de edad, género ni condición social para guiar a Su pueblo.'
+            explicacion: '2 Timoteo 3:16-17 muestra el propósito práctico y transformador de la Palabra inspirada: formar nuestro carácter y capacitarnos para toda buena obra.'
         },
         {
-            pregunta: '¿Qué evento del Nuevo Testamento inauguró el cumplimiento de la profecía de Joel 2 (Hechos 2:16-18)?',
+            pregunta: '¿Cuál es el propósito central de la profecía genuina según Juan 5:39 y Apocalipsis 19:10?',
             opciones: [
-                'La construcción del segundo templo en Jerusalén',
-                'El derramamiento del Espíritu Santo en el día de Pentecostés',
-                'El cruce del mar Rojo bajo el liderazgo de Moisés',
-                'El viaje misionero de Pablo hacia Roma'
-            ],
-            correcta: 1,
-            explicacion: 'Pedro declaró en Hechos 2:16 que el derramamiento del Espíritu en Pentecostés era el inicio del cumplimiento de Joel 2, anticipando también la lluvia tardía del tiempo del fin.'
-        },
-        {
-            pregunta: 'Según Efesios 4:11-14, ¿cuál es el propósito principal por el cual Cristo dio profetas y otros dones espirituales a Su iglesia?',
-            opciones: [
-                'Reemplazar la autoridad de la Santa Biblia',
-                'Crear competencias espirituales entre los creyentes',
-                'Perfeccionar a los santos, edificar el cuerpo de Cristo y protegernos del error',
-                'Servir únicamente durante los primeros treinta años de la iglesia'
+                'Llamar la atención sobre el profeta que habla',
+                'Satisfacer la curiosidad sobre fechas exactas',
+                'Exaltar a Jesucristo y dar testimonio de Su obra salvadora',
+                'Crear divisiones entre diferentes iglesias'
             ],
             correcta: 2,
-            explicacion: 'Efesios 4:11-14 muestra que los dones del Espíritu tienen como fin edificar a la iglesia, fortalecer la unidad de la fe y guardarnos de ser llevados por falsas doctrinas.'
+            explicacion: 'Toda palabra profética verdadera apunta a Jesús como el centro de la salvación: "el testimonio de Jesús es el espíritu de la profecía" (Apocalipsis 19:10).'
         },
         {
-            pregunta: '¿Cuáles son las dos características inseparables del pueblo remanente del tiempo del fin según Apocalipsis 12:17 y 19:10?',
+            pregunta: '¿Cómo describe 2 Pedro 1:19 la función de la "palabra profética más segura" en medio de un mundo confuso?',
             opciones: [
-                'Riqueza material y poder político en el mundo',
-                'Guardar los mandamientos de Dios y tener el testimonio de Jesús (el espíritu de la profecía)',
-                'Vivir aislados en el desierto sin predicar el evangelio',
-                'Rechazar toda manifestación de los dones del Espíritu'
+                'Como un misterio imposible de entender',
+                'Como una antorcha que alumbra en lugar oscuro hasta que el día esclarezca',
+                'Como un mensaje temporal que ya no aplica hoy',
+                'Como una opinión humana sujeta a cambios culturales'
             ],
             correcta: 1,
-            explicacion: 'Apocalipsis 12:17 identifica al remanente por su fidelidad a los mandamientos de Dios y por poseer el testimonio de Jesucristo, que Apocalipsis 19:10 define como el espíritu de la profecía.'
+            explicacion: 'La Palabra profética es una antorcha fiel que ilumina nuestro camino espiritual en medio de las tinieblas hasta el glorioso regreso de Cristo.'
         },
         {
-            pregunta: '¿Qué actitud equilibrada enseña 1 Tesalonicenses 5:19-21 frente a las manifestaciones proféticas modernas?',
+            pregunta: 'Según 1 Corintios 14:3, ¿qué tres bendiciones trae el don de profecía a la congregación?',
             opciones: [
-                'Aceptar cualquier mensaje sobrenatural sin revisarlo con la Biblia',
-                'Rechazar automáticamente toda profecía sin escucharla',
-                'No apagar el Espíritu ni menospreciar las profecías, sino examinarlo todo y retener lo bueno',
-                'Ignorar las Escrituras y guiarse solo por emociones personales'
+                'Temor, confusión y desánimo',
+                'Edificación, exhortación y consolación',
+                'Riqueza material, fama y poder político',
+                'Competencia, orgullo y aislamiento'
             ],
-            correcta: 2,
-            explicacion: 'Pablo nos llama al discernimiento bíblico: valorar con humildad la obra del Espíritu Santo y probar cada mensaje a la luz de la Palabra de Dios (Isaías 8:20).'
+            correcta: 1,
+            explicacion: 'Pablo enseña que el propósito pastoral de la profecía es edificar la fe, animar a la obediencia y consolar al pueblo de Dios en sus pruebas.'
+        },
+        {
+            pregunta: 'De acuerdo con Efesios 4:11-13, ¿cómo contribuye el don profético a la vida de la iglesia?',
+            opciones: [
+                'Reemplazando la necesidad de estudiar la Biblia',
+                'Promoviendo la unidad de la fe y la madurez espiritual del cuerpo de Cristo',
+                'Separando a los jóvenes de los adultos',
+                'Limitando la misión solo a un país'
+            ],
+            correcta: 1,
+            explicacion: 'Cristo concedió profetas y demás dones espirituales para perfeccionar a los santos y llevar a toda la iglesia a la unidad de la fe y al conocimiento del Hijo de Dios.'
         }
     ];
 
@@ -126,7 +126,7 @@
                 </div>
 
                 <div class="es-textos-grid">
-                    ${TEXTOS_SEMANA_L12.map((t, idx) => `
+                    ${TEXTOS_SEMANA_L13.map((t, idx) => `
                         <article class="es-texto-card">
                             <div class="es-texto-top">
                                 <span class="es-texto-cita"><i class="fas fa-bible"></i> ${esc(t.cita)}</span>
@@ -149,7 +149,7 @@
 
         mount.querySelectorAll('[data-copy-v]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const item = TEXTOS_SEMANA_L12[parseInt(btn.getAttribute('data-copy-v'), 10)];
+                const item = TEXTOS_SEMANA_L13[parseInt(btn.getAttribute('data-copy-v'), 10)];
                 if (!item) return;
                 const payload = `📖 ${item.cita}\n“${item.texto}”`;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -164,7 +164,7 @@
 
         mount.querySelectorAll('[data-wa-v]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const item = TEXTOS_SEMANA_L12[parseInt(btn.getAttribute('data-wa-v'), 10)];
+                const item = TEXTOS_SEMANA_L13[parseInt(btn.getAttribute('data-wa-v'), 10)];
                 if (!item) return;
                 const msg = `📖 *${item.cita}*\n“${item.texto}”\n\n✨ Escuela Sabática · IASD Belén: ${window.location.href.split('#')[0]}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -193,12 +193,12 @@
         if (!body) return;
 
         if (QSTATE.finished) {
-            const total = QUIZ_L12.length;
+            const total = QUIZ_L13.length;
             let titulo = '¡Buen repaso!';
-            let sub = 'Sigue pidiendo la llenura del Espíritu Santo y estudiando Su Palabra cada día (Joel 2:28-29).';
+            let sub = 'Sigue atesorando las bendiciones de la Palabra profética cada día (2 Timoteo 3:16-17).';
             if (QSTATE.score === total) {
                 titulo = '¡Puntaje Perfecto! 🏆';
-                sub = '¡Excelente dominio de la Lección 12! Estás súper listo para el repaso del sábado.';
+                sub = '¡Excelente dominio de la Lección 13! Estás súper listo para el cierre del trimestre.';
             } else if (QSTATE.score >= 4) {
                 titulo = '¡Muy Bien Hecho! ✨';
                 sub = 'Se nota que estudiaste con dedicación esta semana.';
@@ -229,18 +229,18 @@
             });
 
             document.getElementById('esQuizShareWaBtn').addEventListener('click', () => {
-                const msg = `🏆 Saqué *${QSTATE.score}/${total}* en el Mini-Quiz de la *Lección 12 (Revelaciones proféticas del fin de los tiempos)* de Escuela Sabática · IASD Belén!\n\n¿Cuánto sacas tú? Pruébalo aquí:\n👉 ${window.location.href.split('#')[0]}#miniQuizLeccion`;
+                const msg = `🏆 Saqué *${QSTATE.score}/${total}* en el Mini-Quiz de la *Lección 13 (Bendiciones de la Palabra profética)* de Escuela Sabática · IASD Belén!\n\n¿Cuánto sacas tú? Pruébalo aquí:\n👉 ${window.location.href.split('#')[0]}#miniQuizLeccion`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
             });
             return;
         }
 
-        const q = QUIZ_L12[QSTATE.index];
-        const pct = Math.round(((QSTATE.index) / QUIZ_L12.length) * 100);
+        const q = QUIZ_L13[QSTATE.index];
+        const pct = Math.round(((QSTATE.index) / QUIZ_L13.length) * 100);
 
         body.innerHTML = `
             <div class="es-quiz-top">
-                <span class="es-q-tag-dia">Pregunta ${QSTATE.index + 1} de ${QUIZ_L12.length}</span>
+                <span class="es-q-tag-dia">Pregunta ${QSTATE.index + 1} de ${QUIZ_L13.length}</span>
                 <span class="es-q-counter">Aciertos: ${QSTATE.score}</span>
             </div>
             <div class="es-progress-bar-wrap" style="margin-bottom:1.1rem;">
@@ -258,7 +258,7 @@
             <div id="esQuizFeedback" class="es-quiz-feedback" style="display:none;"></div>
             <div id="esQuizNextWrap" style="display:none; margin-top:1rem; justify-content:flex-end;">
                 <button type="button" id="esQuizNextBtn" class="es-btn-gold" style="padding:0.68rem 1.4rem; font-size:0.86rem;">
-                    ${QSTATE.index + 1 < QUIZ_L12.length ? 'Siguiente pregunta <i class="fas fa-arrow-right"></i>' : 'Ver mi puntaje <i class="fas fa-trophy"></i>'}
+                    ${QSTATE.index + 1 < QUIZ_L13.length ? 'Siguiente pregunta <i class="fas fa-arrow-right"></i>' : 'Ver mi puntaje <i class="fas fa-trophy"></i>'}
                 </button>
             </div>
         `;
@@ -294,7 +294,7 @@
         if (nextBtn) {
             nextBtn.addEventListener('click', () => {
                 QSTATE.answered = false;
-                if (QSTATE.index + 1 < QUIZ_L12.length) {
+                if (QSTATE.index + 1 < QUIZ_L13.length) {
                     QSTATE.index++;
                 } else {
                     QSTATE.finished = true;

@@ -8,62 +8,62 @@
 (function () {
     'use strict';
 
-    const FALLBACK_PREGUNTAS_L12 = [
+    const FALLBACK_PREGUNTAS_L13 = [
         {
             dia: 'Sábado / Introducción',
             categoria: 'Rompehielos',
-            pregunta: 'Según Joel 2:28-29, Dios prometió derramar Su Espíritu sobre hijos, hijas, ancianos, jóvenes y siervos. ¿Por qué es tan esperanzador que el Espíritu Santo no haga acepción de personas ni de edades?',
-            versiculo: 'Joel 2:28-29',
-            pista: 'Invite a la clase a notar el alcance inclusivo de la promesa: Dios desea usar a toda Su iglesia —jóvenes, adultos y ancianos— para dar testimonio en el tiempo del fin.'
+            pregunta: 'Al terminar todo el trimestre sobre El Don de Profecía, ¿cuál ha sido la mayor bendición o aprendizaje que te dejó el estudio de la Palabra profética?',
+            versiculo: '2 Timoteo 3:16-17',
+            pista: 'Invite a dos o tres miembros a compartir en una frase qué idea del trimestre fortaleció más su fe en Dios y en la Biblia.'
         },
         {
             dia: 'Domingo',
-            categoria: 'La promesa de Joel',
-            pregunta: 'En Joel 2:28-32 la promesa del derramamiento del Espíritu aparece justo antes del día grande y espantoso del Señor. ¿Qué relación hay entre recibir la guía profética del Espíritu y permanecer firmes en los últimos días?',
-            versiculo: 'Joel 2:28-32',
-            pista: 'Resalte que el don profético es una provisión de gracia para preparar y sostener al pueblo de Dios antes de la segunda venida de Cristo.'
+            categoria: 'La profecía exalta a Cristo',
+            pregunta: 'Jesús declaró que las Escrituras "dan testimonio de mí" (Juan 5:39) y Apocalipsis 19:10 afirma que el testimonio de Jesús es el espíritu de la profecía. ¿Cómo podemos saber si un mensaje o estudio profético realmente tiene a Cristo en el centro?',
+            versiculo: 'Juan 5:39; Apocalipsis 19:10',
+            pista: 'Destaque que la profecía genuina nunca gira en torno al miedo ni a especulaciones sensacionalistas, sino en revelar la gracia, el amor y la victoria de Jesucristo.'
         },
         {
             dia: 'Lunes',
-            categoria: 'Pentecostés',
-            pregunta: 'Cuando Pedro predicó en Pentecostés citó directamente a Joel 2 (Hechos 2:16-18). ¿Cómo demuestra el Pentecostés que la promesa de Joel comenzó allí pero apunta también hacia un cumplimiento pleno en el tiempo del fin?',
-            versiculo: 'Hechos 2:1-21',
-            pista: 'Conecte la lluvia temprana en Pentecostés con la lluvia tardía antes del regreso de Jesús: el mismo Espíritu que impulsó a la iglesia primitiva terminará la obra final.'
+            categoria: 'La profecía confirma la Biblia',
+            pregunta: 'En 2 Pedro 1:19-21 el apóstol llama a las Escrituras "la palabra profética más segura", comparándola con una antorcha en lugar oscuro. ¿De qué manera el don profético nos motiva a amar y estudiar aún más la Biblia?',
+            versiculo: '2 Pedro 1:19-21; 2 Timoteo 3:16-17',
+            pista: 'Enfatice la metáfora de la "luz menor" que guía hacia la "luz mayor": los escritos inspirados jamás sustituyen a la Biblia, sino que iluminan sus verdades.'
         },
         {
             dia: 'Martes',
-            categoria: 'Dones del Espíritu',
-            pregunta: 'Pablo enseña en Efesios 4:11-14 que Cristo dio profetas y otros dones a la iglesia hasta que todos lleguemos a la unidad de la fe. ¿Qué nos indica eso sobre la vigencia de los dones espirituales hoy?',
-            versiculo: 'Efesios 4:11-14; 1 Corintios 12:4-11',
-            pista: 'Enfatice que los dones nunca se dan para presumir ni dividir, sino para edificar el cuerpo de Cristo y protegernos de doctrinas engañosas.'
+            categoria: 'Detector divino de la verdad',
+            pregunta: 'Vivimos rodeados de voces, modas espirituales y engaños digitales. ¿Cómo funciona la regla de Isaías 8:20 ("¡A la ley y al testimonio!") como un detector confiable de la verdad hoy?',
+            versiculo: 'Isaías 8:20; 1 Juan 4:1',
+            pista: 'Anime a la clase a aplicar el hábito de los bereanos (Hechos 17:11): probar toda enseñanza, sermón o video a la luz directa de las Escrituras.'
         },
         {
             dia: 'Miércoles',
-            categoria: 'El remanente del tiempo del fin',
-            pregunta: 'Apocalipsis 12:17 describe al remanente con dos marcas inseparables: guardan los mandamientos de Dios y tienen el testimonio de Jesucristo (Apocalipsis 19:10). ¿Por qué necesitamos ambas características juntas?',
-            versiculo: 'Apocalipsis 12:17; 19:10',
-            pista: 'Explique que la obediencia sin relación viva con Jesús se vuelve legalismo, y el hablar de profecía sin fidelidad a la ley de Dios carece de fundamento bíblico.'
+            categoria: 'La profecía consuela al pueblo de Dios',
+            pregunta: 'Pablo enseña que quien profetiza habla "para edificación, exhortación y consolación" (1 Corintios 14:3). ¿Qué promesas bíblicas o proféticas te han traído paz en un momento de prueba o incertidumbre?',
+            versiculo: '1 Corintios 14:3; Romanos 15:4',
+            pista: 'Resalte que Dios no revela el futuro para paralizarnos de angustia, sino para asegurarnos que Él tiene el control y camina con nosotros.'
         },
         {
             dia: 'Jueves',
-            categoria: 'Manifestaciones modernas',
-            pregunta: 'En 1 Tesalonicenses 5:19-21 Pablo da tres consejos: no apaguéis al Espíritu, no menospreciéis las profecías, examinadlo todo y retened lo bueno. ¿Cómo aplicamos este equilibrio frente a reclamos proféticos modernos y al valorar el ministerio de Elena G. de White?',
-            versiculo: '1 Tesalonicenses 5:19-21; Isaías 8:20',
-            pista: 'Recuerde que la Biblia es siempre la regla suprema de fe y práctica: toda manifestación profética genuina coincide con las Escrituras y exalta a Jesús.'
+            categoria: 'Une el cuerpo de la iglesia en Cristo',
+            pregunta: 'Según Efesios 4:11-13, Cristo dio profetas y otros dones para perfeccionar a los santos "hasta que todos lleguemos a la unidad de la fe". ¿Cómo contribuye una comprensión sana de la Palabra profética a la unidad de IASD Belén?',
+            versiculo: 'Efesios 4:11-14',
+            pista: 'Recuerde que la unidad cristiana nace cuando todos escuchamos humildemente la misma voz de Cristo en Su Palabra y servimos juntos en la misión.'
         },
         {
             dia: 'Viernes',
             categoria: 'Para estudiar y meditar',
-            pregunta: 'Mirando toda la semana, ¿cómo nos ayuda el estudio de la Biblia junto con el consejo del Espíritu de Profecía a vivir con paz y sin temor frente a los eventos finales?',
-            versiculo: '2 Crónicas 20:20; Joel 2:32',
-            pista: 'Subraye que las revelaciones proféticas del fin no buscan asustarnos, sino darnos certeza del amor y la victoria final de Cristo.'
+            pregunta: 'Al mirar las cinco bendiciones de la semana —Cristo, la Biblia, la verdad, el consuelo y la unidad—, ¿cuál de ellas sientes que nuestra iglesia necesita compartir con más fuerza a la comunidad?',
+            versiculo: '2 Crónicas 20:20; 2 Pedro 1:19',
+            pista: 'Guíe el diálogo hacia acciones misioneras concretas para iniciar el nuevo año compartiendo esperanza con vecinos, amigos y familiares.'
         },
         {
             dia: 'Cierre y Decisión',
             categoria: 'Compromiso',
-            pregunta: '¿Qué paso práctico puedes dar esta semana para buscar diariamente la llenura del Espíritu Santo y profundizar en la Palabra de Dios con tu familia?',
-            versiculo: 'Joel 2:28-29; 1 Tesalonicenses 5:21',
-            pista: 'Cierre con una oración pidiendo al Señor el derramamiento de Su Espíritu sobre IASD Belén, discernimiento bíblico y preparación gozosa para Su pronto regreso.'
+            pregunta: '¿Qué decisión práctica tomarás para el próximo trimestre y el nuevo año respecto a tu estudio diario de la Biblia y tu participación en la Escuela Sabática?',
+            versiculo: '2 Timoteo 3:16-17; Apocalipsis 22:20',
+            pista: 'Cierre el trimestre con una oración de gratitud por la Palabra profética y pidiendo el Espíritu Santo para vivir preparados para la venida de Jesús.'
         }
     ];
 
@@ -71,7 +71,7 @@
     const NOTES_KEY = 'iasd_belen_es_apuntes_2026';
 
     const MSTATE = {
-        preguntas: FALLBACK_PREGUNTAS_L12.slice(),
+        preguntas: FALLBACK_PREGUNTAS_L13.slice(),
         qIndex: 0,
         showHint: false,
         prayers: [],
@@ -119,7 +119,7 @@
             <!-- 0. Resumen Pedagógico Dirigido al Maestro (con imágenes) -->
             <section class="es-section" id="resumenMaestro">
                 <div class="es-section-head">
-                    <span id="esResumenMaeKicker" class="es-kicker">Guía Rápida del Maestro · Lección 12</span>
+                    <span id="esResumenMaeKicker" class="es-kicker">Guía Rápida del Maestro · Lección 13</span>
                     <h2 class="es-section-title">Resumen Pedagógico para Dirigir la Clase</h2>
                     <p class="es-section-sub">Panorama visual diseñado exclusivamente para maestros: qué enfatizar, qué aclarar y cómo cerrar con un llamado práctico.</p>
                 </div>
@@ -127,9 +127,9 @@
                 <div class="es-maestro-brief-showcase">
                     <div class="es-maestro-brief-body">
                         <span class="es-maestro-brief-pill"><i class="fas fa-chalkboard-teacher"></i> Enfoque del Maestro</span>
-                        <h3 id="esResumenMaeTitulo">Cómo enseñar "Revelaciones proféticas del fin de los tiempos"</h3>
+                        <h3 id="esResumenMaeTitulo">Cómo enseñar "Bendiciones de la Palabra profética"</h3>
                         <p id="esResumenMaeTexto" class="es-maestro-brief-text">
-                            Objetivo de la clase: Mostrar con claridad bíblica que la manifestación del don profético en el tiempo del fin es el cumplimiento directo de la promesa de Joel 2:28-29, inaugurada en Pentecostés (Hechos 2) y confirmada en la identidad del pueblo remanente (Apocalipsis 12:17; 19:10).
+                            Objetivo de la clase: Cerrar el trimestre sobre El Don de Profecía guiando a los estudiantes a agradecer y apropiarse de las cinco grandes bendiciones de la Palabra profética (2 Timoteo 3:16-17; 2 Pedro 1:19): exalta a Cristo, confirma la Biblia, discierne la verdad, consuela al pueblo y une a la iglesia en misión.
                         </p>
                     </div>
                     <div class="es-maestro-brief-photo">
@@ -141,19 +141,19 @@
                 <div class="es-brief-grid">
                     <div class="es-brief-card">
                         <h4><i class="fas fa-bullseye" style="color:var(--gold);"></i> Objetivo Central</h4>
-                        <p>Mostrar que Dios prometió derramar Su Espíritu y el don profético en los últimos días (Joel 2:28-29) para guiar y sostener a Su iglesia.</p>
+                        <p>Celebrar las bendiciones prácticas de la Palabra profética (2 Tim. 3:16-17): nos acerca a Cristo y nos equipa para toda buena obra.</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-bible" style="color:var(--blue-accent);"></i> Énfasis Teológico</h4>
-                        <p>Conectar Joel 2, Pentecostés (Hechos 2), los dones de Efesios 4:11-14 y las dos señales del remanente en Apocalipsis 12:17 y 19:10.</p>
+                        <p>Recorrer los 5 ejes semanales: exaltación de Cristo (Jn. 5:39), confirmación bíblica (2 Ped. 1:19), verdad (Isa. 8:20), consuelo (1 Cor. 14:3) y unidad (Ef. 4:11-13).</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-exclamation-circle" style="color:#d97706;"></i> Punto a Aclarar</h4>
-                        <p>Evitar dos extremos: rechazar el don profético o aceptar cualquier mensaje sin probarlo con la Biblia (1 Tesalonicenses 5:19-21).</p>
+                        <p>Recordar que la profecía genuina jamás sustituye a la Biblia ni produce temor, sino paz, discernimiento y amor a Jesús.</p>
                     </div>
                     <div class="es-brief-card">
                         <h4><i class="fas fa-praying-hands" style="color:#16a34a;"></i> Llamado Final</h4>
-                        <p>Invitar a cada alumno a pedir la llenura del Espíritu Santo y vivir en gozosa preparación para el regreso de Jesús.</p>
+                        <p>Invitar a cada estudiante a renovar su pacto diario de estudio bíblico al cerrar el trimestre e iniciar el nuevo año en misión.</p>
                     </div>
                 </div>
             </section>
@@ -167,28 +167,28 @@
                 </div>
 
                 <div class="es-maestro-res-grid">
-                    <a id="esLinkFolletoPorDias" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-12.pdf" class="es-mres-card es-mres-featured">
+                    <a id="esLinkFolletoPorDias" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-13.pdf" class="es-mres-card es-mres-featured">
                         <div class="es-mres-icon"><i class="fas fa-book-open"></i></div>
-                        <span id="esDiasPdfPill" class="es-mres-pill">Estudio Diario · Lección 12</span>
+                        <span id="esDiasPdfPill" class="es-mres-pill">Estudio Diario · Lección 13</span>
                         <h3>Folleto de la Lección por Días (Sábado a Viernes)</h3>
-                        <p>Texto oficial completo día por día de la Lección 12 (Sábado 12 dic a Viernes 18 dic) listo para repasar y enseñar.</p>
-                        <span class="es-mres-cta">Leer Lección 12 por Días <i class="fas fa-book-open"></i></span>
+                        <p>Texto oficial completo día por día de la Lección 13 (Sábado 19 dic a Viernes 25 dic) listo para repasar y enseñar.</p>
+                        <span class="es-mres-cta">Leer Lección 13 por Días <i class="fas fa-book-open"></i></span>
                     </a>
 
-                    <a id="esLinkFolletoMaestro" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/12-comentarios-del-maestro_es.pdf" class="es-mres-card">
+                    <a id="esLinkFolletoMaestro" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/13-comentarios-del-maestro_es.pdf" class="es-mres-card">
                         <div class="es-mres-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                        <span id="esMaePdfPill" class="es-mres-pill">Guía Didáctica · Lección 12</span>
+                        <span id="esMaePdfPill" class="es-mres-pill">Guía Didáctica · Lección 13</span>
                         <h3>Comentarios del Maestro</h3>
                         <p>Parte I: Panorama General, Parte II: Comentario profundo y Parte III: Aplicación a la vida para dirigir la clase del sábado.</p>
-                        <span class="es-mres-cta">Leer Comentarios (Lección 12) <i class="fas fa-book-open"></i></span>
+                        <span class="es-mres-cta">Leer Comentarios (Lección 13) <i class="fas fa-book-open"></i></span>
                     </a>
 
-                    <a id="esLinkNotasEgw" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/12%20Lecci%C3%B3n%2012_%20Revelaciones%20prof%C3%A9ticas%20del%20fin%20de%20.pdf" class="es-mres-card">
+                    <a id="esLinkNotasEgw" href="https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/13%20Lecci%C3%B3n%2013_%20Bendiciones%20de%20la%20palabra%20prof%C3%A9tica.pdf" class="es-mres-card">
                         <div class="es-mres-icon"><i class="fas fa-feather-alt"></i></div>
-                        <span id="esEgwPdfPill" class="es-mres-pill">Espíritu de Profecía · Lección 12</span>
+                        <span id="esEgwPdfPill" class="es-mres-pill">Espíritu de Profecía · Lección 13</span>
                         <h3>Notas de Elena G. de White</h3>
-                        <p>Citas inspiradas día por día seleccionadas específicamente para la Lección 12 (Revelaciones proféticas del fin de los tiempos).</p>
-                        <span class="es-mres-cta">Leer PDF de Notas (Lección 12) <i class="fas fa-book-open"></i></span>
+                        <p>Citas inspiradas día por día seleccionadas específicamente para la Lección 13 (Bendiciones de la Palabra profética).</p>
+                        <span class="es-mres-cta">Leer PDF de Notas (Lección 13) <i class="fas fa-book-open"></i></span>
                     </a>
 
                     <div class="es-mres-card es-mres-live">
@@ -206,7 +206,7 @@
             <!-- 2. Banco Interactivo de Preguntas de la Lección (#2) -->
             <section class="es-section" id="bancoPreguntasMaestro">
                 <div class="es-section-head">
-                    <span id="esQBankKicker" class="es-kicker">Dinámica Participativa · Lección 12</span>
+                    <span id="esQBankKicker" class="es-kicker">Dinámica Participativa · Lección 13</span>
                     <h2 class="es-section-title">Banco de Preguntas para Dirigir la Clase</h2>
                     <p class="es-section-sub">Preguntas diseñadas para despertar el diálogo bíblico en jóvenes y adultos. Usa el botón para pasar a la siguiente.</p>
                 </div>
@@ -223,7 +223,7 @@
                     <div id="esQText" class="es-q-question"></div>
 
                     <div class="es-q-meta-row">
-                        <span id="esQVerse" class="es-q-verse"><i class="fas fa-bible"></i> Joel 2:28-29</span>
+                        <span id="esQVerse" class="es-q-verse"><i class="fas fa-bible"></i> 2 Timoteo 3:16-17</span>
                         <button type="button" id="esBtnToggleHint" class="es-q-hint-toggle">
                             <i class="far fa-lightbulb"></i> Ver pista pedagógica
                         </button>
@@ -286,7 +286,7 @@
             <div class="es-fs-topbar">
                 <div class="es-fs-brand">
                     <i class="fas fa-chalkboard-teacher" style="color:var(--gold-light);"></i>
-                    <span id="esFsLessonTitle">Modo Dar Clase · Lección 12</span>
+                    <span id="esFsLessonTitle">Modo Dar Clase · Lección 13</span>
                 </div>
                 <div class="es-fs-tools">
                     <button type="button" id="esFsFontDown" class="es-fs-tool-btn" title="Reducir letra">A-</button>
@@ -303,7 +303,7 @@
             <div class="es-fs-body">
                 <div class="es-fs-main-col">
                     <div class="es-fs-card es-fs-verse-banner">
-                        <span class="es-fs-label"><i class="fas fa-bible"></i> Versículo de Memoria · <strong id="esFsVerseCita">Joel 2:28-29</strong></span>
+                        <span class="es-fs-label"><i class="fas fa-bible"></i> Versículo de Memoria · <strong id="esFsVerseCita">2 Timoteo 3:16-17</strong></span>
                         <p id="esFsVerseText" class="es-fs-verse-text"></p>
                     </div>
 
@@ -352,7 +352,7 @@
     }
 
     function renderCurrentQuestion() {
-        const list = MSTATE.preguntas.length > 0 ? MSTATE.preguntas : FALLBACK_PREGUNTAS_L12;
+        const list = MSTATE.preguntas.length > 0 ? MSTATE.preguntas : FALLBACK_PREGUNTAS_L13;
         if (MSTATE.qIndex < 0) MSTATE.qIndex = list.length - 1;
         if (MSTATE.qIndex >= list.length) MSTATE.qIndex = 0;
 
@@ -477,8 +477,8 @@
         const timerEl = document.getElementById('esFsTimerDisplay');
         const mainTimer = document.getElementById('esTimerDisplay');
 
-        if (titleEl) titleEl.textContent = `Lección ${s.numero_leccion || 12}: ${s.titulo_leccion || 'Revelaciones proféticas del fin de los tiempos'}`;
-        if (citaEl) citaEl.textContent = s.versiculo_cita || 'Joel 2:28-29';
+        if (titleEl) titleEl.textContent = `Lección ${s.numero_leccion || 13}: ${s.titulo_leccion || 'Bendiciones de la Palabra profética'}`;
+        if (citaEl) citaEl.textContent = s.versiculo_cita || '2 Timoteo 3:16-17';
         if (verseEl) verseEl.textContent = `“${s.versiculo_texto || ''}”`;
         if (timerEl && mainTimer) timerEl.textContent = mainTimer.textContent;
         if (notesEl) {
@@ -512,7 +512,7 @@
 
     function syncSemanaToMaestro(semana) {
         if (!semana) return;
-        const lec = semana.numero_leccion || 12;
+        const lec = semana.numero_leccion || 13;
         const linkDias = document.getElementById('esLinkFolletoPorDias');
         const linkMae = document.getElementById('esLinkFolletoMaestro');
         const linkEgw = document.getElementById('esLinkNotasEgw');
@@ -539,7 +539,7 @@
             MSTATE.preguntas = semana.preguntas_maestro.slice();
             MSTATE.qIndex = 0;
         } else {
-            MSTATE.preguntas = FALLBACK_PREGUNTAS_L12.slice();
+            MSTATE.preguntas = FALLBACK_PREGUNTAS_L13.slice();
             MSTATE.qIndex = 0;
         }
         renderCurrentQuestion();
@@ -561,7 +561,7 @@
             linkDias.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    const lec = getSemana().numero_leccion || 12;
+                    const lec = getSemana().numero_leccion || 13;
                     window.ESCUELA_SABATICA.openPdf(linkDias.href, `Folleto de la Lección por Días · Lección ${lec}`);
                 }
             });
@@ -570,7 +570,7 @@
             linkMae.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    const lec = getSemana().numero_leccion || 12;
+                    const lec = getSemana().numero_leccion || 13;
                     window.ESCUELA_SABATICA.openPdf(linkMae.href, `Comentarios del Maestro · Lección ${lec}`);
                 }
             });
@@ -579,7 +579,7 @@
             linkEgw.addEventListener('click', (e) => {
                 if (window.ESCUELA_SABATICA && typeof window.ESCUELA_SABATICA.openPdf === 'function') {
                     e.preventDefault();
-                    const lec = getSemana().numero_leccion || 12;
+                    const lec = getSemana().numero_leccion || 13;
                     window.ESCUELA_SABATICA.openPdf(linkEgw.href, `Notas de Elena G. de White · Lección ${lec}`);
                 }
             });
