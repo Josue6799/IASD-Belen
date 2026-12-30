@@ -25,28 +25,28 @@
         resumen_maestro: 'Objetivo de la clase: Sentar bases bíblicas sólidas al comenzar el trimestre «Grandes profecías apocalípticas» (Daniel 2:27-28), ayudando a la clase a comprender por qué el método historicista, la interpretación bíblica de los símbolos y el enfoque cristocéntrico nos protegen de la especulación y fortalecen nuestra esperanza. Enfoque pedagógico: Recorra con la clase los cinco fundamentos de la semana —la visión panorámica de la historia (Daniel 2), el método interpretativo de Jesús (Mateo 24:15), las claves bíblicas para descifrar símbolos (Daniel 7:17; Apocalipsis 17:15), la perspectiva de Pablo sobre la profecía (2 Tesalonicenses 2) y la centralidad absoluta de Cristo (Apocalipsis 1:1-3; Lucas 24:27)—. Punto clave a aclarar: Ayude a la clase a distinguir con claridad el método historicista de los enfoques preterista y futurista, mostrando que solo la Biblia debe interpretar sus propios símbolos. Cierre y llamado: Invite a cada alumno a iniciar el año 2027 estudiando Daniel y Apocalipsis con oración, paz y los ojos puestos en Jesucristo.',
         videos: [
             {
+                id: 'whZ-Dg1x7ac',
+                titulo: '1. La Interpretación de las Profecías Apocalípticas — Grandes Profecías Apocalípticas',
+                canal: 'Escuela Sabática SUMtv',
+                descripcion: 'Repaso completo de SUMtv Latino sobre el método historicista, los símbolos bíblicos y la centralidad de Cristo en la Lección 1.'
+            },
+            {
+                id: 'EsuCv2kwTDE',
+                titulo: 'La Interpretación de las Profecías Apocalípticas — Lección 1',
+                canal: 'Alejandro Bullón',
+                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón para comenzar el 1° Trimestre 2027 con fe y esperanza.'
+            },
+            {
                 id: 'EimJtdDHdb8',
                 titulo: 'Escuela Sabática · Lección 1: La Interpretación de las Profecías Apocalípticas',
                 canal: 'La Voz de la Esperanza',
                 descripcion: 'Recorrido completo día por día de la Lección 1 sobre cómo interpretar fielmente las profecías de Daniel y Apocalipsis.'
             },
             {
-                id: 'tDGQDax0suA',
-                titulo: 'Escuela Sabática Viva · Lección 01: La interpretación de las profecías apocalípticas',
-                canal: 'HopeMedia.es',
-                descripcion: 'Panel bíblico ameno y profundo sobre el método historicista, los símbolos proféticos y la centralidad de Cristo.'
-            },
-            {
-                id: '2iEHnBEJWxY',
-                titulo: 'Lección 1: La interpretación de las profecías apocalípticas · Escuela Sabática 2027',
-                canal: 'Universidad Adventista del Plata',
-                descripcion: 'Estudio teológico claro y práctico para comenzar el 1° Trimestre 2027 con herramientas sólidas.'
-            },
-            {
-                id: 'pYjsES5Mlw4',
-                titulo: 'La interpretación de las profecías apocalípticas · Lección 1 (2 de enero de 2027)',
-                canal: 'Escuela Sabática 2000',
-                descripcion: 'Repaso estructurado para preparar la clase del sábado con los textos clave de la semana.'
+                id: 'DkM4_TK8zsA',
+                titulo: 'Escuela Sabática Práctica · Lección #01: La interpretación de las profecías apocalípticas',
+                canal: 'Esperanza TV',
+                descripcion: 'Panel de estudio práctico con aplicaciones para jóvenes y adultos en el inicio del 1° Trimestre 2027.'
             }
         ],
         preguntas_maestro: []
