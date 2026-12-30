@@ -1,99 +1,99 @@
 /**
  * Escuela Sabática · Textos Clave de la Semana + Mini-Quiz Interactivo | IASD Belén
- * Lección 13 · 4° Trimestre 2026: Bendiciones de la Palabra profética
+ * Lección 1 · 1° Trimestre 2027: La interpretación de las profecías apocalípticas
  * 100% autónomo en el navegador (cero modificaciones a la base de datos).
  */
 (function () {
     'use strict';
 
-    const TEXTOS_SEMANA_L13 = [
+    const TEXTOS_SEMANA_L01 = [
         {
-            cita: '2 Timoteo 3:16-17',
-            tema: 'Versículo de memoria · Toda la Escritura es inspirada',
-            texto: 'Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.'
+            cita: 'Daniel 2:27-28',
+            tema: 'Versículo de memoria · Dios revela los misterios',
+            texto: 'El misterio que el rey demanda, ni sabios, ni astrólogos, ni magos, ni adivinos lo pueden revelar al rey. Pero hay un Dios en los cielos, el cual revela los misterios, y él ha hecho saber al rey Nabucodonosor lo que ha de acontecer en los postreros días.'
         },
         {
-            cita: '2 Pedro 1:19-21',
-            tema: 'La palabra profética más segura · Confirma la Biblia',
-            texto: 'Tenemos también la palabra profética más segura, a la cual hacéis bien en estar atentos como a una antorcha que alumbra en lugar oscuro, hasta que el día esclarezca y el lucero de la mañana salga en vuestros corazones.'
+            cita: 'Mateo 24:15',
+            tema: 'El método de interpretación empleado por Jesús',
+            texto: 'Por tanto, cuando veáis en el lugar santo la abominación desoladora de que habló el profeta Daniel (el que lee, entienda).'
         },
         {
-            cita: 'Juan 5:39',
-            tema: 'La profecía exalta a Cristo',
-            texto: 'Escudriñad las Escrituras; porque a vosotros os parece que en ellas tenéis la vida eterna; y ellas son las que dan testimonio de mí.'
+            cita: 'Daniel 7:17',
+            tema: 'La Biblia interpreta sus propios símbolos',
+            texto: 'Estas cuatro grandes bestias son cuatro reyes que se levantarán en la tierra.'
         },
         {
-            cita: 'Isaías 8:20',
-            tema: 'Detector divino de la verdad',
-            texto: '¡A la ley y al testimonio! Si no dijeren conforme a esto, es porque no les ha amanecido.'
+            cita: '2 Tesalonicenses 2:3-4',
+            tema: 'La opinión de Pablo acerca de la profecía',
+            texto: 'Nadie os engañe en ninguna manera; porque no vendrá sin que antes venga la apostasía, y se manifieste el hombre de pecado, el hijo de perdición.'
         },
         {
-            cita: '1 Corintios 14:3',
-            tema: 'La profecía consuela y edifica al pueblo de Dios',
-            texto: 'Pero el que profetiza habla a los hombres para edificación, exhortación y consolación.'
+            cita: 'Apocalipsis 1:1, 3',
+            tema: 'La interpretación centrada en Cristo',
+            texto: 'La revelación de Jesucristo, que Dios le dio, para manifestar a sus siervos las cosas que deben suceder pronto... Bienaventurado el que lee, y los que oyen las palabras de esta profecía.'
         },
         {
-            cita: 'Efesios 4:11-13',
-            tema: 'La profecía une el cuerpo de la iglesia en Cristo',
-            texto: 'Y él mismo constituyó a unos, apóstoles; a otros, profetas; a otros, evangelistas; a otros, pastores y maestros, a fin de perfeccionar a los santos para la obra del ministerio, para la edificación del cuerpo de Cristo, hasta que todos lleguemos a la unidad de la fe.'
+            cita: 'Lucas 24:27',
+            tema: 'Toda la Escritura señala a Jesús',
+            texto: 'Y comenzando desde Moisés, y siguiendo por todos los profetas, les declaraba en todas las Escrituras lo que de él decían.'
         }
     ];
 
-    const QUIZ_L13 = [
+    const QUIZ_L01 = [
         {
-            pregunta: 'Según 2 Timoteo 3:16-17, ¿para qué es útil toda la Escritura inspirada por Dios?',
+            pregunta: 'Según Daniel 2:27-28, ¿quién es el único que puede revelar verdaderamente los misterios del futuro?',
             opciones: [
-                'Únicamente para conocer datos históricos antiguos',
-                'Para enseñar, redargüir, corregir e instruir en justicia, preparándonos para toda buena obra',
-                'Solo para los teólogos y dirigentes de la iglesia',
-                'Para reemplazar la oración y el servicio al prójimo'
+                'Los sabios, astrólogos y adivinos de Babilonia',
+                'El Dios de los cielos, quien conduce la historia humana',
+                'Los cálculos políticos de los emperadores antiguos',
+                'Las tradiciones filosóficas de cada época'
             ],
             correcta: 1,
-            explicacion: '2 Timoteo 3:16-17 muestra el propósito práctico y transformador de la Palabra inspirada: formar nuestro carácter y capacitarnos para toda buena obra.'
+            explicacion: 'Daniel dejó claro ante Nabucodonosor que la profecía no proviene de ingenio humano, sino del Dios vivo que revela los misterios y gobierna la historia.'
         },
         {
-            pregunta: '¿Cuál es el propósito central de la profecía genuina según Juan 5:39 y Apocalipsis 19:10?',
+            pregunta: '¿Qué enseña el método historicista de interpretación de las profecías apocalípticas?',
             opciones: [
-                'Llamar la atención sobre el profeta que habla',
-                'Satisfacer la curiosidad sobre fechas exactas',
-                'Exaltar a Jesucristo y dar testimonio de Su obra salvadora',
-                'Crear divisiones entre diferentes iglesias'
+                'Que todas las profecías de Daniel ya se cumplieron antes de Cristo',
+                'Que las profecías solo se cumplirán en los últimos siete años de la tierra',
+                'Que las profecías trazan una línea continua desde el tiempo del profeta hasta el reino eterno de Dios',
+                'Que los símbolos bíblicos son solo cuentos poéticos sin historia real'
             ],
             correcta: 2,
-            explicacion: 'Toda palabra profética verdadera apunta a Jesús como el centro de la salvación: "el testimonio de Jesús es el espíritu de la profecía" (Apocalipsis 19:10).'
+            explicacion: 'El enfoque historicista —respaldado por el propio libro de Daniel, Jesús y Pablo— muestra cómo los reinos y eventos se desarrollan secuencialmente hasta la segunda venida de Cristo.'
         },
         {
-            pregunta: '¿Cómo describe 2 Pedro 1:19 la función de la "palabra profética más segura" en medio de un mundo confuso?',
+            pregunta: '¿Cuál es la regla fundamental para interpretar correctamente los símbolos de Daniel y Apocalipsis (bestias, cuernos, aguas)?',
             opciones: [
-                'Como un misterio imposible de entender',
-                'Como una antorcha que alumbra en lugar oscuro hasta que el día esclarezca',
-                'Como un mensaje temporal que ya no aplica hoy',
-                'Como una opinión humana sujeta a cambios culturales'
+                'Usar la imaginación personal o las noticias del día sin contexto bíblico',
+                'Dejar que la propia Biblia sea su intérprete, buscando el significado en las Escrituras',
+                'Evitar leer los símbolos porque nadie puede entenderlos',
+                'Aplicar únicamente el significado literal de los animales'
             ],
             correcta: 1,
-            explicacion: 'La Palabra profética es una antorcha fiel que ilumina nuestro camino espiritual en medio de las tinieblas hasta el glorioso regreso de Cristo.'
+            explicacion: 'La Escritura misma explica sus símbolos: por ejemplo, las bestias representan reinos (Daniel 7:17, 23) y las aguas representan pueblos y naciones (Apocalipsis 17:15).'
         },
         {
-            pregunta: 'Según 1 Corintios 14:3, ¿qué tres bendiciones trae el don de profecía a la congregación?',
+            pregunta: 'En Mateo 24:15, ¿cómo validó Jesús el estudio del libro de Daniel?',
             opciones: [
-                'Temor, confusión y desánimo',
-                'Edificación, exhortación y consolación',
-                'Riqueza material, fama y poder político',
-                'Competencia, orgullo y aislamiento'
+                'Dijo que Daniel solo aplicaba al pasado y ya no debía leerse',
+                'Citó al profeta Daniel y animó a sus seguidores: "el que lee, entienda"',
+                'Prohibió relacionar Daniel con los eventos del fin',
+                'Reemplazó las profecías de Daniel por parábolas sin cumplimiento histórico'
             ],
             correcta: 1,
-            explicacion: 'Pablo enseña que el propósito pastoral de la profecía es edificar la fe, animar a la obediencia y consolar al pueblo de Dios en sus pruebas.'
+            explicacion: 'Jesús confirmó la vigencia profética del libro de Daniel y llamó a sus discípulos a estudiarlo con atención y discernimiento.'
         },
         {
-            pregunta: 'De acuerdo con Efesios 4:11-13, ¿cómo contribuye el don profético a la vida de la iglesia?',
+            pregunta: '¿Cuál es el centro absoluto de toda profecía apocalíptica según Apocalipsis 1:1 y Lucas 24:27?',
             opciones: [
-                'Reemplazando la necesidad de estudiar la Biblia',
-                'Promoviendo la unidad de la fe y la madurez espiritual del cuerpo de Cristo',
-                'Separando a los jóvenes de los adultos',
-                'Limitando la misión solo a un país'
+                'Infudir miedo y ansiedad por el fin del mundo',
+                'Predecir fechas exactas para satisfacer la curiosidad',
+                'Revelar a Jesucristo, Su obra redentora, Su intercesión y Su glorioso regreso',
+                'Exaltar a los imperios terrenales de la historia'
             ],
-            correcta: 1,
-            explicacion: 'Cristo concedió profetas y demás dones espirituales para perfeccionar a los santos y llevar a toda la iglesia a la unidad de la fe y al conocimiento del Hijo de Dios.'
+            correcta: 2,
+            explicacion: 'El Apocalipsis comienza declarando que es "la revelación de Jesucristo": toda profecía genuina fortalece nuestra fe en Jesús y en Su triunfo final.'
         }
     ];
 
@@ -126,7 +126,7 @@
                 </div>
 
                 <div class="es-textos-grid">
-                    ${TEXTOS_SEMANA_L13.map((t, idx) => `
+                    ${TEXTOS_SEMANA_L01.map((t, idx) => `
                         <article class="es-texto-card">
                             <div class="es-texto-top">
                                 <span class="es-texto-cita"><i class="fas fa-bible"></i> ${esc(t.cita)}</span>
@@ -149,7 +149,7 @@
 
         mount.querySelectorAll('[data-copy-v]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const item = TEXTOS_SEMANA_L13[parseInt(btn.getAttribute('data-copy-v'), 10)];
+                const item = TEXTOS_SEMANA_L01[parseInt(btn.getAttribute('data-copy-v'), 10)];
                 if (!item) return;
                 const payload = `📖 ${item.cita}\n“${item.texto}”`;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -164,7 +164,7 @@
 
         mount.querySelectorAll('[data-wa-v]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const item = TEXTOS_SEMANA_L13[parseInt(btn.getAttribute('data-wa-v'), 10)];
+                const item = TEXTOS_SEMANA_L01[parseInt(btn.getAttribute('data-wa-v'), 10)];
                 if (!item) return;
                 const msg = `📖 *${item.cita}*\n“${item.texto}”\n\n✨ Escuela Sabática · IASD Belén: ${window.location.href.split('#')[0]}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -193,15 +193,15 @@
         if (!body) return;
 
         if (QSTATE.finished) {
-            const total = QUIZ_L13.length;
+            const total = QUIZ_L01.length;
             let titulo = '¡Buen repaso!';
-            let sub = 'Sigue atesorando las bendiciones de la Palabra profética cada día (2 Timoteo 3:16-17).';
+            let sub = 'Sigue estudiando las profecías con Cristo en el centro (Daniel 2:27-28).';
             if (QSTATE.score === total) {
                 titulo = '¡Puntaje Perfecto! 🏆';
-                sub = '¡Excelente dominio de la Lección 13! Estás súper listo para el cierre del trimestre.';
+                sub = '¡Excelente inicio del 1° Trimestre 2027! Estás súper listo para el repaso del sábado.';
             } else if (QSTATE.score >= 4) {
                 titulo = '¡Muy Bien Hecho! ✨';
-                sub = 'Se nota que estudiaste con dedicación esta semana.';
+                sub = 'Se nota que estudiaste con dedicación esta primera semana.';
             }
 
             body.innerHTML = `
@@ -229,18 +229,18 @@
             });
 
             document.getElementById('esQuizShareWaBtn').addEventListener('click', () => {
-                const msg = `🏆 Saqué *${QSTATE.score}/${total}* en el Mini-Quiz de la *Lección 13 (Bendiciones de la Palabra profética)* de Escuela Sabática · IASD Belén!\n\n¿Cuánto sacas tú? Pruébalo aquí:\n👉 ${window.location.href.split('#')[0]}#miniQuizLeccion`;
+                const msg = `🏆 Saqué *${QSTATE.score}/${total}* en el Mini-Quiz de la *Lección 1 (La interpretación de las profecías apocalípticas)* · 1° Trimestre 2027 · IASD Belén!\n\n¿Cuánto sacas tú? Pruébalo aquí:\n👉 ${window.location.href.split('#')[0]}#miniQuizLeccion`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
             });
             return;
         }
 
-        const q = QUIZ_L13[QSTATE.index];
-        const pct = Math.round(((QSTATE.index) / QUIZ_L13.length) * 100);
+        const q = QUIZ_L01[QSTATE.index];
+        const pct = Math.round(((QSTATE.index) / QUIZ_L01.length) * 100);
 
         body.innerHTML = `
             <div class="es-quiz-top">
-                <span class="es-q-tag-dia">Pregunta ${QSTATE.index + 1} de ${QUIZ_L13.length}</span>
+                <span class="es-q-tag-dia">Pregunta ${QSTATE.index + 1} de ${QUIZ_L01.length}</span>
                 <span class="es-q-counter">Aciertos: ${QSTATE.score}</span>
             </div>
             <div class="es-progress-bar-wrap" style="margin-bottom:1.1rem;">
@@ -258,7 +258,7 @@
             <div id="esQuizFeedback" class="es-quiz-feedback" style="display:none;"></div>
             <div id="esQuizNextWrap" style="display:none; margin-top:1rem; justify-content:flex-end;">
                 <button type="button" id="esQuizNextBtn" class="es-btn-gold" style="padding:0.68rem 1.4rem; font-size:0.86rem;">
-                    ${QSTATE.index + 1 < QUIZ_L13.length ? 'Siguiente pregunta <i class="fas fa-arrow-right"></i>' : 'Ver mi puntaje <i class="fas fa-trophy"></i>'}
+                    ${QSTATE.index + 1 < QUIZ_L01.length ? 'Siguiente pregunta <i class="fas fa-arrow-right"></i>' : 'Ver mi puntaje <i class="fas fa-trophy"></i>'}
                 </button>
             </div>
         `;
@@ -294,7 +294,7 @@
         if (nextBtn) {
             nextBtn.addEventListener('click', () => {
                 QSTATE.answered = false;
-                if (QSTATE.index + 1 < QUIZ_L13.length) {
+                if (QSTATE.index + 1 < QUIZ_L01.length) {
                     QSTATE.index++;
                 } else {
                     QSTATE.finished = true;

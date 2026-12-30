@@ -10,43 +10,43 @@
     const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qZnB6bHZheWpmenpxdHF5ZGd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2NDIzOTYsImV4cCI6MjEwMDIxODM5Nn0.iLCgGBZPP0Zv0cU3xpbNq1rdb9C4AbBKyXV8Mr665NE';
 
     const FALLBACK_SEMANA = {
-        trimestre: '4° Trimestre 2026',
-        tema_trimestre: 'El Don de Profecía',
-        numero_leccion: 13,
-        titulo_leccion: 'Bendiciones de la Palabra profética',
-        fecha_semana: '4° Trimestre 2026 · Lección 13 (19–26 dic)',
-        versiculo_cita: '2 Timoteo 3:16-17',
-        versiculo_texto: 'Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.',
-        pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-13.pdf',
-        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/4to2026/13-comentarios-del-maestro_es.pdf',
-        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/4to2026/13%20Lecci%C3%B3n%2013_%20Bendiciones%20de%20la%20palabra%20prof%C3%A9tica.pdf',
+        trimestre: '1° Trimestre 2027',
+        tema_trimestre: 'Grandes profecías apocalípticas',
+        numero_leccion: 1,
+        titulo_leccion: 'La interpretación de las profecías apocalípticas',
+        fecha_semana: '1° Trimestre 2027 · Lección 1 (26 dic – 2 ene)',
+        versiculo_cita: 'Daniel 2:27-28',
+        versiculo_texto: 'El misterio que el rey demanda, ni sabios, ni astrólogos, ni magos, ni adivinos lo pueden revelar al rey. Pero hay un Dios en los cielos, el cual revela los misterios, y él ha hecho saber al rey Nabucodonosor lo que ha de acontecer en los postreros días.',
+        pdf_adultos_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/1er2027/Leccion%2001%20Primer%20Trimestre%202027.pdf',
+        pdf_maestros_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/Maestros/1er2027/01%20-%20La%20interpretaci%C3%B3n%20de%20las%20profec%C3%ADas%20apocal%C3%ADpticas.pdf',
+        notas_egw_url: 'https://files.recursos-biblicos.com/Escuela%20Sabatica/NotasElena/1er2027/01%20-%20La%20interpretaci%C3%B3n%20de%20las%20profec%C3%ADas%20apocal%C3%ADpticas.pdf',
         audio_url: '',
-        resumen_estudiante: 'Al cerrar el trimestre sobre El Don de Profecía, descubrimos las abundantes bendiciones que Dios derrama sobre Su iglesia a través de la Palabra profética (2 Timoteo 3:16-17; 2 Pedro 1:19). Toda profecía genuina exalta a Jesucristo como el centro de nuestra salvación, confirma y nos conduce de regreso a la autoridad suprema de la Biblia, actúa como un detector divino que nos protege del engaño, brinda consuelo y esperanza en tiempos de prueba, y une al cuerpo de Cristo en verdad y misión.',
-        resumen_maestro: 'Objetivo de la clase: Cerrar el trimestre sobre El Don de Profecía guiando a los estudiantes a agradecer y apropiarse de las cinco grandes bendiciones de la Palabra profética (2 Timoteo 3:16-17; 2 Pedro 1:19): exalta a Cristo, confirma la Biblia, discierne la verdad frente al engaño, consuela al pueblo en sus pruebas y une a la iglesia en misión. Enfoque pedagógico: Recorra los cinco ejes de domingo a jueves —Juan 5:39, 2 Pedro 1:19-21, Isaías 8:20, 1 Corintios 14:3 y Efesios 4:11-13— invitando a los hermanos a compartir testimonios de cómo la Palabra y el Espíritu de Profecía han fortalecido su caminar con Jesús. Punto clave a aclarar: Recuerde con claridad que las bendiciones del don profético nunca reemplazan la Biblia ni generan miedo, sino que nos acercan a Cristo y edifican la unidad de la iglesia. Cierre y llamado: Invite a la clase a renovar su compromiso diario de leer la Biblia con oración y a compartir con gozo la esperanza del pronto regreso de Jesús.',
+        resumen_estudiante: 'Iniciamos el nuevo trimestre «Grandes profecías apocalípticas» aprendiendo cómo leer correctamente los libros de Daniel y Apocalipsis (Daniel 2:27-28). Las profecías apocalípticas no se dieron para infundir temor ni alimentar especulaciones, sino para revelar que hay un Dios en los cielos que conduce la historia humana hacia Su reino eterno. Siguiendo el método historicista —usado por Jesús y por el apóstol Pablo— dejamos que la Biblia sea su propio intérprete de los símbolos y descubrimos que toda profecía tiene un centro glorioso: Jesucristo, nuestro Salvador y Rey venidero.',
+        resumen_maestro: 'Objetivo de la clase: Sentar bases bíblicas sólidas al comenzar el trimestre «Grandes profecías apocalípticas» (Daniel 2:27-28), ayudando a la clase a comprender por qué el método historicista, la interpretación bíblica de los símbolos y el enfoque cristocéntrico nos protegen de la especulación y fortalecen nuestra esperanza. Enfoque pedagógico: Recorra con la clase los cinco fundamentos de la semana —la visión panorámica de la historia (Daniel 2), el método interpretativo de Jesús (Mateo 24:15), las claves bíblicas para descifrar símbolos (Daniel 7:17; Apocalipsis 17:15), la perspectiva de Pablo sobre la profecía (2 Tesalonicenses 2) y la centralidad absoluta de Cristo (Apocalipsis 1:1-3; Lucas 24:27)—. Punto clave a aclarar: Ayude a la clase a distinguir con claridad el método historicista de los enfoques preterista y futurista, mostrando que solo la Biblia debe interpretar sus propios símbolos. Cierre y llamado: Invite a cada alumno a iniciar el año 2027 estudiando Daniel y Apocalipsis con oración, paz y los ojos puestos en Jesucristo.',
         videos: [
             {
-                id: 'FS9qIP_2yEk',
-                titulo: 'Bendiciones de la Palabra Profética — Lección 13',
-                canal: 'Alejandro Bullón',
-                descripcion: 'Reflexión clara y práctica del pastor Alejandro Bullón sobre cómo la Palabra profética exalta a Cristo y bendice nuestra vida diaria.'
+                id: 'EimJtdDHdb8',
+                titulo: 'Escuela Sabática · Lección 1: La Interpretación de las Profecías Apocalípticas',
+                canal: 'La Voz de la Esperanza',
+                descripcion: 'Recorrido completo día por día de la Lección 1 sobre cómo interpretar fielmente las profecías de Daniel y Apocalipsis.'
             },
             {
-                id: 'MCiy_Olg4zA',
-                titulo: 'Estudio de Escuela Sabática · Lec. 13: «Bendiciones de la palabra profética»',
-                canal: 'IADPA TV',
-                descripcion: 'Repaso oficial de la División Interamericana para cerrar el estudio del 4° Trimestre 2026 sobre El Don de Profecía.'
+                id: 'tDGQDax0suA',
+                titulo: 'Escuela Sabática Viva · Lección 01: La interpretación de las profecías apocalípticas',
+                canal: 'HopeMedia.es',
+                descripcion: 'Panel bíblico ameno y profundo sobre el método historicista, los símbolos proféticos y la centralidad de Cristo.'
             },
             {
-                id: 'ZjlsRI6y44Y',
-                titulo: 'Lección 13: Bendiciones de la Palabra profética',
-                canal: 'Pr. Anthony Araujo',
-                descripcion: 'Análisis bíblico día por día: cómo la profecía confirma la Biblia, discierne la verdad, consuela y une a la iglesia.'
+                id: '2iEHnBEJWxY',
+                titulo: 'Lección 1: La interpretación de las profecías apocalípticas · Escuela Sabática 2027',
+                canal: 'Universidad Adventista del Plata',
+                descripcion: 'Estudio teológico claro y práctico para comenzar el 1° Trimestre 2027 con herramientas sólidas.'
             },
             {
-                id: 'x9ctyXl_ntI',
-                titulo: 'Bendiciones de la Palabra Profética · Lección 13 (4° Trimestre 2026)',
-                canal: 'Rubén Bullón',
-                descripcion: 'Comentario completo de la Lección 13 con aplicaciones espirituales para jóvenes y adultos.'
+                id: 'pYjsES5Mlw4',
+                titulo: 'La interpretación de las profecías apocalípticas · Lección 1 (2 de enero de 2027)',
+                canal: 'Escuela Sabática 2000',
+                descripcion: 'Repaso estructurado para preparar la clase del sábado con los textos clave de la semana.'
             }
         ],
         preguntas_maestro: []
@@ -237,7 +237,8 @@
 
             if (!error && Array.isArray(data) && data.length > 0) {
                 const remoteNum = Number(data[0].numero_leccion) || 0;
-                if (remoteNum >= FALLBACK_SEMANA.numero_leccion) {
+                const sameQuarter = String(data[0].trimestre || '').trim() === String(FALLBACK_SEMANA.trimestre || '').trim();
+                if (sameQuarter && remoteNum >= FALLBACK_SEMANA.numero_leccion) {
                     STATE.semana = Object.assign({}, FALLBACK_SEMANA, data[0]);
                 }
             }
@@ -339,14 +340,14 @@
     // =========================================================================
     // 4. AUDIO REAL DE LA LECCIÓN (7 DÍAS MP3 + AUDIO SEMANAL PERSONALIZADO)
     // =========================================================================
-    const AUDIO_DIAS_L13 = [
-        { label: 'Lección 13 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-SABADO.mp3' },
-        { label: 'Lección 13 · Domingo (La profecía exalta a Cristo)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-DOMINGO.mp3' },
-        { label: 'Lección 13 · Lunes (La profecía confirma la Biblia)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-LUNES.mp3' },
-        { label: 'Lección 13 · Martes (Detector divino de la verdad)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-MARTES.mp3' },
-        { label: 'Lección 13 · Miércoles (La profecía consuela al pueblo de Dios)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-MIERCOLES.mp3' },
-        { label: 'Lección 13 · Jueves (Une el cuerpo de la iglesia en Cristo)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-JUEVES.mp3' },
-        { label: 'Lección 13 · Viernes (Para estudiar y meditar)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-VIERNES.mp3' }
+    const AUDIO_DIAS_L01 = [
+        { label: 'Lección 1 · Sábado (Introducción)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-SABADO.mp3' },
+        { label: 'Lección 1 · Domingo (Un resumen histórico)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-DOMINGO.mp3' },
+        { label: 'Lección 1 · Lunes (El método de interpretación de Jesús)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-LUNES.mp3' },
+        { label: 'Lección 1 · Martes (La interpretación de los símbolos)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-MARTES.mp3' },
+        { label: 'Lección 1 · Miércoles (La opinión de Pablo acerca de la profecía)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-MIERCOLES.mp3' },
+        { label: 'Lección 1 · Jueves (La interpretación centrada en Cristo)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-JUEVES.mp3' },
+        { label: 'Lección 1 · Viernes (Para estudiar y meditar)', url: 'https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-VIERNES.mp3' }
     ];
 
     function initAudioDaysPlayer() {
@@ -358,7 +359,7 @@
         bar.querySelectorAll('[data-audio-day]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = parseInt(btn.getAttribute('data-audio-day'), 10) || 0;
-                const item = AUDIO_DIAS_L13[idx];
+                const item = AUDIO_DIAS_L01[idx];
                 if (!item) return;
                 bar.querySelectorAll('[data-audio-day]').forEach(b => b.classList.toggle('active', b === btn));
                 if (titleEl) titleEl.textContent = item.label;

@@ -5,10 +5,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Escuela Sabática · Repaso de la Lección | IASD Belén</title>
-    <link rel="icon" type="image/png" href="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/Logo_adventista_jum3od.png" />
+    <link rel="icon" type="image/png"
+        href="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/Logo_adventista_jum3od.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -25,13 +28,17 @@
             --border: #e6dfd1;
         }
 
-        *, *::before, *::after {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             background: var(--cream);
@@ -46,7 +53,10 @@
             background: #f4f6fa;
         }
 
-        a { color: inherit; text-decoration: none; }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
         /* Topbar + Switch Modo Estudiante / Modo Maestro */
         .es-topbar {
@@ -110,7 +120,9 @@
             transition: all 0.25s ease;
         }
 
-        .es-mode-btn:hover { color: #fff; }
+        .es-mode-btn:hover {
+            color: #fff;
+        }
 
         .es-mode-btn.active {
             background: var(--gold);
@@ -129,7 +141,10 @@
             color: #e2e8f0;
         }
 
-        .es-brand img { height: 26px; width: auto; }
+        .es-brand img {
+            height: 26px;
+            width: auto;
+        }
 
         /* Transición suave entre vistas */
         .es-view-hidden {
@@ -141,8 +156,15 @@
         }
 
         @keyframes esFadeSlide {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Hero a pantalla completa debajo de la barra superior */
@@ -175,7 +197,9 @@
             transition: color 0.2s ease;
         }
 
-        .es-hero-scroll-cue:hover { color: var(--gold-light); }
+        .es-hero-scroll-cue:hover {
+            color: var(--gold-light);
+        }
 
         .es-hero-scroll-cue i {
             font-size: 1rem;
@@ -183,8 +207,15 @@
         }
 
         @keyframes esBounceDown {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(5px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(5px);
+            }
         }
 
         .es-hero-bg {
@@ -263,7 +294,10 @@
             transition: transform 0.2s ease, filter 0.2s ease;
         }
 
-        .es-btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .es-btn-gold:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
 
         .es-btn-outline {
             display: inline-flex;
@@ -280,7 +314,9 @@
             transition: background 0.2s ease;
         }
 
-        .es-btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+        .es-btn-outline:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
 
         .es-btn-hero-wa {
             display: inline-flex;
@@ -299,7 +335,10 @@
             transition: transform 0.2s ease, filter 0.2s ease;
         }
 
-        .es-btn-hero-wa:hover { transform: translateY(-2px); filter: brightness(1.07); }
+        .es-btn-hero-wa:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+        }
 
         /* Container & Sections — Ancho completo */
         .es-container {
@@ -481,7 +520,9 @@
             transition: background 0.2s ease;
         }
 
-        .es-verse-act-btn:hover { background: rgba(255, 255, 255, 0.24); }
+        .es-verse-act-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
 
         /* Audio / Escucha la Lección */
         .es-audio-card {
@@ -620,7 +661,10 @@
             transition: all 0.2s ease;
         }
 
-        .es-day-btn i { font-size: 1.15rem; color: #94a3b8; }
+        .es-day-btn i {
+            font-size: 1.15rem;
+            color: #94a3b8;
+        }
 
         .es-day-btn.done {
             background: #ecfdf5;
@@ -628,7 +672,9 @@
             color: #166534;
         }
 
-        .es-day-btn.done i { color: #16a34a; }
+        .es-day-btn.done i {
+            color: #16a34a;
+        }
 
         .es-reset-btn {
             background: transparent;
@@ -641,7 +687,10 @@
             cursor: pointer;
         }
 
-        .es-reset-btn:hover { background: #f1f5f9; color: var(--navy); }
+        .es-reset-btn:hover {
+            background: #f1f5f9;
+            color: var(--navy);
+        }
 
         /* Videos de Repaso */
         .es-videos-grid {
@@ -720,7 +769,9 @@
             gap: 0.4rem;
         }
 
-        .es-video-yt-link:hover { text-decoration: underline; }
+        .es-video-yt-link:hover {
+            text-decoration: underline;
+        }
 
         /* Folletos para Toda la Familia (#6) */
         .es-family-banner {
@@ -881,7 +932,9 @@
             cursor: pointer;
         }
 
-        .es-btn-wa:hover { filter: brightness(1.08); }
+        .es-btn-wa:hover {
+            filter: brightness(1.08);
+        }
 
         .es-btn-copy {
             display: inline-flex;
@@ -897,7 +950,9 @@
             cursor: pointer;
         }
 
-        .es-btn-copy:hover { filter: brightness(1.12); }
+        .es-btn-copy:hover {
+            filter: brightness(1.12);
+        }
 
         /* Study Tools Grid */
         .es-tools-grid {
@@ -936,8 +991,16 @@
             margin-bottom: 0.3rem;
         }
 
-        .es-tool-card h3 { font-size: 1rem; color: var(--navy-mid); }
-        .es-tool-card p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+        .es-tool-card h3 {
+            font-size: 1rem;
+            color: var(--navy-mid);
+        }
+
+        .es-tool-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            flex: 1;
+        }
 
         .es-tool-link {
             font-size: 0.83rem;
@@ -995,8 +1058,16 @@
             justify-content: center;
         }
 
-        .es-step-item h4 { font-size: 0.96rem; color: var(--navy-mid); margin-bottom: 0.2rem; }
-        .es-step-item p { font-size: 0.88rem; color: var(--muted); }
+        .es-step-item h4 {
+            font-size: 0.96rem;
+            color: var(--navy-mid);
+            margin-bottom: 0.2rem;
+        }
+
+        .es-step-item p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
 
         .es-timer-card {
             background: linear-gradient(145deg, #07192d 0%, #0b2b4f 100%);
@@ -1061,8 +1132,15 @@
             gap: 0.45rem;
         }
 
-        .es-timer-start { background: var(--gold); color: var(--navy); }
-        .es-timer-reset { background: rgba(255, 255, 255, 0.16); color: #fff; }
+        .es-timer-start {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .es-timer-reset {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+        }
 
         /* Módulo 4: Modo Maestro Pro */
         .es-maestro-res-grid {
@@ -1095,11 +1173,27 @@
             border-color: rgba(201, 157, 59, 0.45);
         }
 
-        .es-mres-featured h3 { color: #fff !important; }
-        .es-mres-featured p { color: #cbd5e1 !important; }
-        .es-mres-featured .es-mres-icon { background: rgba(201, 157, 59, 0.22); color: var(--gold-light); }
-        .es-mres-featured .es-mres-pill { background: rgba(255, 255, 255, 0.12); color: var(--gold-light); }
-        .es-mres-featured .es-mres-cta { color: var(--gold-light); }
+        .es-mres-featured h3 {
+            color: #fff !important;
+        }
+
+        .es-mres-featured p {
+            color: #cbd5e1 !important;
+        }
+
+        .es-mres-featured .es-mres-icon {
+            background: rgba(201, 157, 59, 0.22);
+            color: var(--gold-light);
+        }
+
+        .es-mres-featured .es-mres-pill {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--gold-light);
+        }
+
+        .es-mres-featured .es-mres-cta {
+            color: var(--gold-light);
+        }
 
         .es-mres-live {
             background: linear-gradient(155deg, #fffdf7 0%, #f8f1df 100%);
@@ -1132,8 +1226,17 @@
             letter-spacing: 0.5px;
         }
 
-        .es-mres-card h3 { font-size: 1.08rem; color: var(--navy-mid); line-height: 1.3; }
-        .es-mres-card p { font-size: 0.86rem; color: var(--muted); flex: 1; }
+        .es-mres-card h3 {
+            font-size: 1.08rem;
+            color: var(--navy-mid);
+            line-height: 1.3;
+        }
+
+        .es-mres-card p {
+            font-size: 0.86rem;
+            color: var(--muted);
+            flex: 1;
+        }
 
         .es-mres-cta {
             margin-top: 0.45rem;
@@ -1164,7 +1267,11 @@
             margin-bottom: 1.15rem;
         }
 
-        .es-qbank-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .es-qbank-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
 
         .es-q-tag-dia {
             padding: 0.3rem 0.8rem;
@@ -1184,7 +1291,11 @@
             font-weight: 700;
         }
 
-        .es-q-counter { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+        .es-q-counter {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
 
         .es-q-question {
             font-family: 'Playfair Display', Georgia, serif;
@@ -1258,7 +1369,9 @@
             cursor: pointer;
         }
 
-        .es-q-btn-sec:hover { background: #e2e8f0; }
+        .es-q-btn-sec:hover {
+            background: #e2e8f0;
+        }
 
         .es-q-pills {
             display: flex;
@@ -1306,7 +1419,10 @@
             outline: none;
         }
 
-        .es-input:focus { border-color: var(--gold); background: #fff; }
+        .es-input:focus {
+            border-color: var(--gold);
+            background: #fff;
+        }
 
         .es-prayer-list {
             display: flex;
@@ -1339,7 +1455,9 @@
             opacity: 0.82;
         }
 
-        .es-prayer-item.done .es-prayer-info { text-decoration: line-through; }
+        .es-prayer-item.done .es-prayer-info {
+            text-decoration: line-through;
+        }
 
         .es-prayer-check {
             background: none;
@@ -1349,7 +1467,9 @@
             cursor: pointer;
         }
 
-        .es-prayer-item.done .es-prayer-check { color: #16a34a; }
+        .es-prayer-item.done .es-prayer-check {
+            color: #16a34a;
+        }
 
         .es-prayer-info {
             flex: 1;
@@ -1358,7 +1478,10 @@
             font-size: 0.9rem;
         }
 
-        .es-prayer-info span { color: var(--muted); font-size: 0.84rem; }
+        .es-prayer-info span {
+            color: var(--muted);
+            font-size: 0.84rem;
+        }
 
         .es-prayer-del {
             background: none;
@@ -1368,7 +1491,9 @@
             padding: 0.35rem;
         }
 
-        .es-prayer-del:hover { color: #dc2626; }
+        .es-prayer-del:hover {
+            color: #dc2626;
+        }
 
         /* Modo Dar Clase (Pantalla Completa) */
         .es-fs-overlay {
@@ -1383,7 +1508,10 @@
             overflow-y: auto;
         }
 
-        .es-fs-overlay.open { display: flex; animation: esFadeSlide 0.25s ease; }
+        .es-fs-overlay.open {
+            display: flex;
+            animation: esFadeSlide 0.25s ease;
+        }
 
         .es-fs-overlay.es-fs-light {
             background: #fbf9f5;
@@ -1414,7 +1542,12 @@
             font-size: 1rem;
         }
 
-        .es-fs-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+        .es-fs-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
         .es-fs-tool-btn {
             padding: 0.45rem 0.85rem;
@@ -1453,7 +1586,8 @@
             gap: 1.4rem;
         }
 
-        .es-fs-main-col, .es-fs-side-col {
+        .es-fs-main-col,
+        .es-fs-side-col {
             display: flex;
             flex-direction: column;
             gap: 1.2rem;
@@ -1482,7 +1616,9 @@
             margin-bottom: 0.6rem;
         }
 
-        .es-fs-overlay.es-fs-light .es-fs-label { color: #8a6416; }
+        .es-fs-overlay.es-fs-light .es-fs-label {
+            color: #8a6416;
+        }
 
         .es-fs-verse-text {
             font-family: 'Playfair Display', Georgia, serif;
@@ -1530,7 +1666,9 @@
             border-color: var(--border);
         }
 
-        .es-fs-timer-box { text-align: center; }
+        .es-fs-timer-box {
+            text-align: center;
+        }
 
         .es-fs-timer-num {
             font-family: 'Inter', monospace;
@@ -1540,7 +1678,9 @@
             margin: 0.6rem 0 1rem;
         }
 
-        .es-fs-overlay.es-fs-light .es-fs-timer-num { color: var(--navy-mid); }
+        .es-fs-overlay.es-fs-light .es-fs-timer-num {
+            color: var(--navy-mid);
+        }
 
         .es-fs-prayer-mini {
             display: flex;
@@ -1600,7 +1740,10 @@
             line-height: 1.25;
         }
 
-        .es-foro-banner-inner p { font-size: 0.88rem; color: #e2e8f0; }
+        .es-foro-banner-inner p {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
 
         .es-foro-live-pill {
             display: inline-flex;
@@ -1661,7 +1804,11 @@
             margin-bottom: 1rem;
         }
 
-        .es-foro-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .es-foro-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
 
         .es-foro-filter {
             padding: 0.35rem 0.8rem;
@@ -1733,18 +1880,34 @@
             font-size: 0.86rem;
         }
 
-        .es-foro-rol, .es-foro-tipo, .es-foro-answered {
+        .es-foro-rol,
+        .es-foro-tipo,
+        .es-foro-answered {
             padding: 0.14rem 0.55rem;
             border-radius: 999px;
             font-size: 0.7rem;
             font-weight: 800;
         }
 
-        .es-foro-tipo.is-q { background: #fee2e2; color: #b91c1c; }
-        .es-foro-tipo.is-c { background: #e0f2fe; color: #0369a1; }
-        .es-foro-answered { background: #dcfce7; color: #166534; }
+        .es-foro-tipo.is-q {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
 
-        .es-foro-time { font-size: 0.75rem; color: var(--muted); }
+        .es-foro-tipo.is-c {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .es-foro-answered {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .es-foro-time {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
 
         .es-foro-body {
             font-size: 0.92rem;
@@ -1753,7 +1916,10 @@
             margin-bottom: 0.65rem;
         }
 
-        .es-foro-post-foot { display: flex; justify-content: flex-end; }
+        .es-foro-post-foot {
+            display: flex;
+            justify-content: flex-end;
+        }
 
         .es-foro-reply-btn {
             background: transparent;
@@ -1784,7 +1950,10 @@
             font-size: 0.86rem;
         }
 
-        .es-foro-reply-item p { margin-top: 0.25rem; color: var(--text); }
+        .es-foro-reply-item p {
+            margin-top: 0.25rem;
+            color: var(--text);
+        }
 
         .es-foro-reply-form {
             margin-top: 0.75rem;
@@ -1885,8 +2054,17 @@
             margin-bottom: 0.2rem;
         }
 
-        .es-pillar-card h4 { font-size: 0.94rem; color: var(--navy-mid); }
-        .es-pillar-card p { font-size: 0.82rem; color: var(--muted); flex: 1; }
+        .es-pillar-card h4 {
+            font-size: 0.94rem;
+            color: var(--navy-mid);
+        }
+
+        .es-pillar-card p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            flex: 1;
+        }
+
         .es-pillar-verse {
             font-size: 0.76rem;
             font-weight: 800;
@@ -2060,9 +2238,20 @@
             text-decoration: none;
         }
 
-        .es-pdf-btn:hover { background: rgba(255, 255, 255, 0.24); }
-        .es-pdf-btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-        .es-pdf-btn-close { background: #dc2626; border-color: #dc2626; }
+        .es-pdf-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .es-pdf-btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        .es-pdf-btn-close {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
 
         .es-pdf-frame-wrap {
             flex: 1;
@@ -2209,7 +2398,10 @@
             color: #14532d;
         }
 
-        .es-quiz-opt.correct .es-quiz-letter { background: #16a34a; color: #fff; }
+        .es-quiz-opt.correct .es-quiz-letter {
+            background: #16a34a;
+            color: #fff;
+        }
 
         .es-quiz-opt.wrong {
             background: #fef2f2;
@@ -2217,7 +2409,10 @@
             color: #7f1d1d;
         }
 
-        .es-quiz-opt.wrong .es-quiz-letter { background: #dc2626; color: #fff; }
+        .es-quiz-opt.wrong .es-quiz-letter {
+            background: #dc2626;
+            color: #fff;
+        }
 
         .es-quiz-feedback {
             margin-top: 1rem;
@@ -2227,8 +2422,17 @@
             line-height: 1.55;
         }
 
-        .es-quiz-feedback.is-ok { background: #ecfdf5; border-left: 4px solid #16a34a; color: #14532d; }
-        .es-quiz-feedback.is-err { background: #fefce8; border-left: 4px solid var(--gold); color: #713f12; }
+        .es-quiz-feedback.is-ok {
+            background: #ecfdf5;
+            border-left: 4px solid #16a34a;
+            color: #14532d;
+        }
+
+        .es-quiz-feedback.is-err {
+            background: #fefce8;
+            border-left: 4px solid var(--gold);
+            color: #713f12;
+        }
 
         .es-quiz-result {
             text-align: center;
@@ -2257,7 +2461,11 @@
             margin-bottom: 0.4rem;
         }
 
-        .es-quiz-result p { color: var(--muted); max-width: 520px; margin: 0 auto 1.25rem; }
+        .es-quiz-result p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 1.25rem;
+        }
 
         .es-quiz-result-actions {
             display: flex;
@@ -2284,7 +2492,9 @@
             padding-bottom: 0.1rem;
         }
 
-        .es-quicknav-list::-webkit-scrollbar { display: none; }
+        .es-quicknav-list::-webkit-scrollbar {
+            display: none;
+        }
 
         .es-quicknav-pill {
             display: inline-flex;
@@ -2301,7 +2511,9 @@
             transition: all 0.2s ease;
         }
 
-        .es-quicknav-pill i { color: var(--gold); }
+        .es-quicknav-pill i {
+            color: var(--gold);
+        }
 
         .es-quicknav-pill:hover {
             background: var(--navy-mid);
@@ -2309,7 +2521,9 @@
             border-color: var(--navy-mid);
         }
 
-        .es-quicknav-pill:hover i { color: var(--gold-light); }
+        .es-quicknav-pill:hover i {
+            color: var(--gold-light);
+        }
 
         .es-footer {
             text-align: center;
@@ -2320,6 +2534,7 @@
         }
 
         @media (max-width: 960px) {
+
             .es-audio-card,
             .es-teacher-grid,
             .es-videos-grid,
@@ -2327,15 +2542,29 @@
             .es-foro-grid,
             .es-summary-showcase,
             .es-maestro-brief-showcase,
-            .es-fs-body { grid-template-columns: 1fr; }
+            .es-fs-body {
+                grid-template-columns: 1fr;
+            }
+
             .es-summary-pillars,
             .es-brief-grid,
             .es-family-grid,
-            .es-textos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .es-quiz-options { grid-template-columns: 1fr; }
-            .es-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .es-textos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .es-quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .es-tools-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .es-prayer-form,
-            .es-foro-row-2 { grid-template-columns: 1fr; }
+            .es-foro-row-2 {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 640px) {
@@ -2344,29 +2573,47 @@
                 gap: 0.55rem;
                 justify-content: space-between;
             }
+
             .es-back-btn {
                 padding: 0.44rem 0.85rem;
                 font-size: 0.8rem;
             }
+
             .es-mode-switch {
                 width: 100%;
                 justify-content: space-between;
             }
+
             .es-mode-btn {
                 flex: 1;
                 justify-content: center;
                 padding: 0.5rem 0.6rem;
                 font-size: 0.8rem;
             }
-            .es-brand { display: none; }
+
+            .es-brand {
+                display: none;
+            }
 
             .es-hero {
                 min-height: calc(100svh - 108px);
                 padding: 2rem 1rem 4.2rem;
             }
-            .es-hero h1 { font-size: clamp(1.8rem, 7.2vw, 2.35rem); }
-            .es-hero p { font-size: 0.94rem; margin-bottom: 1.35rem; }
-            .es-hero-actions { flex-direction: column; width: 100%; }
+
+            .es-hero h1 {
+                font-size: clamp(1.8rem, 7.2vw, 2.35rem);
+            }
+
+            .es-hero p {
+                font-size: 0.94rem;
+                margin-bottom: 1.35rem;
+            }
+
+            .es-hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
             .es-hero-actions .es-btn-gold,
             .es-hero-actions .es-btn-outline,
             .es-hero-actions .es-btn-hero-wa {
@@ -2375,56 +2622,135 @@
                 padding: 0.82rem 1.2rem;
             }
 
-            .es-container { padding: 1.75rem 0.9rem 3rem; }
-            .es-section { margin-bottom: 2.2rem; }
+            .es-container {
+                padding: 1.75rem 0.9rem 3rem;
+            }
+
+            .es-section {
+                margin-bottom: 2.2rem;
+            }
+
             .es-card,
             .es-checklist-card,
             .es-notes-card,
             .es-audio-card,
             .es-qbank-card,
-            .es-timer-card { padding: 1.15rem; border-radius: 1.1rem; }
+            .es-timer-card {
+                padding: 1.15rem;
+                border-radius: 1.1rem;
+            }
 
-            .es-verse-inner { padding: 1.3rem 1.1rem; }
-            .es-verse-quote { font-size: 1.18rem; line-height: 1.5; }
-            .es-verse-levels { width: 100%; }
-            .es-level-btn { flex: 1; text-align: center; padding: 0.42rem 0.5rem; font-size: 0.75rem; }
+            .es-verse-inner {
+                padding: 1.3rem 1.1rem;
+            }
 
-            .es-summary-photo-col { min-height: 210px; }
-            .es-maestro-brief-photo { min-height: 210px; }
+            .es-verse-quote {
+                font-size: 1.18rem;
+                line-height: 1.5;
+            }
 
-            .es-days-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
-            .es-day-btn { padding: 0.65rem 0.25rem; font-size: 0.76rem; }
+            .es-verse-levels {
+                width: 100%;
+            }
 
-            .es-audio-controls { gap: 0.4rem; }
-            .es-speed-pill { padding: 0.42rem 0.68rem; font-size: 0.78rem; }
-            .es-audio-side { min-height: 145px; }
+            .es-level-btn {
+                flex: 1;
+                text-align: center;
+                padding: 0.42rem 0.5rem;
+                font-size: 0.75rem;
+            }
+
+            .es-summary-photo-col {
+                min-height: 210px;
+            }
+
+            .es-maestro-brief-photo {
+                min-height: 210px;
+            }
+
+            .es-days-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.45rem;
+            }
+
+            .es-day-btn {
+                padding: 0.65rem 0.25rem;
+                font-size: 0.76rem;
+            }
+
+            .es-audio-controls {
+                gap: 0.4rem;
+            }
+
+            .es-speed-pill {
+                padding: 0.42rem 0.68rem;
+                font-size: 0.78rem;
+            }
+
+            .es-audio-side {
+                min-height: 145px;
+            }
 
             .es-family-banner,
-            .es-foro-banner { min-height: 150px; padding: 1.15rem; border-radius: 1.1rem; }
+            .es-foro-banner {
+                min-height: 150px;
+                padding: 1.15rem;
+                border-radius: 1.1rem;
+            }
 
             .es-summary-pillars,
             .es-brief-grid,
             .es-family-grid,
             .es-textos-grid,
-            .es-tools-grid { grid-template-columns: 1fr; }
+            .es-tools-grid {
+                grid-template-columns: 1fr;
+            }
 
-            .es-foro-list { max-height: none; overflow-y: visible; padding-right: 0; }
-            .es-foro-post { padding: 0.9rem; }
-            .es-foro-replies { padding-left: 0.65rem; }
+            .es-foro-list {
+                max-height: none;
+                overflow-y: visible;
+                padding-right: 0;
+            }
+
+            .es-foro-post {
+                padding: 0.9rem;
+            }
+
+            .es-foro-replies {
+                padding-left: 0.65rem;
+            }
 
             /* Evitar auto-zoom en iOS al escribir */
             .es-input,
             .es-notes-textarea,
-            .es-fs-notes { font-size: 16px; }
+            .es-fs-notes {
+                font-size: 16px;
+            }
 
-            .es-notes-actions { width: 100%; }
-            .es-notes-actions button { flex: 1; justify-content: center; }
+            .es-notes-actions {
+                width: 100%;
+            }
 
-            .es-qbank-actions { display: grid; grid-template-columns: 1fr 1fr; }
-            .es-qbank-actions button { justify-content: center; width: 100%; }
+            .es-notes-actions button {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .es-qbank-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .es-qbank-actions button {
+                justify-content: center;
+                width: 100%;
+            }
 
             /* Visor PDF Modal pantalla completa en celular */
-            .es-pdf-modal { padding: 0; }
+            .es-pdf-modal {
+                padding: 0;
+            }
+
             .es-pdf-dialog {
                 width: 100%;
                 height: 100vh;
@@ -2432,23 +2758,66 @@
                 border-radius: 0;
                 border: none;
             }
-            .es-pdf-header { padding: 0.75rem 0.9rem; gap: 0.5rem; }
-            .es-pdf-title { font-size: 0.86rem; width: 100%; }
-            .es-pdf-actions { width: 100%; justify-content: space-between; }
-            .es-pdf-btn { flex: 1; justify-content: center; padding: 0.48rem 0.55rem; font-size: 0.75rem; }
+
+            .es-pdf-header {
+                padding: 0.75rem 0.9rem;
+                gap: 0.5rem;
+            }
+
+            .es-pdf-title {
+                font-size: 0.86rem;
+                width: 100%;
+            }
+
+            .es-pdf-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .es-pdf-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 0.48rem 0.55rem;
+                font-size: 0.75rem;
+            }
 
             /* Modo Dar Clase en celular */
-            .es-fs-topbar { padding: 0.75rem 0.9rem; }
-            .es-fs-brand { font-size: 0.88rem; width: 100%; }
-            .es-fs-tools { width: 100%; justify-content: space-between; }
-            .es-fs-body { padding: 1rem 0.85rem 2rem; gap: 1rem; }
-            .es-fs-card { padding: 1.05rem; }
-            .es-fs-timer-num { font-size: 2.6rem; }
+            .es-fs-topbar {
+                padding: 0.75rem 0.9rem;
+            }
+
+            .es-fs-brand {
+                font-size: 0.88rem;
+                width: 100%;
+            }
+
+            .es-fs-tools {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .es-fs-body {
+                padding: 1rem 0.85rem 2rem;
+                gap: 1rem;
+            }
+
+            .es-fs-card {
+                padding: 1.05rem;
+            }
+
+            .es-fs-timer-num {
+                font-size: 2.6rem;
+            }
         }
 
         @media (max-width: 380px) {
-            .es-days-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .es-qbank-actions { grid-template-columns: 1fr; }
+            .es-days-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .es-qbank-actions {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -2470,7 +2839,8 @@
         </div>
 
         <div class="es-brand">
-            <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/Logo_adventista_jum3od.png" alt="IASD Belén" />
+            <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/Logo_adventista_jum3od.png"
+                alt="IASD Belén" />
             <span>IASD Belén</span>
         </div>
     </header>
@@ -2484,15 +2854,17 @@
                 alt="Escuela Sabática IASD Belén" class="es-hero-bg" />
             <div class="es-hero-scrim"></div>
             <div class="es-hero-inner">
-                <span id="esHeroBadge" class="es-badge"><i class="fas fa-book-open"></i> 4° Trimestre 2026 · El Don de Profecía</span>
-                <h1 id="esHeroTitle">Lección 13: Bendiciones de la Palabra profética</h1>
+                <span id="esHeroBadge" class="es-badge"><i class="fas fa-book-open"></i> 1° Trimestre 2027 · Grandes
+                    profecías apocalípticas</span>
+                <h1 id="esHeroTitle">Lección 1: La interpretación de las profecías apocalípticas</h1>
                 <p id="esHeroSub">
-                    Tu centro de estudio semanal de <strong>IASD Belén</strong>: folleto oficial en PDF, práctica del versículo, audio, videos de repaso y herramientas para toda la familia.
+                    Tu centro de estudio semanal de <strong>IASD Belén</strong>: folleto oficial en PDF, práctica del
+                    versículo, audio, videos de repaso y herramientas para toda la familia.
                 </p>
                 <div class="es-hero-actions">
                     <a id="esHeroPdfLink"
-                        href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-13.pdf"
-                        data-pdf-modal="true" data-pdf-title="Folleto Oficial Adultos · Lección 13"
+                        href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/1er2027/Leccion%2001%20Primer%20Trimestre%202027.pdf"
+                        data-pdf-modal="true" data-pdf-title="Folleto Oficial Adultos · Lección 1 (1T 2027)"
                         class="es-btn-gold">
                         <i class="fas fa-file-pdf"></i> Leer / Descargar Folleto PDF
                     </a>
@@ -2534,7 +2906,8 @@
                 <div class="es-section-head">
                     <span class="es-kicker">Memoriza la Palabra</span>
                     <h2 class="es-section-title">Versículo de Memoria de la Semana</h2>
-                    <p class="es-section-sub">Aprende el texto clave de forma interactiva: oculta palabras y tócalas para verificar tu memoria.</p>
+                    <p class="es-section-sub">Aprende el texto clave de forma interactiva: oculta palabras y tócalas
+                        para verificar tu memoria.</p>
                 </div>
 
                 <div class="es-verse-card">
@@ -2544,17 +2917,20 @@
                     <div class="es-verse-inner">
                         <div class="es-verse-top">
                             <span class="es-verse-cita-pill">
-                                <i class="fas fa-bible"></i> <span id="esVerseCita">2 Timoteo 3:16-17</span>
+                                <i class="fas fa-bible"></i> <span id="esVerseCita">Daniel 2:27-28</span>
                             </span>
                             <div class="es-verse-levels">
-                                <button type="button" class="es-level-btn active" data-verse-level="0">Leer completo</button>
+                                <button type="button" class="es-level-btn active" data-verse-level="0">Leer
+                                    completo</button>
                                 <button type="button" class="es-level-btn" data-verse-level="1">Nivel 1</button>
                                 <button type="button" class="es-level-btn" data-verse-level="2">Reto Maestro</button>
                             </div>
                         </div>
 
                         <div id="esVerseInteractiveText" class="es-verse-quote">
-                            “Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.”
+                            “El misterio que el rey demanda, ni sabios, ni astrólogos, ni magos, ni adivinos lo pueden
+                            revelar al rey. Pero hay un Dios en los cielos, el cual revela los misterios, y él ha hecho
+                            saber al rey Nabucodonosor lo que ha de acontecer en los postreros días.”
                         </div>
 
                         <p id="esVerseHint" class="es-verse-hint">
@@ -2573,9 +2949,10 @@
             <!-- 1B. Resumen General Visual de la Lección (Modo Estudiante) -->
             <section class="es-section" id="resumenEstudiante">
                 <div class="es-section-head">
-                    <span id="esResumenEstKicker" class="es-kicker">Resumen Visual · Lección 13</span>
+                    <span id="esResumenEstKicker" class="es-kicker">Resumen Visual · Lección 1</span>
                     <h2 class="es-section-title">Resumen General de la Lección</h2>
-                    <p class="es-section-sub">Una vista clara, visual y práctica para entender el mensaje central de esta semana en pocos minutos.</p>
+                    <p class="es-section-sub">Una vista clara, visual y práctica para entender el mensaje central de
+                        esta semana en pocos minutos.</p>
                 </div>
 
                 <div class="es-summary-showcase">
@@ -2583,16 +2960,24 @@
                         <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1795373887517-e668e964.jpg"
                             alt="Biblia abierta para el estudio de la lección" />
                         <div class="es-summary-photo-overlay">
-                            <span class="es-badge" style="margin-bottom:0.35rem; width:fit-content;"><i class="fas fa-compass"></i> Idea Central</span>
-                            <h3 id="esResumenEstTitulo">Bendiciones de la Palabra profética</h3>
+                            <span class="es-badge" style="margin-bottom:0.35rem; width:fit-content;"><i
+                                    class="fas fa-compass"></i> Idea Central</span>
+                            <h3 id="esResumenEstTitulo">La interpretación de las profecías apocalípticas</h3>
                         </div>
                     </div>
                     <div class="es-summary-body-col">
                         <p id="esResumenEstTexto" class="es-summary-text">
-                            Al cerrar el trimestre sobre El Don de Profecía, descubrimos las abundantes bendiciones que Dios derrama sobre Su iglesia a través de la Palabra profética (2 Timoteo 3:16-17; 2 Pedro 1:19). Toda profecía genuina exalta a Jesucristo como el centro de nuestra salvación, confirma y nos conduce de regreso a la autoridad suprema de la Biblia, actúa como un detector divino que nos protege del engaño, brinda consuelo y esperanza en tiempos de prueba, y une al cuerpo de Cristo en verdad y misión.
+                            Iniciamos el nuevo trimestre «Grandes profecías apocalípticas» aprendiendo cómo leer
+                            correctamente los libros de Daniel y Apocalipsis (Daniel 2:27-28). Las profecías
+                            apocalípticas no se dieron para infundir temor ni alimentar especulaciones, sino para
+                            revelar que hay un Dios en los cielos que conduce la historia humana hacia Su reino eterno.
+                            Siguiendo el método historicista —usado por Jesús y por el apóstol Pablo— dejamos que la
+                            Biblia sea su propio intérprete de los símbolos y descubrimos que toda profecía tiene un
+                            centro glorioso: Jesucristo, nuestro Salvador y Rey venidero.
                         </p>
                         <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-                            <a href="#videosRepaso" class="es-btn-gold" style="padding:0.62rem 1.25rem; font-size:0.84rem;">
+                            <a href="#videosRepaso" class="es-btn-gold"
+                                style="padding:0.62rem 1.25rem; font-size:0.84rem;">
                                 <i class="fab fa-youtube"></i> Ver Videos de Repaso
                             </a>
                             <a href="#foroEstudio" class="es-q-btn-sec">
@@ -2604,28 +2989,36 @@
 
                 <div class="es-summary-pillars">
                     <div class="es-pillar-card">
-                        <div class="es-pillar-icon" style="background:#e0f2fe; color:#0369a1;"><i class="fas fa-cross"></i></div>
-                        <h4>1. Exalta a Cristo</h4>
-                        <p>El propósito supremo de toda palabra profética es señalar hacia Jesús, nuestro Salvador, Mediador y Rey venidero.</p>
-                        <span class="es-pillar-verse">Juan 5:39 · Apoc. 19:10</span>
+                        <div class="es-pillar-icon" style="background:#e0f2fe; color:#0369a1;"><i
+                                class="fas fa-hourglass-half"></i></div>
+                        <h4>1. Visión Histórica</h4>
+                        <p>Dios revela el curso continuo de la historia desde los días de Daniel hasta el
+                            establecimiento final de Su reino eterno.</p>
+                        <span class="es-pillar-verse">Daniel 2:27-45</span>
                     </div>
                     <div class="es-pillar-card">
-                        <div class="es-pillar-icon" style="background:#f3e8ff; color:#7e22ce;"><i class="fas fa-bible"></i></div>
-                        <h4>2. Confirma la Biblia</h4>
-                        <p>El Espíritu Santo inspiró a los profetas para respaldar la veracidad de las Escrituras y llevarnos a estudiarlas con más amor.</p>
-                        <span class="es-pillar-verse">2 Tim. 3:16-17 · 2 Ped. 1:19-21</span>
+                        <div class="es-pillar-icon" style="background:#f3e8ff; color:#7e22ce;"><i
+                                class="fas fa-book-open"></i></div>
+                        <h4>2. El Método de Jesús y Pablo</h4>
+                        <p>Tanto Jesús (Mateo 24:15) como Pablo (2 Tes. 2) confirmaron la lectura histórica y fiel de
+                            las profecías de Daniel.</p>
+                        <span class="es-pillar-verse">Mateo 24:15 · 2 Tes. 2:3-4</span>
                     </div>
                     <div class="es-pillar-card">
-                        <div class="es-pillar-icon" style="background:#fef3c7; color:#b45309;"><i class="fas fa-compass"></i></div>
-                        <h4>3. Verdad y Consuelo</h4>
-                        <p>La voz profética nos guarda de los engaños del tiempo del fin y nos ofrece paz, aliento y esperanza en medio de las pruebas.</p>
-                        <span class="es-pillar-verse">Isaías 8:20 · 1 Cor. 14:3</span>
+                        <div class="es-pillar-icon" style="background:#fef3c7; color:#b45309;"><i
+                                class="fas fa-key"></i></div>
+                        <h4>3. La Biblia Interpreta Símbolos</h4>
+                        <p>Bestias, cuernos y aguas no se descifran con imaginación humana: la propia Escritura da la
+                            clave de cada símbolo.</p>
+                        <span class="es-pillar-verse">Daniel 7:17 · Apoc. 17:15</span>
                     </div>
                     <div class="es-pillar-card">
-                        <div class="es-pillar-icon" style="background:#dcfce7; color:#15803d;"><i class="fas fa-hands-helping"></i></div>
-                        <h4>4. Une a la Iglesia</h4>
-                        <p>Los dones espirituales y la Palabra profética fortalecen la unidad doctrinal y preparan a la iglesia para cumplir su misión.</p>
-                        <span class="es-pillar-verse">Efesios 4:11-13</span>
+                        <div class="es-pillar-icon" style="background:#dcfce7; color:#15803d;"><i
+                                class="fas fa-cross"></i></div>
+                        <h4>4. Centradas en Cristo</h4>
+                        <p>El corazón de toda profecía apocalíptica es Jesucristo: Su sacrificio, Su intercesión
+                            celestial y Su glorioso regreso.</p>
+                        <span class="es-pillar-verse">Apoc. 1:1-3 · Lucas 24:27</span>
                     </div>
                 </div>
             </section>
@@ -2633,9 +3026,10 @@
             <!-- 3. Folletos Oficiales de la Iglesia (Adultos y Menores) -->
             <section class="es-section" id="folletosFamilia">
                 <div class="es-section-head">
-                    <span class="es-kicker">Folletos Oficiales · 4° Trimestre 2026</span>
+                    <span class="es-kicker">Folletos Oficiales · 1° Trimestre 2027</span>
                     <h2 class="es-section-title">Folletos de Escuela Sabática</h2>
-                    <p class="es-section-sub">Abre y lee aquí mismo los folletos oficiales de Adultos y Menores sin salir de la página.</p>
+                    <p class="es-section-sub">Abre y lee aquí mismo los folletos oficiales de Adultos y Menores sin
+                        salir de la página.</p>
                 </div>
 
                 <div class="es-family-banner">
@@ -2643,8 +3037,10 @@
                         alt="Familias, jóvenes y niños estudiando la Biblia" />
                     <div class="es-family-banner-scrim"></div>
                     <div class="es-family-banner-text">
-                        <span class="es-badge" style="margin-bottom:0.5rem;"><i class="fas fa-users"></i> Familia IASD Belén</span>
-                        <h3 style="font-family:'Playfair Display', serif; font-size:clamp(1.3rem, 2.5vw, 1.75rem); line-height:1.2;">
+                        <span class="es-badge" style="margin-bottom:0.5rem;"><i class="fas fa-users"></i> Familia IASD
+                            Belén</span>
+                        <h3
+                            style="font-family:'Playfair Display', serif; font-size:clamp(1.3rem, 2.5vw, 1.75rem); line-height:1.2;">
                             Un culto familiar cada día fortalece la fe de padres, jóvenes y menores
                         </h3>
                     </div>
@@ -2652,22 +3048,26 @@
 
                 <div class="es-family-grid">
                     <a id="esFamAdultosPdf"
-                        href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/4to2026/ABSG-2026-04-ES-13.pdf"
-                        data-pdf-modal="true" data-pdf-title="Folleto Oficial de Adultos · Lección 13"
+                        href="https://files.recursos-biblicos.com/Escuela%20Sabatica/Leccion/1er2027/Leccion%2001%20Primer%20Trimestre%202027.pdf"
+                        data-pdf-modal="true" data-pdf-title="Folleto Oficial de Adultos · Lección 1 (1T 2027)"
                         class="es-fam-card">
-                        <span class="es-fam-badge" style="background:#e0f2fe; color:#0369a1;"><i class="fas fa-book-bible"></i> Adultos · Lección 13</span>
-                        <h3>Folleto de Adultos — El Don de Profecía</h3>
-                        <p>Guía oficial de estudio bíblico del 4° Trimestre 2026 (edición directa de la Lección 13: Bendiciones de la Palabra profética).</p>
-                        <span class="es-fam-link">Abrir Lección 13 <i class="fas fa-book-open"></i></span>
+                        <span class="es-fam-badge" style="background:#e0f2fe; color:#0369a1;"><i
+                                class="fas fa-book-bible"></i> Adultos · Lección 1</span>
+                        <h3>Folleto de Adultos — Grandes profecías apocalípticas</h3>
+                        <p>Guía oficial de estudio bíblico del 1° Trimestre 2027 (edición directa de la Lección 1: La
+                            interpretación de las profecías apocalípticas).</p>
+                        <span class="es-fam-link">Abrir Lección 1 <i class="fas fa-book-open"></i></span>
                     </a>
 
-                    <a href="https://files.recursos-biblicos.com/Escuela%20Sabatica/InfantilesyJuveniles/Menores/4to2026/Folleto%20Menores%204T%20A%C3%B1o%20C%202026%20DIA.pdf#page=49"
-                        data-pdf-modal="true" data-pdf-page="49" data-pdf-title="Folleto de Menores · Lección 13 (Pág. 49)"
-                        class="es-fam-card">
-                        <span class="es-fam-badge" style="background:#fef3c7; color:#b45309;"><i class="fas fa-compass"></i> Menores · Lección 13</span>
-                        <h3>Folleto de Menores — 4° Trimestre 2026</h3>
-                        <p>Folleto oficial de la División Interamericana (abre directo en la Lección 13, página 49).</p>
-                        <span class="es-fam-link">Abrir en Lección 13 <i class="fas fa-book-open"></i></span>
+                    <a href="https://files.recursos-biblicos.com/Escuela%20Sabatica/InfantilesyJuveniles/Menores/1er%202023/Folleto%20Menores%20D%201T%202023%20DIA.pdf#page=5"
+                        data-pdf-modal="true" data-pdf-page="5"
+                        data-pdf-title="Folleto de Menores · 1° Trimestre (Año D · Lección 1)" class="es-fam-card">
+                        <span class="es-fam-badge" style="background:#fef3c7; color:#b45309;"><i
+                                class="fas fa-compass"></i> Menores · Lección 1</span>
+                        <h3>Folleto de Menores — 1° Trimestre (Año D)</h3>
+                        <p>Folleto oficial de la División Interamericana para el ciclo Año D (abre directo en la Lección
+                            1).</p>
+                        <span class="es-fam-link">Abrir en Lección 1 <i class="fas fa-book-open"></i></span>
                     </a>
                 </div>
             </section>
@@ -2677,14 +3077,16 @@
                 <div class="es-section-head">
                     <span class="es-kicker">Audio Real · Locutores Humanos</span>
                     <h2 class="es-section-title">Escucha la Lección Narrada Día por Día</h2>
-                    <p class="es-section-sub">Elige el día de la semana y escucha la lección directamente aquí con voz humana real, sin salir de la página.</p>
+                    <p class="es-section-sub">Elige el día de la semana y escucha la lección directamente aquí con voz
+                        humana real, sin salir de la página.</p>
                 </div>
 
                 <div class="es-audio-card">
                     <div>
                         <div id="esCustomAudioWrap" style="display:none;"></div>
                         <h3 style="color: var(--navy-mid); font-size: 1.12rem; margin-bottom: 0.55rem;">
-                            <i class="fas fa-headphones-alt" style="color: var(--gold);"></i> <span id="esAudioDayTitle">Lección 13 · Sábado (Introducción)</span>
+                            <i class="fas fa-headphones-alt" style="color: var(--gold);"></i> <span
+                                id="esAudioDayTitle">Lección 1 · Sábado (Introducción)</span>
                         </h3>
                         <div id="esAudioDaysBar" class="es-audio-controls" style="margin-top:0; margin-bottom:0.9rem;">
                             <button type="button" class="es-speed-pill active" data-audio-day="0">Sábado</button>
@@ -2697,15 +3099,20 @@
                         </div>
                         <div class="es-audio-player-box" style="margin-bottom:0.75rem;">
                             <audio id="esMainAudioPlayer" controls preload="none" style="width:100%;">
-                                <source src="https://www.audioescuelasabatica.com/wp-content/uploads/2026/10/LECCION-13-SABADO.mp3" type="audio/mpeg" />
+                                <source
+                                    src="https://www.audioescuelasabatica.com/wp-content/uploads/2027/01/LECCION-1-SABADO.mp3"
+                                    type="audio/mpeg" />
                                 Tu navegador no soporta audio HTML5.
                             </audio>
                         </div>
-                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
+                        <div
+                            style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
                             <span style="font-size:0.78rem; color:var(--muted);">
-                                <i class="fas fa-microphone" style="color:var(--gold);"></i> Fuente: Audio Escuela Sabática (Voz humana real)
+                                <i class="fas fa-microphone" style="color:var(--gold);"></i> Fuente: Audio Escuela
+                                Sabática (Voz humana real)
                             </span>
-                            <a href="https://www.audioescuelasabatica.com/" target="_blank" rel="noopener noreferrer" class="es-tool-link" style="margin-top:0;">
+                            <a href="https://www.audioescuelasabatica.com/2026/12/19/leccion-01-la-interpretacion-de-las-profecias-apocalipticas/" target="_blank" rel="noopener noreferrer"
+                                class="es-tool-link" style="margin-top:0;">
                                 Ver página original <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
@@ -2715,8 +3122,11 @@
                         <img src="https://pub-5ad02146ce66485a88aad0fa2fd1e620.r2.dev/anuncios/1795373887517-e668e964.jpg"
                             alt="Audio Escuela Sabática" />
                         <div class="es-audio-side-content">
-                            <span style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.9px; color:var(--gold-light); font-weight:800;">7 Audios MP3 · Gratis</span>
-                            <h4 style="font-size:1.05rem; margin:0.25rem 0 0;">Sábado a Viernes con narración humana real</h4>
+                            <span
+                                style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.9px; color:var(--gold-light); font-weight:800;">7
+                                Audios MP3 · Gratis</span>
+                            <h4 style="font-size:1.05rem; margin:0.25rem 0 0;">Sábado a Viernes con narración humana
+                                real</h4>
                         </div>
                     </div>
                 </div>
@@ -2725,7 +3135,7 @@
             <!-- 5. Videos de Repaso de la Lección (Dinámicos) -->
             <section class="es-section" id="videosRepaso">
                 <div class="es-section-head">
-                    <span id="esVideosKicker" class="es-kicker">Repaso en Video · Lección 13</span>
+                    <span id="esVideosKicker" class="es-kicker">Repaso en Video · Lección 1</span>
                     <h2 class="es-section-title">Videos de Repaso de Esta Semana</h2>
                     <p class="es-section-sub">Estudia y repasa la lección directamente desde aquí antes del sábado.</p>
                 </div>
@@ -2745,12 +3155,13 @@
                 <div class="es-section-head">
                     <span class="es-kicker">Notas Personales</span>
                     <h2 class="es-section-title">Cuaderno de Apuntes de la Lección</h2>
-                    <p class="es-section-sub">Anota tus puntos clave, versículos o preguntas para el sábado. Se guarda solo en tu dispositivo y puedes compartirlo por WhatsApp.</p>
+                    <p class="es-section-sub">Anota tus puntos clave, versículos o preguntas para el sábado. Se guarda
+                        solo en tu dispositivo y puedes compartirlo por WhatsApp.</p>
                 </div>
 
                 <div class="es-notes-card">
                     <textarea id="esNotesTextarea" class="es-notes-textarea"
-                        placeholder="Ej: Textos clave de la lección 13, preguntas para mi clase, reflexiones personales..."></textarea>
+                        placeholder="Ej: Textos clave de la lección 1, preguntas para mi clase, reflexiones personales..."></textarea>
                     <div class="es-notes-bar">
                         <span id="esNotesStatus" class="es-notes-status">
                             <i class="fas fa-lock" style="color: var(--gold);"></i> Guardado privado en tu dispositivo
@@ -2775,32 +3186,40 @@
                 <div class="es-section-head">
                     <span class="es-kicker">Biblioteca de Apoyo</span>
                     <h2 class="es-section-title">Herramientas para Profundizar</h2>
-                    <p class="es-section-sub">Recursos confiables para preparar tu lección o investigar textos difíciles.</p>
+                    <p class="es-section-sub">Recursos confiables para preparar tu lección o investigar textos
+                        difíciles.</p>
                 </div>
 
                 <div class="es-tools-grid">
-                    <a href="https://www.bible.com/es/bible/149/GEN.1.RVR1960" target="_blank" rel="noopener noreferrer" class="es-tool-card">
+                    <a href="https://www.bible.com/es/bible/149/GEN.1.RVR1960" target="_blank" rel="noopener noreferrer"
+                        class="es-tool-card">
                         <div class="es-tool-icon"><i class="fas fa-bible"></i></div>
                         <h3>Santa Biblia RVR1960</h3>
-                        <p>Consulta rápidamente cualquier capítulo, compara versiones y lee los textos clave de la lección.</p>
+                        <p>Consulta rápidamente cualquier capítulo, compara versiones y lee los textos clave de la
+                            lección.</p>
                         <span class="es-tool-link">Abrir Biblia <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="https://adventista7.com/biblia/" target="_blank" rel="noopener noreferrer" class="es-tool-card">
+                    <a href="https://adventista7.com/biblia/" target="_blank" rel="noopener noreferrer"
+                        class="es-tool-card">
                         <div class="es-tool-icon"><i class="fas fa-book-open"></i></div>
                         <h3>Biblia con Comentarios</h3>
-                        <p>Notas explicativas y contexto histórico versículo por versículo para enriquecer tu repaso.</p>
+                        <p>Notas explicativas y contexto histórico versículo por versículo para enriquecer tu repaso.
+                        </p>
                         <span class="es-tool-link">Ver Comentarios <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="https://www.logosklogos.com/interlinears/AT/Gn" target="_blank" rel="noopener noreferrer" class="es-tool-card">
+                    <a href="https://www.logosklogos.com/interlinears/AT/Gn" target="_blank" rel="noopener noreferrer"
+                        class="es-tool-card">
                         <div class="es-tool-icon"><i class="fas fa-search"></i></div>
                         <h3>Biblia Interlineal</h3>
                         <p>Explora el significado original en hebreo y griego de las palabras clave del pasaje.</p>
                         <span class="es-tool-link">Explorar Original <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="https://m.egwwritings.org/es" target="_blank" rel="noopener noreferrer" class="es-tool-card">
+                    <a href="https://m.egwwritings.org/es" target="_blank" rel="noopener noreferrer"
+                        class="es-tool-card">
                         <div class="es-tool-icon"><i class="fas fa-feather-alt"></i></div>
                         <h3>Escritos de Elena G. de White</h3>
-                        <p>Busca citas inspiradas y comentarios del Espíritu de Profecía relacionados con la lección.</p>
+                        <p>Busca citas inspiradas y comentarios del Espíritu de Profecía relacionados con la lección.
+                        </p>
                         <span class="es-tool-link">Abrir EGW Writings <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
@@ -2817,10 +3236,12 @@
                 alt="Modo Maestro Escuela Sabática IASD Belén" class="es-hero-bg" />
             <div class="es-hero-scrim"></div>
             <div class="es-hero-inner">
-                <span id="esMaestroBadge" class="es-badge"><i class="fas fa-chalkboard-teacher"></i> Modo Maestro · Lección 13</span>
-                <h1 id="esMaestroLessonTitle">Prepara y dirige: "Bendiciones de la Palabra profética"</h1>
+                <span id="esMaestroBadge" class="es-badge"><i class="fas fa-chalkboard-teacher"></i> Modo Maestro ·
+                    Lección 1</span>
+                <h1 id="esMaestroLessonTitle">Prepara y dirige: "La interpretación de las profecías apocalípticas"</h1>
                 <p>
-                    Espacio exclusivo para maestros de Escuela Sabática de <strong>IASD Belén</strong>: estructura de clase, cronómetro en vivo y herramientas prácticas para guiar una discusión bíblica transformadora.
+                    Espacio exclusivo para maestros de Escuela Sabática de <strong>IASD Belén</strong>: estructura de
+                    clase, cronómetro en vivo y herramientas prácticas para guiar una discusión bíblica transformadora.
                 </p>
                 <div class="es-hero-actions">
                     <button type="button" id="esHeroBtnDarClase" class="es-btn-gold">
@@ -2846,16 +3267,21 @@
         <!-- Barra de Accesos Rápidos (Modo Maestro) -->
         <nav class="es-quicknav" aria-label="Accesos rápidos del maestro">
             <div class="es-quicknav-list">
-                <a href="#resumenMaestro" class="es-quicknav-pill"><i class="fas fa-chalkboard-teacher"></i> Resumen Pedagógico</a>
-                <a href="#recursosMaestro" class="es-quicknav-pill"><i class="fas fa-file-pdf"></i> PDF Maestros &amp; EGW</a>
-                <a href="#bancoPreguntasMaestro" class="es-quicknav-pill"><i class="fas fa-dice"></i> Banco de Preguntas</a>
-                <a href="#listaOracionClase" class="es-quicknav-pill"><i class="fas fa-praying-hands"></i> Lista de Oración</a>
-                <a href="#rinconMaestros" class="es-quicknav-pill"><i class="fas fa-stopwatch"></i> Esquema &amp; Cronómetro</a>
+                <a href="#resumenMaestro" class="es-quicknav-pill"><i class="fas fa-chalkboard-teacher"></i> Resumen
+                    Pedagógico</a>
+                <a href="#recursosMaestro" class="es-quicknav-pill"><i class="fas fa-file-pdf"></i> PDF Maestros &amp;
+                    EGW</a>
+                <a href="#bancoPreguntasMaestro" class="es-quicknav-pill"><i class="fas fa-dice"></i> Banco de
+                    Preguntas</a>
+                <a href="#listaOracionClase" class="es-quicknav-pill"><i class="fas fa-praying-hands"></i> Lista de
+                    Oración</a>
+                <a href="#rinconMaestros" class="es-quicknav-pill"><i class="fas fa-stopwatch"></i> Esquema &amp;
+                    Cronómetro</a>
             </div>
         </nav>
 
         <main class="es-container">
-            <!-- Espacio listo para Módulo 4 (Folleto Maestro, Preguntas Lección 13, Lista Oración, Modo Dar Clase) -->
+            <!-- Espacio listo para Módulo 4 (Folleto Maestro, Preguntas Lección 1, Lista Oración, Modo Dar Clase) -->
             <div id="esMaestroProMount"></div>
 
             <!-- Esquema de 35 minutos + Cronómetro -->
@@ -2876,21 +3302,24 @@
                                 <span class="es-step-num">1</span>
                                 <div>
                                     <h4>Bienvenida y Pregunta Rompehielo (5 min)</h4>
-                                    <p>Saluda a las visitas, ora brevemente y abre con una pregunta de la vida cotidiana conectada al tema de la semana.</p>
+                                    <p>Saluda a las visitas, ora brevemente y abre con una pregunta de la vida cotidiana
+                                        conectada al tema de la semana.</p>
                                 </div>
                             </div>
                             <div class="es-step-item">
                                 <span class="es-step-num">2</span>
                                 <div>
                                     <h4>Estudio Bíblico Participativo (20 min)</h4>
-                                    <p>Enfócate en 2 o 3 pasajes clave de la Biblia. Invita a distintos hermanos a leer y responder: <em>"¿Qué nos enseña esto sobre el carácter de Dios?"</em></p>
+                                    <p>Enfócate en 2 o 3 pasajes clave de la Biblia. Invita a distintos hermanos a leer
+                                        y responder: <em>"¿Qué nos enseña esto sobre el carácter de Dios?"</em></p>
                                 </div>
                             </div>
                             <div class="es-step-item">
                                 <span class="es-step-num">3</span>
                                 <div>
                                     <h4>Aplicación Práctica y Llamado (10 min)</h4>
-                                    <p>Cierra preguntando: <em>"¿Qué decisión práctica podemos tomar esta semana?"</em> y termina con una oración de compromiso.</p>
+                                    <p>Cierra preguntando: <em>"¿Qué decisión práctica podemos tomar esta semana?"</em>
+                                        y termina con una oración de compromiso.</p>
                                 </div>
                             </div>
                         </div>
@@ -2898,7 +3327,8 @@
 
                     <div class="es-timer-card">
                         <div>
-                            <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold-light); font-weight:700;">
+                            <span
+                                style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold-light); font-weight:700;">
                                 <i class="fas fa-stopwatch"></i> Cronómetro de Clase
                             </span>
                             <h3 style="font-size:1.15rem; margin-top:0.25rem;">Controla el tiempo el sábado</h3>
@@ -2936,10 +3366,12 @@
                     <span id="esPdfModalTitle">Folleto de Escuela Sabática</span>
                 </div>
                 <div class="es-pdf-actions">
-                    <button type="button" id="esPdfAltViewerBtn" class="es-pdf-btn" title="Alternar visor si no carga en tu celular">
+                    <button type="button" id="esPdfAltViewerBtn" class="es-pdf-btn"
+                        title="Alternar visor si no carga en tu celular">
                         <i class="fas fa-sync-alt"></i> Visor alternativo
                     </button>
-                    <a id="esPdfDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" class="es-pdf-btn es-pdf-btn-gold">
+                    <a id="esPdfDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="es-pdf-btn es-pdf-btn-gold">
                         <i class="fas fa-download"></i> Descargar PDF
                     </a>
                     <button type="button" id="esPdfCloseBtn" class="es-pdf-btn es-pdf-btn-close">
@@ -2957,10 +3389,10 @@
         Iglesia Adventista del Séptimo Día Belén · Escuela Sabática
     </footer>
 
-    <script src="js/escuela-sabatica.js?v=13.1"></script>
-    <script src="js/escuela-sabatica-maestro.js?v=13.0"></script>
+    <script src="js/escuela-sabatica.js?v=14.1"></script>
+    <script src="js/escuela-sabatica-maestro.js?v=14.0"></script>
     <script src="js/escuela-sabatica-foro.js"></script>
-    <script src="js/escuela-sabatica-extra.js?v=13.0"></script>
+    <script src="js/escuela-sabatica-extra.js?v=14.0"></script>
 </body>
 
 </html>
